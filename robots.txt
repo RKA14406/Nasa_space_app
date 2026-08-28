@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://rka14406.github.io/Nasa_space_app/sitemap.xml
