@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+// Retained source only: the GitHub Pages edition has no API route or local submissions.
 import { NextResponse, type NextRequest } from "next/server";
 import { getRegistrationStore, DuplicateRegistrationError } from "@/lib/db";
 import { registrationSchema } from "@/lib/registration-schema";

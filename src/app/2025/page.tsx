@@ -4,18 +4,19 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { archive2025 } from "@/content/event";
 import { Reveal } from "@/components/Reveal";
+import { assetPath, siteHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Amman 2025 Archive",
   description: "Archive of NASA Space Apps Challenge Amman 2025, including verified photography and the three winning teams.",
-  alternates: { canonical: "/2025" }
+  alternates: { canonical: siteHref("/2025/") }
 };
 
 export default function ArchivePage() {
   return (
     <div className="archive-page">
       <section className="archive-hero">
-        <Image src="/images/2025/2025-group-social.webp" alt="Organizers and collaborators at NASA Space Apps Challenge Amman 2025" fill priority sizes="100vw" />
+        <Image src={assetPath("/images/2025/2025-group-social.webp")} alt="Organizers and collaborators at NASA Space Apps Challenge Amman 2025" fill priority sizes="100vw" />
         <div className="archive-hero__wash" />
         <div className="shell archive-hero__inner">
           <Link className="back-link" href="/"><ArrowLeft aria-hidden="true" size={17} /> Back to 2026</Link>
@@ -38,7 +39,7 @@ export default function ArchivePage() {
         <div className="archive-winners__grid shell">
           {archive2025.winners.map((winner) => (
             <article key={winner.team}>
-              <Reveal variant="soft" className="archive-winner__image"><Image src={winner.image} alt={`${winner.team}, a winning team at NASA Space Apps Challenge Amman 2025`} fill sizes="(max-width: 768px) 100vw, 33vw" /></Reveal>
+              <Reveal variant="soft" className="archive-winner__image"><Image src={assetPath(winner.image)} alt={`${winner.team}, a winning team at NASA Space Apps Challenge Amman 2025`} fill sizes="(max-width: 768px) 100vw, 33vw" /></Reveal>
               <span>{winner.place}</span><h3>{winner.team}</h3><p>{winner.place === "01" ? "First place" : winner.place === "02" ? "Second place" : "Third place"}</p>
             </article>
           ))}
@@ -48,8 +49,8 @@ export default function ArchivePage() {
       <section className="archive-gallery section section--light" aria-labelledby="gallery-title">
         <div className="shell archive-gallery__header"><div className="section-marker"><span>03</span> IN THE ROOM</div><h2 id="gallery-title">Build. Test. Share.</h2></div>
         <div className="archive-gallery__grid shell">
-          <Reveal variant="soft"><Image src="/images/2025/2025-hacking.webp" alt="Participants collaborating at laptops during the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 58vw" /></Reveal>
-          <Reveal variant="soft"><Image src="/images/2025/2025-vr.webp" alt="Participant testing a virtual reality experience at the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 42vw" /></Reveal>
+          <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-hacking.webp")} alt="Participants collaborating at laptops during the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 58vw" /></Reveal>
+          <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-vr.webp")} alt="Participant testing a virtual reality experience at the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 42vw" /></Reveal>
         </div>
       </section>
 

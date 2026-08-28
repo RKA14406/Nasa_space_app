@@ -59,8 +59,8 @@ export const participantProfiles = [
 ] as const;
 
 export const participationSteps = [
-  { number: "01", title: "Register locally", detail: "Submit the Jordan coordination form on this website." },
-  { number: "02", title: "Register with NASA", detail: "Create or confirm your account on the official NASA Space Apps platform." },
+  { number: "01", title: "Explore Jordan", detail: "Meet the Amman and Aqaba Local Leads and follow the 2026 journey." },
+  { number: "02", title: "Register officially", detail: "Create or confirm your account on the official NASA Space Apps platform." },
   { number: "03", title: "Choose your Local Event", detail: "Select Amman or Aqaba when the correct official page is available." },
   { number: "04", title: "Build your team", detail: "Create or join a team and explore the released challenge statements." },
   { number: "05", title: "Create + submit", detail: "Participate on November 14–15 and submit through the official Space Apps system." }

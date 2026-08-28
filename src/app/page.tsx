@@ -7,6 +7,7 @@ import { Starfield } from "@/components/Starfield";
 import { HeroExperience } from "@/components/HeroExperience";
 import { PortraitScene } from "@/components/PortraitScene";
 import { event, leads, officialLinks, participantProfiles, participationSteps } from "@/content/event";
+import { assetPath } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -41,7 +42,7 @@ export default function HomePage() {
             <div><span>WHERE</span><strong>AMMAN + AQABA</strong></div>
           </div>
           <div className="hero__actions">
-            <Link className="button button--primary" href="/register">Register locally <ArrowRight aria-hidden="true" size={18} /></Link>
+            <Link className="button button--primary" href="/register">Register for 2026 <ArrowRight aria-hidden="true" size={18} /></Link>
             <a className="button button--ghost" href="#mission">Explore 2026 <ArrowDown aria-hidden="true" size={18} /></a>
           </div>
           <p className="hero__statement">{event.statement}</p>
@@ -131,7 +132,7 @@ export default function HomePage() {
             <Reveal variant="image" className={`lead-portrait lead-portrait--${index + 1}`} key={lead.name}>
               <div className="lead-portrait__city" id={`lead-${lead.city.toLowerCase()}`} tabIndex={-1}>{lead.city}<span>JORDAN / 2026</span></div>
               <div className="lead-portrait__image">
-                <Image src={lead.image} alt={lead.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1500px) 56vw, 800px" />
+                <Image src={assetPath(lead.image)} alt={lead.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1500px) 56vw, 800px" />
               </div>
               <div className="lead-portrait__caption">
                 <div><span>{lead.city} / Jordan</span><h3>{lead.name}</h3></div>
@@ -148,10 +149,10 @@ export default function HomePage() {
         <div className="organizer__grid shell">
           <PortraitScene>
             <div className="organizer__orbit" aria-hidden="true" />
-            <Reveal className="organizer__photo" variant="image"><Image src="/images/organizer/salam-abualhayjaa.webp" alt="Eng. Salam Abualhayjaa wearing a black analog astronaut suit" width={1500} height={1875} sizes="(max-width: 700px) 100vw, (max-width: 1500px) 56vw, 800px" /></Reveal>
+            <Reveal className="organizer__photo" variant="image"><Image src={assetPath("/images/organizer/salam-abualhayjaa.webp")} alt="Eng. Salam Abualhayjaa wearing a black analog astronaut suit" width={1500} height={1875} sizes="(max-width: 700px) 100vw, (max-width: 1500px) 56vw, 800px" /></Reveal>
           </PortraitScene>
           <Reveal className="organizer__copy">
-            <div className="organizer__identity"><span className="eyebrow">LOCAL ORGANIZER</span><Image className="organizer__mark" src="/images/organizer/mena-logo-official.png" alt="MENA" width={512} height={768} /></div>
+            <div className="organizer__identity"><span className="eyebrow">LOCAL ORGANIZER</span><Image className="organizer__mark" src={assetPath("/images/organizer/mena-logo-official.png")} alt="MENA" width={512} height={768} /></div>
             <h2 id="organizer-title">Built in Jordan.<br />Connected globally.</h2>
             <p>MENA brings the Jordan Local Events together—connecting participants, Local Leads, and the regional STEM community with the global NASA Space Apps Challenge.</p>
             <div className="organizer__name"><span>FOUNDER &amp; CEO / MENA</span><strong>Eng. Salam Abualhayjaa</strong></div>
@@ -173,8 +174,8 @@ export default function HomePage() {
       <section className="participation section" aria-labelledby="participation-title">
         <div className="shell participation__header">
           <div className="section-marker section-marker--dark"><span>07</span> HOW IT WORKS</div>
-          <Reveal><h2 id="participation-title">One local step.<br />One required global step.</h2></Reveal>
-          <p>Local registration helps the Jordan team coordinate. Official participation still requires registration and project submission through the NASA Space Apps platform.</p>
+          <Reveal><h2 id="participation-title">Your next step.<br />The official platform.</h2></Reveal>
+          <p>Explore the Jordan Local Events here, then register and submit your project through the official NASA Space Apps platform. This website does not collect registrations.</p>
         </div>
         <ol className="participation__steps shell">
           {participationSteps.map((step) => (
@@ -194,7 +195,7 @@ export default function HomePage() {
         <div className="shell final-cta__inner">
           <p className="eyebrow">AMMAN + AQABA / NOVEMBER 14—15</p>
           <h2 id="cta-title">The Next Frontier<br />starts here.</h2>
-          <Link className="button button--primary button--large" href="/register">Register locally <ArrowRight aria-hidden="true" size={20} /></Link>
+          <Link className="button button--primary button--large" href="/register">Register for 2026 <ArrowRight aria-hidden="true" size={20} /></Link>
         </div>
       </section>
 

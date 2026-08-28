@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { sitePath } from "./site-path";
 
 test("hero entrance completes, constellation moves and pointer depth stays restrained", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".hero")).toHaveAttribute("data-entered", "true");
   await expect(page.locator(".hero__trajectory")).toHaveCSS("stroke-dashoffset", "0px");
   const canvas = page.locator(".hero canvas");
@@ -35,7 +36,7 @@ test("hero entrance completes, constellation moves and pointer depth stays restr
 });
 
 test("CTA and Local Lead feedback supports keyboard focus and reduced motion", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   const primary = page.locator(".hero__actions .button--primary");
   await primary.focus();
   await expect(primary.locator("svg")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 4, 0)");

@@ -1,15 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
+import { previewOrigin, sitePath } from "./e2e/site-path";
 
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: false,
-  // Keep motion checks and real local persistence deterministic on a desktop host.
+  // Keep motion checks deterministic on desktop hosts and CI.
   workers: 1,
   timeout: 30_000,
   expect: { timeout: 8_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL: previewOrigin,
     channel: "msedge",
     trace: "retain-on-failure",
     screenshot: "only-on-failure"
@@ -19,9 +20,9 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 5"], channel: "msedge" } }
   ],
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3000",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: true,
+    command: "npm start -- --port 4173",
+    url: `${previewOrigin}${sitePath()}`,
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }
 });

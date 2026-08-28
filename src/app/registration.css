@@ -1,0 +1,32 @@
+.registration-handoff {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  padding: clamp(24px, 4vw, 56px);
+  color: var(--white);
+  background: var(--deep-blue);
+}
+
+.registration-handoff__symbol { margin-bottom: 32px; color: var(--blue-yonder); }
+.registration-handoff .eyebrow { color: var(--blue-yonder); }
+.registration-handoff h2 { margin: 24px 0; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.05; }
+.registration-handoff > p:not(.eyebrow) { max-width: 48ch; color: rgba(255, 255, 255, .8); }
+.registration-handoff .button { margin-top: 24px; }
+.registration-handoff__external { margin-top: 16px; font-size: .85rem; }
+.registration-handoff__cities { display: grid; gap: 28px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .25); }
+.registration-handoff__cities > div { display: grid; justify-items: start; gap: 12px; }
+.registration-handoff__cities span { color: var(--blue-yonder); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.registration-handoff__cities .text-link { color: var(--white); }
+.registration-handoff__cities p { max-width: 42ch; margin: 0; color: rgba(255, 255, 255, .8); font-size: .9rem; }
+.register-layout .registration-handoff :focus-visible { outline-color: var(--neon-yellow); }
+
+.registration-guide { grid-column: 1; grid-row: 1; }
+
+@media (max-width: 900px) {
+  .registration-handoff,
+  .registration-guide { grid-column: auto; grid-row: auto; }
+}
+
+@media (max-width: 700px) {
+  .registration-handoff .button { width: 100%; justify-content: space-between; gap: 12px; }
+}

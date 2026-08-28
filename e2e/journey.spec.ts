@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sitePath } from "./site-path";
 
 test.afterEach(async ({ page }, info) => {
   if (info.status === info.expectedStatus) return;
@@ -11,7 +12,7 @@ test.afterEach(async ({ page }, info) => {
 });
 
 test("waypoint focus previews its chapter and adjacent path without changing reading progress", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-active", "0");
   const waypoint = page.getByRole("link", { name: "SEP 17: Summaries + team formation", exact: true });
   await waypoint.scrollIntoViewIfNeeded();
@@ -31,7 +32,7 @@ test("waypoint focus previews its chapter and adjacent path without changing rea
 
 test("mobile has full-sized waypoint navigation and a chapter-aligned vertical route", async ({ page, isMobile }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-mobile-ready", "true");
   await expect(page.locator(".flight-map--desktop")).toBeHidden();
   const waypoint = page.getByRole("link", { name: "NOV 14—15: Space Apps weekend", exact: true });
@@ -56,7 +57,7 @@ test("mobile has full-sized waypoint navigation and a chapter-aligned vertical r
 });
 
 test("native scroll draws the route and advances the signal", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-active", "0");
   const first = page.getByRole("link", { name: "AUG 26: Registration opens", exact: true });
   await first.scrollIntoViewIfNeeded();
@@ -79,7 +80,7 @@ test("native scroll draws the route and advances the signal", async ({ page }) =
 
 test("resizing the journey rebuilds geometry and reduced motion preserves waypoint access", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-active", "0");
   await page.setViewportSize({ width: 430, height: 932 });
   const waypoint = page.getByRole("link", { name: "OCT 28: Challenge statements", exact: true });
@@ -98,12 +99,12 @@ test("resizing the journey rebuilds geometry and reduced motion preserves waypoi
 });
 
 test("city links connect to real Local Leads and navigation does not keep a stale section", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   const link = page.getByRole("link", { name: "Meet the Aqaba Local Lead", exact: true });
   if (isMobile) await link.tap(); else await link.click();
   await expect(page).toHaveURL(/#lead-aqaba$/);
   await expect(page.locator("#lead-aqaba")).toBeInViewport();
-  await expect(page.locator('.desktop-nav a[href="/#leads"]')).toHaveAttribute("aria-current", "location");
+  await expect(page.locator('.desktop-nav a[href$="/#leads"]')).toHaveAttribute("aria-current", "location");
   await page.locator(".organizer__grid").evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 120, behavior: "instant" }));
   await expect(page.locator(".desktop-nav [aria-current]")).toHaveCount(0);
   await page.locator(".site-footer").scrollIntoViewIfNeeded();
@@ -112,7 +113,7 @@ test("city links connect to real Local Leads and navigation does not keep a stal
 
 test("mobile menu releases scroll when the layout changes to desktop", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto(sitePath());
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
   await page.setViewportSize({ width: 1440, height: 900 });

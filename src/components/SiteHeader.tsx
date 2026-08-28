@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MotionToggle } from "./MotionProvider";
+import { assetPath } from "@/lib/site";
 
 const links = [
   { href: "/#mission", label: "Mission" },
@@ -18,7 +19,7 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -94,7 +95,7 @@ export function SiteHeader() {
     <header ref={headerRef} className="site-header" data-open={open || undefined}>
       <div className="site-header__inner">
         <Link className="brand-link" href="/" aria-label="NASA Space Apps Challenge Jordan 2026 home" onClick={() => setOpen(false)}>
-          <Image src="/images/brand/space-apps-color-white.svg" width={178} height={72} alt="NASA Space Apps Challenge" priority />
+          <Image src={assetPath("/images/brand/space-apps-color-white.svg")} width={178} height={72} alt="NASA Space Apps Challenge" priority />
           <span className="brand-link__local">Jordan / 2026</span>
         </Link>
 
@@ -129,7 +130,7 @@ export function SiteHeader() {
           </Link>
         ))}
         <Link className="button button--primary" href="/register" onClick={() => setOpen(false)}>
-          Register locally <ArrowUpRight aria-hidden="true" size={18} />
+          Register for 2026 <ArrowUpRight aria-hidden="true" size={18} />
         </Link>
       </nav>
       <div ref={progressRef} className="reading-progress" aria-hidden="true" />

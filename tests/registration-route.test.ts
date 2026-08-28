@@ -11,7 +11,7 @@ vi.mock("@/lib/db", async (importOriginal) => {
   return { ...actual, getRegistrationStore: vi.fn(async () => store) };
 });
 
-import { POST } from "@/app/api/register/route";
+import { POST } from "@/server/registration-route";
 
 const valid = {
   fullName: "Test Participant",

@@ -126,3 +126,7 @@ The signature is an exploratory flight path: connected constellation → short h
 - **Archive and form:** quieter archive motion and reduced yellow, stable registration fields, no parallax behind form text. Preserve all backend and validation behavior.
 
 Visual acceptance: inspect 1440×900, 1920×1080, 390×844, 430×932, and 768×1024; verify motion, keyboard/tap states, paused and reduced motion. Judge the rendered composition and interactions, not only screenshots or passing tests.
+
+## GitHub Pages edition / August 28, 2026
+
+The public delivery is now frontend-only. Preserve the complete visual and motion system. Replace local form collection with an editorial registration handoff to the official Space Apps platform, with clear Amman/Aqaba links and guardian guidance. Do not present an inactive form or simulated submission success. Homepage CTAs and privacy copy must describe the static experience accurately. The prior form/storage implementation remains inactive source, not a deployed requirement.

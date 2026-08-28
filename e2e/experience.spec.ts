@@ -1,23 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
-import Database from "better-sqlite3";
+import { previewOrigin, sitePath } from "./site-path";
 
 function currentFlightPath(page: Page) {
   const layout = (page.viewportSize()?.width || 1440) <= 900 ? "mobile" : "desktop";
   return page.locator(`[data-flight-map="${layout}"] .flight-path--progress`);
 }
 
-async function fillParticipant(page: Page, email: string) {
-  await page.locator("#fullName").fill("Overhaul QA Participant");
-  await page.locator("#email").fill(email);
-  await page.locator("#participantProfile").selectOption("student");
-  await page.locator("#teamStatus").selectOption("looking");
-  await page.locator('input[name="skills"][value="science"]').check();
-  await page.locator("#nasaStatus").selectOption("not-yet");
-  await page.locator('input[name="consent"]').check();
-}
-
 test("motion can be paused, resumed and disabled by a live OS preference", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   const canvas = page.locator(".hero canvas");
   await expect(canvas).toHaveAttribute("data-state", "active");
   await page.getByRole("button", { name: "Pause motion", exact: true }).click();
@@ -38,7 +28,7 @@ test("motion can be paused, resumed and disabled by a live OS preference", async
 });
 
 test("journey waypoints support keyboard navigation and track the selected chapter", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-active", "0");
   const waypoint = page.getByRole("link", { name: "NOV 14—15: Space Apps weekend", exact: true });
   await waypoint.scrollIntoViewIfNeeded();
@@ -63,86 +53,61 @@ test("journey waypoints support keyboard navigation and track the selected chapt
 test("all content and the complete journey survive without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3000/");
+  await page.goto(`${previewOrigin}${sitePath()}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator(".journey-chapter")).toHaveCount(6);
   await expect(page.locator('.flight-map--desktop .flight-path--progress')).toHaveCSS("stroke-dashoffset", "0px");
   await expect(page.locator(".flight-mobile-nav a")).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator(".reveal").first()).toHaveCSS("opacity", "1");
-  await expect(page.locator(".hero__actions a").first()).toHaveAttribute("href", "/register");
+  await expect(page.locator(".hero__actions a").first()).toHaveAttribute("href", sitePath("/register/"));
   await context.close();
 });
 
-test("server rejects invalid data and an unacknowledged minor", async ({ request }) => {
-  const headers = { origin: "http://127.0.0.1:3000" };
-  const invalid = await request.post("/api/register", { headers, data: { email: "not-an-email" } });
-  expect(invalid.status()).toBe(400);
-  expect((await invalid.json()).fieldErrors.email).toBeDefined();
-  const minor = await request.post("/api/register", { headers, data: {
-    fullName: "Validation QA", email: "guardian-validation@example.com", phone: "", localEvent: "aqaba",
-    ageGroup: "minor", participantProfile: "student", skills: ["science"], teamStatus: "looking",
-    nasaStatus: "not-yet", guardianAcknowledged: false, consent: true, website: ""
-  } });
-  expect(minor.status()).toBe(400);
-  expect((await minor.json()).fieldErrors.guardianAcknowledged).toBeDefined();
+test("the static build exposes no registration API", async ({ request }) => {
+  const response = await request.get(sitePath("/api/register/"));
+  expect(response.status()).toBe(404);
+  const html = await response.text();
+  expect(html).toContain("This coordinate");
 });
 
-test("guardian submission persists and Aqaba retains the correct NASA handoff", async ({ page }) => {
-  const email = `overhaul-guardian-${test.info().project.name}-${Date.now()}@example.com`;
-  await page.goto("/register");
-  await fillParticipant(page, email);
-  await page.locator('input[name="localEvent"][value="aqaba"]').check();
-  await page.getByLabel("Under 18").check();
-  await page.getByRole("button", { name: /record local registration/i }).click();
-  await expect(page.locator("#guardianAcknowledged-error")).toBeVisible();
-  await expect(page.locator(".error-summary")).toBeFocused();
-  await page.locator('input[name="guardianAcknowledged"]').check();
-  const responsePromise = page.waitForResponse((response) => response.url().endsWith("/api/register") && response.request().method() === "POST");
-  await page.getByRole("button", { name: /record local registration/i }).click();
-  const response = await responsePromise;
-  expect(response.status()).toBe(201);
-  const result = await response.json();
-  expect(result.officialNasaRegistrationVerified).toBe(false);
-  await expect(page.locator("#success-title")).toBeFocused();
-  await expect(page.getByRole("link", { name: /continue to official website/i })).toHaveAttribute("href", "https://www.spaceappschallenge.org/2026/local-events/");
-  if (!process.env.POSTGRES_URL) {
-    const db = new Database(process.env.SQLITE_PATH || ".data/registrations.db", { readonly: true });
-    try {
-      expect(db.prepare("SELECT email, local_event, age_group, guardian_acknowledged, consent FROM registrations WHERE id = ?").get(result.registrationId)).toEqual({
-        email, local_event: "aqaba", age_group: "minor", guardian_acknowledged: 1, consent: 1
-      });
-    } finally { db.close(); }
+test("registration navigation and archive navigation survive static route transitions", async ({ page }) => {
+  await page.goto(sitePath());
+  await page.locator(".hero__actions .button--primary").click();
+  await expect(page).toHaveURL(new RegExp("/register/$"));
+  await expect(page.getByRole("link", { name: "Register on Space Apps", exact: true })).toBeVisible();
+  await expect(page.locator(".header-register")).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Back to 2026", exact: true }).click();
+  await expect(page.locator(".hero")).toHaveAttribute("data-entered", "true");
+  await page.locator(".archive-callout a").click();
+  await expect(page).toHaveURL(new RegExp("/2025/$"));
+  await expect(page.locator(".desktop-nav a").last()).toHaveAttribute("aria-current", "page");
+  await page.reload();
+  await expect(page.locator(".archive-hero h1")).toContainText("2025");
+});
+
+test("public assets and metadata retain the Pages base path", async ({ page, request }) => {
+  for (const route of ["/", "/register/", "/2025/", "/privacy/"]) {
+    await page.goto(sitePath(route));
+    const assets = await page.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src")));
+    for (const asset of assets) {
+      expect(asset).toMatch(new RegExp("^" + sitePath("/images/")));
+      expect((await request.get(asset!)).status()).toBe(200);
+    }
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(canonical).not.toMatch(/localhost|127\.0\.0\.1/);
+    expect(canonical).toContain(route);
+    await expect(page.locator("form")).toHaveCount(0);
   }
-});
-
-test("loading and server-error feedback preserve the entered form", async ({ page }) => {
-  await page.goto("/register");
-  await fillParticipant(page, "overhaul-error@example.com");
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/api/register", async (route) => {
-    await gate;
-    await route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ message: "Registration could not be recorded. Please try again later." }) });
-  });
-  await page.getByRole("button", { name: /record local registration/i }).click();
-  await expect(page.getByRole("button", { name: "Recording…" })).toBeDisabled();
-  await expect(page.locator("form")).toHaveAttribute("aria-busy", "true");
-  await page.screenshot({ path: `output/playwright/overhaul/final/${test.info().project.name}/register-loading.png` });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".spin")).toHaveCSS("animation-name", "none");
-  release();
-  await expect(page.locator(".error-summary")).toBeFocused();
-  await expect(page.locator(".error-summary")).toContainText("Please try again later");
-  await expect(page.locator("#email")).toHaveValue("overhaul-error@example.com");
-  await page.screenshot({ path: `output/playwright/overhaul/final/${test.info().project.name}/register-server-error.png` });
 });
 
 test("direct routes render without hydration or runtime errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("response", (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   for (const route of ["/", "/register", "/2025", "/privacy"]) {
-    const response = await page.goto(route);
+    const response = await page.goto(sitePath(route));
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("data-motion", /on|paused/);
     await expect(page.locator("h1")).toHaveCount(1);
