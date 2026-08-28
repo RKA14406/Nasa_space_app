@@ -1,0 +1,61 @@
+# Dependencies and generated builds
+node_modules/
+.next/
+out/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment, credentials and registration data
+.env*
+!.env.example
+.data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+registrations.csv
+registrations-*.csv
+*.pem
+*.key
+
+# Local research and downloaded originals
+.research/
+
+# Test output, screenshots, recordings and intermediate reports
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.playwright-cli/
+output/
+qa/
+*.webm
+*.mp4
+/EXECUTION_REPORT.md
+/security_best_practices_report.md
+
+# Retired documentation previews and duplicate documentation assets
+/assets/
+/README_CN.md
+
+# Logs, caches, temporary files and editor/OS metadata
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.turbo/
+.eslintcache
+.idea/
+.vscode/
+*.tmp
+*.temp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

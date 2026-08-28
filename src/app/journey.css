@@ -1,0 +1,115 @@
+/* One reading journey, with separate desktop orbit and mobile route geometry. */
+.journey-flight {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 8%;
+  margin-top: 44px;
+}
+.journey-flight__visual { position: sticky; top: calc(var(--header-height) + 30px); min-width: 0; }
+.flight-readout { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line-dark); color: #9dc9f5; font-size: .68rem; letter-spacing: .11em; font-variant-numeric: tabular-nums; }
+.flight-map { display: block; width: 100%; height: min(580px, calc(100svh - var(--header-height) - 205px)); overflow: visible; }
+.flight-map--mobile, .flight-mobile-nav, .journey-chapter__node { display: none; }
+.flight-grid { fill: none; stroke: var(--blue-yonder); stroke-width: .65; opacity: .18; }
+.flight-grid path { stroke-dasharray: 2 9; }
+.flight-path { fill: none; stroke-linecap: round; }
+.flight-path--track { stroke: var(--blue-yonder); stroke-width: 1.3; opacity: .4; }
+.flight-path--progress { stroke: var(--neon-yellow); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.flight-path--highlight { stroke: white; stroke-width: 2.2; opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
+.flight-path--highlight[data-highlight] { opacity: .8; }
+.flight-map__caption { fill: #c1d6f3; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: .03em; }
+.flight-signal { fill: white; }
+.flight-signal__halo { fill: var(--blue-yonder); opacity: .24; }
+.flight-waypoint { cursor: pointer; color: #c1d6f3; }
+.flight-waypoint__target { fill: transparent; }
+.flight-waypoint__ring { fill: var(--deep-blue-2); stroke: #4b7aac; stroke-width: 1; transition: stroke 180ms ease; }
+.flight-waypoint__dot { fill: #b8d7f4; transform-box: fill-box; transform-origin: center; transition: transform 200ms var(--ease-out), fill 180ms ease; }
+.flight-waypoint text { fill: currentColor; font-family: var(--font-body); font-size: 14px; font-weight: 700; }
+.flight-waypoint[data-travel="ahead"] .flight-waypoint__ring { stroke-dasharray: 3 4; }
+.flight-waypoint[data-travel="passed"] .flight-waypoint__dot,
+.flight-waypoint[data-travel="current"] .flight-waypoint__dot { fill: var(--neon-yellow); }
+.flight-waypoint[data-travel="current"] .flight-waypoint__ring { stroke: var(--neon-yellow); stroke-width: 2; }
+.flight-waypoint:is(:hover, :focus-visible, [data-preview]) .flight-waypoint__dot { fill: var(--neon-yellow); transform: scale(1.35); }
+.flight-waypoint:is(:hover, :focus-visible, [data-preview]) .flight-waypoint__ring { stroke: white; stroke-width: 2; stroke-dasharray: none; }
+.flight-preview { min-height: 2.8em; margin: 8px 0 12px; color: #a9bcda; font-size: .8rem; line-height: 1.4; }
+.flight-preview[data-previewing] { color: white; }
+.flight-legend { display: flex; flex-wrap: wrap; gap: 22px; color: #a9bcda; font-size: .68rem; }
+.flight-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.flight-legend > span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
+.flight-legend__past::before { background: var(--neon-yellow); }
+.flight-legend__current::before { border: 2px solid var(--neon-yellow); outline: 1px solid #687549; outline-offset: 3px; }
+.flight-legend__future::before { border: 1px dashed #9dc9f5; }
+.journey-chapters-wrap { position: relative; min-width: 0; }
+.journey-chapters { position: relative; margin: 0; padding: 0; list-style: none; }
+.journey-chapter { position: relative; min-height: 236px; padding: 35px 0 36px; border-top: 1px solid var(--line-dark); }
+.journey-chapter__meta { display: flex; align-items: center; gap: 17px; margin-bottom: 18px; font-size: .71rem; font-weight: 700; letter-spacing: .11em; }
+.journey-chapter__meta > span:first-child { color: #87a3ca; }
+.journey-chapter time { color: var(--neon-yellow); }
+.journey-chapter h3 { margin: 0 0 15px; font-size: clamp(1.6rem, 2.7vw, 2.6rem); line-height: 1.08; letter-spacing: -.035em; scroll-margin-top: calc(var(--header-height) + 110px); transition: color 180ms ease; }
+.journey-chapter p { max-width: 42ch; margin: 0; color: #b1c1dc; font-size: 1rem; }
+.journey-chapter--event { margin-inline: -24px; padding-inline: 24px; border-left: 2px solid var(--neon-yellow); background: linear-gradient(110deg, rgba(9,96,225,.16), transparent); }
+.journey-chapter__flag { margin-left: auto; color: #b1c1dc; font-size: .6rem; }
+.journey-chapter[data-travel="ahead"] time { color: #9dc9f5; }
+.journey-chapter[data-travel="current"] h3 { color: var(--neon-yellow); }
+.journey-chapter[data-travel="current"]::before { content: ""; position: absolute; left: -14px; top: 39px; width: 4px; height: 4px; background: var(--neon-yellow); }
+.journey-chapter::after { content: ""; position: absolute; top: 30px; bottom: 30px; left: -14px; width: 2px; background: var(--blue-yonder); transform: scaleY(0); transform-origin: top; transition: transform 180ms var(--ease-out); }
+.journey-chapter:is([data-preview], :focus-within)::after { transform: scaleY(1); }
+.journey-chapter:is([data-preview], :focus-within) h3 { color: white; }
+.journey-chapter:is([data-preview], :focus-within) p { color: #dce9fa; }
+
+@media (max-width: 1100px) { .journey-flight { gap: 5%; } }
+
+@media (max-width: 900px) {
+  .journey-flight { display: block; }
+  .journey-flight__visual { z-index: 5; top: calc(var(--header-height) - 1px); padding: 12px 0 14px; background: var(--deep-blue-2); border-bottom: 1px solid var(--line-dark); }
+  .flight-map--desktop { display: none; }
+  .flight-readout { padding-bottom: 9px; font-size: .62rem; letter-spacing: .07em; }
+  .flight-mobile-nav { display: grid; position: relative; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 8px 0; }
+  .flight-mobile-nav::before { position: absolute; content: ""; top: 22px; left: 8.33%; right: 8.33%; height: 1px; background: var(--line-dark); }
+  .flight-stop { display: flex; position: relative; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: #b8d7f4; }
+  .flight-stop > span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #4b7aac; border-radius: 50%; background: var(--deep-blue-2); font-size: .7rem; font-variant-numeric: tabular-nums; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+  .flight-stop[data-travel="ahead"] > span { border-style: dashed; }
+  .flight-stop[data-travel="passed"] > span { color: var(--deep-blue-2); border-color: var(--neon-yellow); background: var(--neon-yellow); }
+  .flight-stop[data-travel="current"] > span { color: var(--neon-yellow); border: 2px solid var(--neon-yellow); outline: 1px solid #687549; outline-offset: 3px; }
+  .flight-stop:is(:hover, :focus-visible, [data-preview]) > span { color: var(--deep-blue-2); background: white; border-color: white; border-style: solid; }
+  .flight-preview { min-height: 2.8em; margin: 3px 0 8px; font-size: .72rem; }
+  .flight-legend { gap: 23px; font-size: .63rem; }
+  .journey-chapters-wrap { margin-top: 24px; }
+  .flight-map--mobile { display: block; position: absolute; top: 0; left: 0; width: 48px; height: 100%; pointer-events: none; opacity: 0; }
+  [data-mobile-ready] .flight-map--mobile { opacity: 1; }
+  .flight-map--mobile .flight-signal__halo { r: 10px; }
+  .journey-chapter { min-height: 230px; padding: 30px 0 36px 66px; border-top: 0; }
+  .journey-chapter h3 { font-size: clamp(1.8rem, 4vw, 2.5rem); scroll-margin-top: calc(var(--header-height) + 210px); }
+  .journey-chapter p { max-width: 56ch; }
+  .journey-chapter__meta { gap: 12px; font-size: .65rem; }
+  .journey-chapter__flag { font-size: .54rem; letter-spacing: .04em; }
+  .journey-chapter--event { margin-inline: 0; border-left: 0; background: none; }
+  .journey-chapter__node { display: block; position: absolute; z-index: 2; top: 32px; left: 18px; width: 12px; height: 12px; border: 1px solid #8fb5dd; border-radius: 50%; background: var(--deep-blue-2); }
+  .journey-chapter[data-travel="ahead"] .journey-chapter__node { border-style: dashed; }
+  .journey-chapter[data-travel="passed"] .journey-chapter__node { border-color: var(--neon-yellow); background: var(--neon-yellow); }
+  .journey-chapter[data-travel="current"] .journey-chapter__node { border: 2px solid var(--neon-yellow); outline: 1px solid #687549; outline-offset: 4px; }
+  .journey-chapter[data-preview] .journey-chapter__node { border-color: white; background: white; }
+  .journey-chapter::after { left: 54px; }
+  /* Native/no-JS fallback connects the same chapters without measured geometry. */
+  .journey-chapter::before { content: ""; position: absolute; top: 38px; left: 23.5px; width: 1px; height: 100%; background: #376ca3; }
+  .journey-chapter:last-child::before, [data-mobile-ready] .journey-chapter::before { display: none; }
+}
+
+@media (max-width: 700px) {
+  .journey-flight { margin-top: 24px; }
+  .journey-chapter { padding-left: 58px; }
+  .journey-chapter h3 { font-size: 1.85rem; }
+  .journey-chapter p { font-size: .95rem; }
+  .journey-chapter__meta { flex-wrap: wrap; gap: 8px 12px; }
+  .journey-chapter__flag { margin-left: 0; }
+  .journey-chapter::after { left: 46px; }
+}
+
+html[data-motion="paused"] .flight-signal { visibility: hidden; }
+html[data-motion="paused"] .journey-chapter::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .flight-signal { visibility: hidden; }
+  .flight-waypoint__dot { transform: none !important; }
+  .journey-chapter::after { transition: none; }
+  .flight-path--highlight, .journey-chapter h3, .flight-stop > span { transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease, border-color 150ms ease !important; }
+}
