@@ -130,3 +130,14 @@ Visual acceptance: inspect 1440×900, 1920×1080, 390×844, 430×932, and 768×1
 ## GitHub Pages edition / August 28, 2026
 
 The public delivery is now frontend-only. Preserve the complete visual and motion system. Replace local form collection with an editorial registration handoff to the official Space Apps platform, with clear Amman/Aqaba links and guardian guidance. Do not present an inactive form or simulated submission success. Homepage CTAs and privacy copy must describe the static experience accurately. The prior form/storage implementation remains inactive source, not a deployed requirement.
+
+## Registration form edition / August 29, 2026
+
+The client brief of 28 August supersedes the "GitHub Pages edition" note above on one point only: the registration handoff becomes a real multi-step form on `/register`, posting to the separately deployed backend. Everything else in that note stands, and the whole visual and motion system above is preserved unchanged.
+
+- **Scope:** the site grows from 4 routes to 13. `docs/CONTENT_SPEC.md` is the content source of truth; this file remains the visual one.
+- **Location first:** `/register` opens with an explicit Amman/Aqaba **card selector**, not a dropdown, before the form begins. The choice is carried into the submitted data.
+- **Form surfaces:** white surfaces, Deep Blue text, visible labels, persistent help text, explicit error text, 4px radius — as already specified under Components. No parallax or imagery behind form text. A visible step/progress indicator; submit disabled while in flight.
+- **Every failure gets its own words.** A generic "something went wrong" is a defect. Errors are associated with their controls, summarized after submit, and announced through the `aria-live` region.
+- **Placeholders are a visual component**, not a comment: unapproved content renders in a treatment that cannot be mistaken for confirmed information. `/challenges` is a deliberate "coming soon" shell and must not read as broken.
+- **Images run across every section**, not only the Gallery, per the brief. Until the organizer's asset Drive is accessible, every slot uses a placeholder at its final dimensions so layout is real. No stock imagery and no generated images — the Photography rules above are unchanged.

@@ -17,7 +17,7 @@ Optimized images are committed. Optional regeneration uses `scripts/optimize-ass
 
 Event facts are maintained in `src/content/event.ts`. Official references checked on August 27, 2026:
 
-- [2026 Space Apps Challenge](https://www.spaceappschallenge.org/2026/): theme, event dates and official registration.
+- [2026 Space Apps Challenge](https://www.spaceappschallenge.org/2026/): theme and official registration. **Not the source of the event dates.** This page showed November 14–15 on 27 August 2026; the local organizer (MENA ORG) confirmed **November 13–14** on 28 August 2026, and the organizer's dates are what the site uses. See `docs/CONTENT_SPEC.md` §0.1.
 - [Participant FAQs](https://www.spaceappschallenge.org/resources/participant-faqs/): milestones, team formation and participation requirements.
 - [Brand guidance](https://www.spaceappschallenge.org/brand/) and [Local Lead terms](https://www.spaceappschallenge.org/local-lead-terms-and-conditions/): branding and local-organizer boundaries.
 - [Participant terms](https://www.spaceappschallenge.org/legal/): official participation requirements.

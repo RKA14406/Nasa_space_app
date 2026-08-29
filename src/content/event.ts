@@ -1,3 +1,13 @@
+/**
+ * Event facts.
+ *
+ * DATES — November 13–14, 2026. Confirmed by the local organizer (MENA ORG) on
+ * 28 August 2026. The official 2026 page cited in ASSET_SOURCES.md, checked on
+ * 27 August 2026, said November 14–15. The organizer's dates supersede it: this
+ * is a deliberate override, not an error. Do not "correct" it back without a
+ * newer confirmation from the organizer. See docs/CONTENT_SPEC.md §0.1.
+ */
+
 export const officialLinks = {
   global: "https://www.spaceappschallenge.org/",
   register: "https://www.spaceappschallenge.org/2026/",
@@ -11,8 +21,8 @@ export const officialLinks = {
 export const event = {
   name: "NASA Space Apps Challenge Jordan 2026",
   theme: "The Next Frontier",
-  dates: "November 14–15, 2026",
-  datesShort: "14—15 NOV 2026",
+  dates: "November 13–14, 2026",
+  datesShort: "13—14 NOV 2026",
   cities: ["Amman", "Aqaba"] as const,
   statement: "Two Cities. One Global Challenge."
 } as const;
@@ -21,7 +31,7 @@ export const timeline = [
   { date: "AUG 26", title: "Registration opens", detail: "Global registration for the 2026 challenge opens.", featured: false },
   { date: "SEP 17", title: "Summaries + team formation", detail: "Challenge summaries arrive and participants can begin forming teams.", featured: false },
   { date: "OCT 28", title: "Challenge statements", detail: "Full challenge statements and supporting data are released.", featured: false },
-  { date: "NOV 14—15", title: "Space Apps weekend", detail: "Jordan joins the two-day global hackathon in Amman and Aqaba.", featured: true },
+  { date: "NOV 13—14", title: "Space Apps weekend", detail: "Jordan joins the two-day global hackathon in Amman and Aqaba.", featured: true },
   { date: "DEC", title: "Global review", detail: "Global nominees, finalists, and honorable mentions are announced.", featured: false },
   { date: "JAN 2027", title: "Global winners", detail: "The 2026 Global Winners are announced.", featured: false }
 ] as const;
@@ -60,10 +70,13 @@ export const participantProfiles = [
 
 export const participationSteps = [
   { number: "01", title: "Explore Jordan", detail: "Meet the Amman and Aqaba Local Leads and follow the 2026 journey." },
-  { number: "02", title: "Register officially", detail: "Create or confirm your account on the official NASA Space Apps platform." },
-  { number: "03", title: "Choose your Local Event", detail: "Select Amman or Aqaba when the correct official page is available." },
+  { number: "02", title: "Register locally", detail: "Complete the Amman or Aqaba registration form on this site." },
+  // Official NASA registration is a SEPARATE MANDATORY step, not a formality.
+  // It moved out of 02 when local registration became the first action; it must
+  // never be dropped from this list. See docs/CONTENT_SPEC.md §6.
+  { number: "03", title: "Register officially", detail: "Create or confirm your account on the official NASA Space Apps platform. Local registration does not replace it." },
   { number: "04", title: "Build your team", detail: "Create or join a team and explore the released challenge statements." },
-  { number: "05", title: "Create + submit", detail: "Participate on November 14–15 and submit through the official Space Apps system." }
+  { number: "05", title: "Create + submit", detail: "Participate on November 13–14 and submit through the official Space Apps system." }
 ] as const;
 
 export const archive2025 = {
