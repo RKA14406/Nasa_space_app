@@ -2671,3 +2671,44 @@ img {
     transform: none;
   }
 }
+
+/* Placeholders — CONTENT_SPEC §4. Unapproved content must never look confirmed. */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--blue-yonder);
+  border-left: 3px solid var(--neon-yellow);
+  background: rgba(46, 150, 245, 0.07);
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.placeholder-inline {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 10px;
+}
+
+.placeholder-marker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-yonder);
+  white-space: nowrap;
+}
+
+.placeholder-label { font-style: italic; opacity: 0.92; }
+
+.section-light .placeholder,
+.panel-light .placeholder { border-color: var(--electric-blue); background: rgba(0, 66, 166, 0.06); }
+.section-light .placeholder-marker,
+.panel-light .placeholder-marker { color: var(--electric-blue); }
