@@ -253,6 +253,23 @@ test.describe("every failure says something different and useful", () => {
     await expect(page.getByRole("button", { name: "Submit registration" })).toBeEnabled({ timeout: 10_000 });
   });
 
+  test("429 falls back to 60s when the server does not expose Retry-After", async ({ page }) => {
+    // The other half of P5-D, in a real browser. The response below sets a
+    // correct Retry-After and omits Access-Control-Expose-Headers, which is
+    // exactly what the backend did before the fix -- the browser hides the
+    // value, headers.get returns null, and the participant is told 60 seconds.
+    // This is the behaviour to keep for genuinely unreadable headers, not a bug
+    // to remove once the backend is fixed.
+    await mock(page, json(429, { ok: false, error: { code: "RATE_LIMITED", message: "slow down" } }, {
+      "Retry-After": "3"
+    }));
+    await page.goto(sitePath("/register/"));
+    await fillToConsent(page);
+    await consentAndSubmit(page);
+    await expect(page.locator(".form-status__message")).toContainText("60 seconds");
+    await expect(page.getByRole("button", { name: /Try again in/ })).toBeDisabled();
+  });
+
   test("503 says registration is not open", async ({ page }) => {
     await mock(page, json(503, { ok: false, error: { code: "REGISTRATION_CLOSED", message: "closed" } }));
     await page.goto(sitePath("/register/"));

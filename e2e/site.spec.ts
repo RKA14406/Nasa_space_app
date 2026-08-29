@@ -4,9 +4,13 @@ import { sitePath } from "./site-path";
 
 test("homepage communicates what, where, and when", async ({ page }) => {
   await page.goto(sitePath());
-  await expect(page.getByRole("heading", { level: 1, name: /the next frontier/i })).toBeVisible();
-  await expect(page.getByText("AMMAN + AQABA", { exact: true })).toBeVisible();
-  await expect(page.getByText("13—14 NOV 2026", { exact: true })).toBeVisible();
+  // The hero names the event, not the theme: the brief replaced "THE NEXT /
+  // FRONTIER" with the event name. The theme keeps its own section below.
+  await expect(page.getByRole("heading", { level: 1, name: /NASA Space Apps Challenge/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Amman & Aqaba 2026");
+  await expect(page.getByText("13–14 November 2026", { exact: true })).toBeVisible();
+  await expect(page.getByText("Amman & Aqaba, Jordan", { exact: true })).toBeVisible();
+  await expect(page.locator("#frontier-title")).toHaveText("The Next Frontier");
   await expect(page.locator("body")).not.toHaveCSS("overflow-x", "scroll");
 });
 

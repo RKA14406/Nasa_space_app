@@ -534,7 +534,109 @@
  * are Deep Blue, where that measures 1.93:1 — axe caught it on /challenges.
  * DESIGN.md gives Blue Yonder as the link colour on dark, which measures ~4.9:1.
  */
-.content-page .text-link {
+.content-page .text-link,
+.section:not(.section--light) .text-link,
+.home-event .text-link {
   color: var(--blue-yonder);
   text-decoration-color: rgba(46, 150, 245, 0.4);
+}
+
+/* Homepage bands and teasers — phase 5 homepage rebuild. */
+.home-band {
+  width: 100%;
+  line-height: 0;
+}
+
+.home-band--inset {
+  margin-top: clamp(32px, 5vw, 64px);
+  padding-inline: var(--gutter, 24px);
+}
+
+.home-event {
+  padding-block: clamp(56px, 8vw, 120px);
+}
+
+.home-event__grid {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.home-event .marker-list {
+  margin: 18px 0 26px;
+}
+
+.home-event .lead-copy {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.stat-row--compact {
+  margin-top: 26px;
+  margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 18px 20px;
+}
+
+.stat-row--compact .stat__value {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+}
+
+.stat-row--compact .stat__label {
+  font-size: 0.78rem;
+}
+
+/*
+ * The official-registration callout is a three-column bar (icon / copy / link).
+ * Grid items default to min-width: auto, so the copy column cannot shrink below
+ * its longest word and the bar pushed the homepage 16px past a 390px viewport
+ * once the mandatory-registration wording got longer. It stacks on narrow
+ * viewports instead, which is what DESIGN.md asks of every band at 390.
+ */
+.official-callout > * {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .official-callout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/*
+ * A single long word in a display heading can be wider than a 390px column and
+ * push the whole page sideways — "registrations." did exactly that. The copy
+ * was shortened, but the safety net stays: no heading should be able to break
+ * the page layout because someone later writes a longer word.
+ */
+h1, h2, h3 {
+  overflow-wrap: break-word;
+}
+
+/* Hero organizer lockup — the label is part of the mark, never separable. */
+.hero__organizer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero__organizer img {
+  width: auto;
+  height: 34px;
+}
+
+.hero__organizer strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+
+.participation__steps .text-link {
+  margin-top: 10px;
+  font-size: 0.9rem;
 }

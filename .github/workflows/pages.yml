@@ -34,9 +34,19 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # Baked in at build time and public by design. A repository VARIABLE,
-          # never a secret: every NEXT_PUBLIC_* value ships in a readable bundle.
-          # The fallback keeps e2e meaningful before the backend is deployed.
+          # A repository VARIABLE (Settings -> Secrets and variables -> Actions ->
+          # Variables), never a secret. Every NEXT_PUBLIC_* value is compiled
+          # into a bundle anyone can read, so marking it secret would hide
+          # nothing and only make it harder to change.
+          #
+          # Baked in at build time: changing the variable does nothing until
+          # this workflow runs again. Re-run it after any change.
+          #
+          # The fallback keeps the build and the e2e suite meaningful while the
+          # backend has no deployed origin. Once it does, set the variable --
+          # leaving the fallback in production would point the live form at a
+          # localhost that does not exist, and every submission would fail with
+          # the network error.
           NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
       - run: npx playwright install --with-deps msedge
       - run: npm run test:e2e

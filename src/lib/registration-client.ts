@@ -53,16 +53,31 @@ export const messages = {
 } as const;
 
 /**
- * Retry-After is seconds or an HTTP date. A missing or unparseable value falls
- * back to 60 rather than to 0 — counting down from zero would let the
- * participant hammer an endpoint that is already rate limiting them.
+ * Used when the real wait cannot be determined. Two different situations reach
+ * it and only one is a server problem:
+ *
+ *  1. The response genuinely carries no Retry-After.
+ *  2. It carries one, and the BROWSER will not let us read it. Retry-After is
+ *     not a CORS-safelisted response header, so a cross-origin response must
+ *     name it in Access-Control-Expose-Headers or `headers.get` returns null
+ *     with no error of any kind. The backend did not send that header until
+ *     P5-D, which is why every rate limit used to wait exactly this long.
+ *
+ * Neither case may fall back to 0: counting down from zero invites the
+ * participant to hammer an endpoint that is already rate limiting them.
+ */
+export const RETRY_AFTER_FALLBACK_SECONDS = 60;
+
+/**
+ * Retry-After is seconds or an HTTP date. Reads the real value whenever one is
+ * readable, and falls back only when it is not.
  */
 export function parseRetryAfter(header: string | null, now = Date.now()): number {
-  if (!header) return 60;
+  if (!header) return RETRY_AFTER_FALLBACK_SECONDS;
   const seconds = Number(header);
   if (Number.isFinite(seconds) && seconds >= 0) return Math.ceil(seconds);
   const date = Date.parse(header);
-  if (Number.isNaN(date)) return 60;
+  if (Number.isNaN(date)) return RETRY_AFTER_FALLBACK_SECONDS;
   return Math.max(0, Math.ceil((date - now) / 1000));
 }
 

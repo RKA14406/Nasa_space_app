@@ -6,7 +6,9 @@ import { Reveal } from "@/components/Reveal";
 import { Starfield } from "@/components/Starfield";
 import { HeroExperience } from "@/components/HeroExperience";
 import { PortraitScene } from "@/components/PortraitScene";
-import { event, leads, officialLinks, participantProfiles, participationSteps } from "@/content/event";
+import { event, leads, officialLinks, participationSteps } from "@/content/event";
+import { about, eventPage, experience2025, home } from "@/content/pages";
+import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { assetPath } from "@/lib/site";
 
 export default function HomePage() {
@@ -30,36 +32,66 @@ export default function HomePage() {
             <span>NASA SPACE APPS CHALLENGE</span>
             <span>JORDAN / 2026</span>
           </div>
+          {/*
+            The client's hero copy, verbatim. This replaces "THE NEXT /
+            FRONTIER", which DESIGN.md's August 27 note asked to preserve — the
+            brief is newer and names the event instead of the theme. The theme
+            keeps its own section below, so it is moved rather than lost.
+            Recorded as an override in CONTENT_SPEC §0.8.
+          */}
           <div className="hero__title-wrap">
             <h1 id="hero-title">
-              <span data-hero-line>THE NEXT</span>
-              <strong data-hero-line>FRONTIER</strong>
+              <span data-hero-line>{home.title[0]}</span>
+              <strong data-hero-line>{home.title[1]}</strong>
             </h1>
-            <p className="hero__intro">Build with NASA and Space Agency Partner data. Create tools that benefit humanity and propel science and technology toward the Moon, Mars, and beyond.</p>
+            <p className="hero__intro">{home.intro}</p>
           </div>
           <div className="hero__facts">
-            <div><span>WHEN</span><strong>{event.datesShort}</strong></div>
-            <div><span>WHERE</span><strong>AMMAN + AQABA</strong></div>
+            <div><span>WHEN</span><strong>{home.dates}</strong></div>
+            <div><span>WHERE</span><strong>{home.location}</strong></div>
           </div>
           <div className="hero__actions">
-            <Link className="button button--primary" href="/register">Register for 2026 <ArrowRight aria-hidden="true" size={18} /></Link>
-            <a className="button button--ghost" href="#mission">Explore 2026 <ArrowDown aria-hidden="true" size={18} /></a>
+            <Link className="button button--primary" href={home.actions[0].href}>{home.actions[0].label} <ArrowRight aria-hidden="true" size={18} /></Link>
+            <Link className="button button--ghost" href={home.actions[1].href}>{home.actions[1].label} <ArrowDown aria-hidden="true" size={18} /></Link>
           </div>
           <p className="hero__statement">{event.statement}</p>
+          {/*
+            The brief asks for the logos to be clearly visible on the hero. The
+            official Space Apps mark is in the header on every page; this adds
+            the organizer's, explicitly labelled. AGENTS.md forbids any wording
+            or placement implying MENA ORG is NASA, so the label is part of the
+            lockup rather than a caption that could be cropped away from it.
+          */}
+          <div className="hero__organizer">
+            <span>Organized by</span>
+            <Image src={assetPath("/images/organizer/mena-logo-official.png")} width={512} height={768} alt="MENA ORG" />
+            <strong>MENA ORG</strong>
+          </div>
           <div className="hero__signal" aria-hidden="true"><span /> OPEN DATA. CONNECTED MINDS.</div>
         </div>
       </HeroExperience>
+
+      {/*
+        The client asked for a strong hero image or video at the top of the page.
+        The starfield composition above is the hero backdrop DESIGN.md specifies,
+        so the photograph gets its own full-bleed band directly beneath it. When
+        the asset Drive lands, whether it replaces the canvas or stays a band is
+        the client's call — the slot and its dimensions are ready either way.
+      */}
+      <section className="home-band" aria-hidden="true">
+        <PlaceholderImage id="home-hero" priority />
+      </section>
 
       <section className="about section section--light" id="mission" aria-labelledby="about-title">
         <div className="shell about__grid">
           <div className="section-marker"><span>01</span> GLOBAL MISSION</div>
           <Reveal className="about__headline">
-            <h2 id="about-title">There is always<br />space for one more.</h2>
+            <h2 id="about-title">{about.sections[0].heading}</h2>
           </Reveal>
           <Reveal className="about__copy">
-            <p className="lead-copy">NASA Space Apps is the world’s largest annual global hackathon: a two-day collaboration where people use open data to answer real-world challenges on Earth and in space.</p>
-            <p>All ages, skill levels, and professional backgrounds are welcome. Teams bring together code, engineering, science, design, storytelling, research, and entrepreneurship.</p>
-            <a className="text-link" href={officialLinks.about} target="_blank" rel="noreferrer">Explore the official global program <ArrowUpRight aria-hidden="true" size={17} /></a>
+            <p className="lead-copy">{about.sections[0].body[0]}</p>
+            <p>{about.sections[1].body[0]}</p>
+            <Link className="text-link" href="/about/">Read about MENA ORG and the local leadership <ArrowRight aria-hidden="true" size={17} /></Link>
           </Reveal>
           <div className="about__axis" aria-hidden="true"><Globe2 /><span>OPEN DATA / GLOBAL COLLABORATION</span></div>
         </div>
@@ -80,6 +112,26 @@ export default function HomePage() {
             <Reveal><span>02</span><strong>MARS</strong></Reveal>
             <Reveal><span>03</span><strong>BEYOND</strong></Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Brief §3, in summary. The full list lives on /event. */}
+      <section className="home-event section" id="the-event" aria-labelledby="home-event-title">
+        <div className="shell home-event__grid">
+          <div className="section-marker section-marker--dark"><span>03</span> THE EVENT</div>
+          <Reveal>
+            <h2 id="home-event-title">{eventPage.subheading}</h2>
+            <p className="lead-copy">{eventPage.participantsWillLabel}</p>
+            <ul className="marker-list">
+              {eventPage.participantsWill.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Link className="text-link" href="/event/">See the full two-day experience <ArrowRight aria-hidden="true" size={17} /></Link>
+          </Reveal>
+        </div>
+        <div className="home-band home-band--inset">
+          <PlaceholderImage id="home-about-teaser" />
         </div>
       </section>
 
@@ -163,10 +215,10 @@ export default function HomePage() {
       <section className="participants section section--light" aria-labelledby="participants-title">
         <div className="shell participants__grid">
           <div className="section-marker"><span>06</span> WHO CAN JOIN</div>
-          <Reveal><h2 id="participants-title">Different minds.<br />Shared mission.</h2></Reveal>
-          <p>Space Apps welcomes varied ages, professions, and skill levels. You do not need to be a software developer to contribute.</p>
+          <Reveal><h2 id="participants-title">{eventPage.who.heading}</h2></Reveal>
+          <p>{eventPage.who.closing}</p>
           <div className="participant-roles">
-            {participantProfiles.map((profile, index) => <span key={profile}><small>{String(index + 1).padStart(2, "0")}</small>{profile}</span>)}
+            {eventPage.who.groups.map((group, index) => <span key={group}><small>{String(index + 1).padStart(2, "0")}</small>{group}</span>)}
           </div>
         </div>
       </section>
@@ -174,17 +226,40 @@ export default function HomePage() {
       <section className="participation section" aria-labelledby="participation-title">
         <div className="shell participation__header">
           <div className="section-marker section-marker--dark"><span>07</span> HOW IT WORKS</div>
-          <Reveal><h2 id="participation-title">Your next step.<br />The official platform.</h2></Reveal>
-          <p>Explore the Jordan Local Events here, then register and submit your project through the official NASA Space Apps platform. This website does not collect registrations.</p>
+          <Reveal><h2 id="participation-title">Your next step.<br />Both matter.</h2></Reveal>
+          {/*
+            This said "This website does not collect registrations." It does now.
+            What has not changed is that official NASA registration is separate
+            and required — step 02 registers here, step 03 registers officially.
+            The full version of that message is on /register/confirmation.
+          */}
+          <p>Register for Amman or Aqaba on this website, then complete your registration on the official NASA Space Apps platform. Both are required to take part.</p>
         </div>
         <ol className="participation__steps shell">
           {participationSteps.map((step) => (
-            <li key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.detail}</p></div></li>
+            <li key={step.number}>
+              <span>{step.number}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+                {"href" in step && step.href ? (
+                  step.external ? (
+                    <a className="text-link" href={step.href} target="_blank" rel="noreferrer">
+                      Official NASA Space Apps platform <ArrowUpRight aria-hidden="true" size={16} />
+                    </a>
+                  ) : (
+                    <Link className="text-link" href={step.href}>
+                      Register for Amman or Aqaba <ArrowRight aria-hidden="true" size={16} />
+                    </Link>
+                  )
+                ) : null}
+              </div>
+            </li>
           ))}
         </ol>
         <div className="official-callout shell">
           <Globe2 aria-hidden="true" />
-          <div><strong>Official registration is mandatory.</strong><p>Never share your NASA password with this local website or anyone on the organizing team.</p></div>
+          <div><strong>Official NASA registration is mandatory, and separate.</strong><p>Registering here reserves your place at the local event; it is not your NASA Space Apps registration. Never share your NASA password with this website or with anyone on the organizing team.</p></div>
           <a href={officialLinks.register} target="_blank" rel="noreferrer">Official website <ArrowUpRight aria-hidden="true" size={17} /></a>
         </div>
       </section>
@@ -193,17 +268,32 @@ export default function HomePage() {
         <Starfield className="starfield--cta" />
         <div className="final-cta__orbit" aria-hidden="true" />
         <div className="shell final-cta__inner">
-          <p className="eyebrow">AMMAN + AQABA / NOVEMBER 14—15</p>
+          <p className="eyebrow">AMMAN + AQABA / {event.datesShort}</p>
           <h2 id="cta-title">The Next Frontier<br />starts here.</h2>
-          <Link className="button button--primary button--large" href="/register">Register for 2026 <ArrowRight aria-hidden="true" size={20} /></Link>
+          <Link className="button button--primary button--large" href="/register/">REGISTER NOW <ArrowRight aria-hidden="true" size={20} /></Link>
         </div>
       </section>
 
+      {/* Brief §12, in summary. The archive itself stays on /2025. */}
       <aside className="archive-callout" aria-label="Previous edition">
         <div className="shell archive-callout__inner">
           <span>ARCHIVE / 2025</span>
-          <div><h2>See where Jordan’s<br />Space Apps story began.</h2><p>Explore the verified 2025 Amman edition, photography, and winning teams.</p></div>
-          <Link href="/2025">Explore 2025 <ArrowRight aria-hidden="true" /></Link>
+          <div>
+            <h2>{experience2025.heading}</h2>
+            <p>{experience2025.intro}</p>
+            <dl className="stat-row stat-row--compact">
+              {experience2025.stats.map((stat) => (
+                <div className="stat" key={stat.label}>
+                  <dt className="stat__value">{stat.value}</dt>
+                  <dd className="stat__label">{stat.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Link href="/2025/">Explore 2025 <ArrowRight aria-hidden="true" /></Link>
+        </div>
+        <div className="home-band home-band--inset shell">
+          <PlaceholderImage id="home-2025-teaser" />
         </div>
       </aside>
     </>

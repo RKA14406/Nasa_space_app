@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MotionProvider } from "@/components/MotionProvider";
 import { siteHref, siteUrl } from "@/lib/site";
+import { contentSecurityPolicy } from "@/lib/csp";
 
 export const viewport: Viewport = { themeColor: "#07173f" };
 
@@ -43,6 +44,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        {/*
+          CSP as a meta tag: GitHub Pages cannot set response headers. See
+          src/lib/csp.ts for what that costs — frame-ancestors and reporting are
+          unavailable this way, and the policy does not pretend otherwise.
+        */}
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy()} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+      </head>
       <body>
         <MotionProvider>
         <a className="skip-link" href="#main-content">Skip to main content</a>

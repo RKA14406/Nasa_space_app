@@ -108,3 +108,46 @@ test("the footer keeps the client's list and no longer claims nothing is collect
   await expect(footer).toContainText("does not replace registration on the");
   await expect(footer).toContainText("© 2026 NASA Space Apps Challenge – Amman & Aqaba");
 });
+
+test("the homepage carries the brief's copy and its teasers", async ({ page }) => {
+  await page.goto(sitePath());
+  await expect(page.getByText(
+    "Join the world's largest annual global hackathon and use NASA's open data to solve real-world challenges on Earth and in space."
+  )).toBeVisible();
+
+  // REGISTER NOW and LEARN MORE, as the client named them.
+  await expect(page.locator(".hero__actions").getByRole("link", { name: /REGISTER NOW/ })).toHaveAttribute("href", /\/register\/$/);
+  await expect(page.locator(".hero__actions").getByRole("link", { name: /LEARN MORE/ })).toHaveAttribute("href", /\/event\/$/);
+
+  // One teaser per full page: about, event, 2025.
+  await expect(page.getByRole("heading", { name: "ABOUT NASA SPACE APPS CHALLENGE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A Two-Day Innovation Experience" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "OUR 2025 EXPERIENCE" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Read about MENA ORG/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /See the full two-day experience/ })).toBeVisible();
+});
+
+test("the homepage no longer says it collects nothing, and keeps official registration mandatory", async ({ page }) => {
+  await page.goto(sitePath());
+  await expect(page.locator("main")).not.toContainText("does not collect registrations");
+  await expect(page.locator(".official-callout")).toContainText("mandatory, and separate");
+  await expect(page.locator(".official-callout")).toContainText("not your NASA Space Apps registration");
+});
+
+test("no stale November 14—15 survives anywhere on the homepage", async ({ page }) => {
+  // The final CTA carried the old dates as a hardcoded literal, so the phase 1
+  // change to event.ts could not reach it.
+  await page.goto(sitePath());
+  await expect(page.locator("body")).not.toContainText("14—15");
+  await expect(page.locator("body")).not.toContainText("14–15");
+});
+
+test("homepage image slots are placeholders at their real dimensions", async ({ page }) => {
+  await page.goto(sitePath());
+  for (const id of ["home-hero", "home-about-teaser", "home-2025-teaser"]) {
+    await expect(page.locator(`[data-image-slot="${id}"]`), id).toHaveCount(1);
+  }
+  const hero = page.locator('[data-image-slot="home-hero"]');
+  const box = await hero.boundingBox();
+  expect(box!.width / box!.height).toBeCloseTo(2560 / 1440, 1);
+});

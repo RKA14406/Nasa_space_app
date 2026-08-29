@@ -14,7 +14,7 @@ import {
   validateStep,
   type FormState
 } from "@/lib/registration-form";
-import { messages, parseRetryAfter, toResult } from "@/lib/registration-client";
+import { messages, parseRetryAfter, RETRY_AFTER_FALLBACK_SECONDS, toResult } from "@/lib/registration-client";
 
 const fixture = JSON.parse(readFileSync("fixtures/registration.valid.json", "utf8")) as RegistrationRequestV1;
 
@@ -285,10 +285,27 @@ describe("Retry-After parsing", () => {
     expect(parseRetryAfter("Sat, 29 Aug 2026 10:00:30 GMT", now)).toBe(30);
   });
 
-  it("falls back to 60 rather than 0 when the header is missing or unparseable", () => {
+  it("falls back rather than to 0 when the header is missing or unparseable", () => {
     // Counting down from zero would invite the participant to hammer an
     // endpoint that is already rate limiting them.
-    expect(parseRetryAfter(null)).toBe(60);
-    expect(parseRetryAfter("soon")).toBe(60);
+    expect(parseRetryAfter(null)).toBe(RETRY_AFTER_FALLBACK_SECONDS);
+    expect(parseRetryAfter("soon")).toBe(RETRY_AFTER_FALLBACK_SECONDS);
+    expect(RETRY_AFTER_FALLBACK_SECONDS).toBeGreaterThan(0);
+  });
+
+  it("prefers the real value over the fallback whenever one is readable", () => {
+    // The two paths, side by side. `null` is what headers.get returns when the
+    // server sets Retry-After but does not expose it cross-origin (P5-D) --
+    // indistinguishable, from here, from a response that never had one.
+    expect(parseRetryAfter("3")).toBe(3);
+    expect(parseRetryAfter(null)).toBe(RETRY_AFTER_FALLBACK_SECONDS);
+    expect(parseRetryAfter("3")).not.toBe(RETRY_AFTER_FALLBACK_SECONDS);
+  });
+
+  it("uses the real value in the message the participant reads", () => {
+    const exposed = toResult(429, { ok: false, error: { code: "RATE_LIMITED" as never, message: "x" } }, { retryAfter: "3" }, "amman");
+    const hidden = toResult(429, { ok: false, error: { code: "RATE_LIMITED" as never, message: "x" } }, { retryAfter: null }, "amman");
+    expect(exposed).toMatchObject({ kind: "rateLimited", retryAfterSeconds: 3 });
+    expect(hidden).toMatchObject({ kind: "rateLimited", retryAfterSeconds: RETRY_AFTER_FALLBACK_SECONDS });
   });
 });
