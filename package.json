@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/finalize-export.mjs",
+    "dev": "node scripts/check-config.mjs && next dev",
+    "build": "node scripts/check-config.mjs && next build && node scripts/finalize-export.mjs",
     "start": "node scripts/serve-static.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

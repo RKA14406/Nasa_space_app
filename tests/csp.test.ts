@@ -147,3 +147,36 @@ describe("the policy itself", () => {
     }
   });
 });
+
+describe("the preflight and the render-time check agree", () => {
+  // scripts/check-config.mjs re-implements these rules in plain JS because it
+  // runs before any TypeScript is compiled. Duplication is only safe if it
+  // cannot drift, so every input is put through both.
+  const cases = [
+    "",
+    "https://api.example.org",
+    "https://api.example.org/",
+    "https://api.example.org/v1/registration",
+    "http://localhost:3001",
+    "api.example.org",
+    "javascript:alert(1)",
+    "ftp://api.example.org",
+    "not a url at all"
+  ];
+
+  it.each(cases)("agrees on %j", async value => {
+    const { apiBaseUrlProblem } = await import("../scripts/check-config.mjs");
+    const preflightRejects = apiBaseUrlProblem(value.replace(/\/$/, "")) !== null;
+
+    const renderRejects = await withApiBaseUrl(value, ({ apiOrigin }) => {
+      try {
+        apiOrigin();
+        return false;
+      } catch {
+        return true;
+      }
+    });
+
+    expect(renderRejects, `disagreement on ${JSON.stringify(value)}`).toBe(preflightRejects);
+  });
+});

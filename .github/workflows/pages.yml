@@ -42,12 +42,12 @@ jobs:
           # Baked in at build time: changing the variable does nothing until
           # this workflow runs again. Re-run it after any change.
           #
-          # The fallback keeps the build and the e2e suite meaningful while the
-          # backend has no deployed origin. Once it does, set the variable --
-          # leaving the fallback in production would point the live form at a
-          # localhost that does not exist, and every submission would fail with
-          # the network error.
-          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
+          # No fallback. An unset variable fails the build with a message naming
+          # it (scripts/check-config.mjs), which is the point: the previous
+          # localhost default would have shipped a live site whose form posts to
+          # a machine that does not exist, and every submission would fail with
+          # the generic network error.
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
       - run: npx playwright install --with-deps msedge
       - run: npm run test:e2e
       - name: Upload website only
