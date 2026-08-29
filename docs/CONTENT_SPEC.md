@@ -684,14 +684,15 @@ What is in scope: build both pages with the placeholder treatment, wire `consent
 
 ## §9 — Open questions for the client
 
-1. **Google Drive access.** Grant access to "NASA Space Apps Amman & Aqaba – Website Assets", or export the files. Blocks all final visuals. The brief also asks us to say what is missing — that answer is impossible until the folder can be seen.
-2. **Hero: video or still?** The brief says "Hero Image / Video". Does a usable hero video exist, or is the hero a still?
-3. **FAQ answers.** All ten questions were supplied; none of the answers were.
-4. **`/challenges` before the 2026 statements.** Should each future card carry the official NASA challenge link, and should the shell link to the official 2026 page in the meantime?
-5. **Social URLs.** Full Instagram and LinkedIn URLs. The brief gives the handle `@NASA_SpaceApps_Amman` and describes the LinkedIn as "Official NASA Space Apps Amman / MENA LinkedIn" without a link.
-6. **Legal review.** Who owns it, and by when? It gates launch.
-7. **Registration deadline**, and whether registration should show a countdown once the date is set.
-8. **Local eligibility requirements** — needed before `/faq` "Who can participate?" can be answered honestly.
+1. **Confirm both venues.** The partnership deck's cover names **"The ARC (King Hussein Business Park)"** beside the dates, which appears to answer the Amman venue — but a proposal deck is not client approval, no Aqaba venue is named anywhere in it, and the deck does not say which city the ARC refers to. `venue-amman`, `venue-aqaba`, `address-amman` and `address-aqaba` all stay placeholders until both are confirmed in writing.
+2. **Google Drive access.** Grant access to "NASA Space Apps Amman & Aqaba – Website Assets", or export the files. Blocks all final visuals. The brief also asks us to say what is missing — that answer is impossible until the folder can be seen.
+3. **Hero: video or still?** The brief says "Hero Image / Video". Does a usable hero video exist, or is the hero a still?
+4. **FAQ answers.** All ten questions were supplied; none of the answers were.
+5. **`/challenges` before the 2026 statements.** Should each future card carry the official NASA challenge link, and should the shell link to the official 2026 page in the meantime?
+6. **Social URLs.** Full Instagram and LinkedIn URLs. The brief gives the handle `@NASA_SpaceApps_Amman` and describes the LinkedIn as "Official NASA Space Apps Amman / MENA LinkedIn" without a link.
+7. **Legal review.** Who owns it, and by when? It gates launch.
+8. **Registration deadline**, and whether registration should show a countdown once the date is set.
+9. **Local eligibility requirements** — needed before `/faq` "Who can participate?" can be answered honestly.
 
 **Deliberately not asked:** `ageGroup`, `guardianAcknowledged` and `nasaStatus` (§7.c), and the backend origin — the backend is ours and not yet deployed.
 

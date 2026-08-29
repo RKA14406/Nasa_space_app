@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { archive2025 } from "@/content/event";
-import { experience2025 } from "@/content/pages";
+import { experience2025, gallery } from "@/content/pages";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Reveal } from "@/components/Reveal";
 import { assetPath, siteHref } from "@/lib/site";
@@ -74,6 +74,19 @@ export default function ArchivePage() {
         <div className="archive-gallery__grid shell">
           <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-hacking.webp")} alt="Participants collaborating at laptops during the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 58vw" /></Reveal>
           <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-vr.webp")} alt="Participant testing a virtual reality experience at the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 42vw" /></Reveal>
+        </div>
+        {/*
+          Four further 2025 photographs, from the page of the partnership deck
+          headed "NASA Space Apps Challenge 2025". Provenance matters here: the
+          deck also contains MENA ORG photographs from other events, and those
+          are deliberately not used anywhere. See ASSET_SOURCES.md.
+        */}
+        <div className="archive-gallery__grid archive-gallery__grid--wide shell">
+          {gallery.items.map((item) => (
+            <Reveal variant="soft" key={item.src}>
+              <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 100vw, 33vw" />
+            </Reveal>
+          ))}
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Placeholder } from "@/components/Placeholder";
+import Image from "next/image";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
+import { assetPath } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 import { gallery } from "@/content/pages";
 import { siteHref } from "@/lib/site";
@@ -35,8 +37,20 @@ export default function GalleryPage() {
         */}
         <Reveal variant="image">
           <div className="gallery-grid">
-            {[0, 1, 2, 3, 4, 5].map((index) => (
-              <PlaceholderImage id="gallery-item" key={index} />
+            {/*
+              Every photograph here is from 2025 and is labelled as such. The
+              2026 event has not happened, so an unlabelled photo on this page
+              would read as a picture of it.
+            */}
+            {gallery.items.map((item) => (
+              <figure className="gallery-item" key={item.src}>
+                <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 100vw, 33vw" />
+                <figcaption className="gallery-item__year">{item.year}</figcaption>
+              </figure>
+            ))}
+            {/* Slots still waiting on the organizer's asset Drive. */}
+            {[0, 1].map((index) => (
+              <PlaceholderImage id="gallery-item" key={`pending-${index}`} />
             ))}
           </div>
         </Reveal>

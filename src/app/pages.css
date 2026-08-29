@@ -640,3 +640,46 @@ h1, h2, h3 {
   margin-top: 10px;
   font-size: 0.9rem;
 }
+
+/*
+ * Gallery items carry a visible year. Every photograph the site has is from
+ * 2025; the 2026 event has not happened, so an unlabelled photo here would read
+ * as a picture of it. This is the archival treatment DESIGN.md asks for,
+ * travelling with the image rather than being a property of the page.
+ */
+.gallery-item {
+  position: relative;
+  margin: 0;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-item__year {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: var(--deep-blue);
+  color: var(--neon-yellow);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.archive-gallery__grid--wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.archive-gallery__grid--wide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

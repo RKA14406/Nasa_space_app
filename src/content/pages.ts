@@ -175,7 +175,23 @@ export const gallery = {
     "Amman",
     "Aqaba"
   ],
-  placeholder: "gallery-images" satisfies PlaceholderId
+  placeholder: "gallery-images" satisfies PlaceholderId,
+
+  /**
+   * Photographs confirmed as NASA Space Apps 2025, from the partnership deck's
+   * page headed "NASA Space Apps Challenge 2025".
+   *
+   * DESIGN.md restricts 2025 imagery to /2025. The brief's §13 lists "NASA
+   * Space Apps 2025" as a Gallery subject, and the brief is newer, so it wins —
+   * but the archival marking travels with each photo so nothing here can be
+   * mistaken for the 2026 event that has not happened yet.
+   */
+  items: [
+    { src: "/images/2025/2025-vr-demo.webp", alt: "A participant trying a virtual reality headset under blue stage lighting at the 2025 event", year: "2025" },
+    { src: "/images/2025/2025-participants.webp", alt: "Participants seated together, one holding up a phone, at the 2025 event", year: "2025" },
+    { src: "/images/2025/2025-audience.webp", alt: "The audience watching a presentation under green stage lighting at the 2025 event", year: "2025" },
+    { src: "/images/2025/2025-portrait-moment.webp", alt: "A participant photographed during the 2025 event", year: "2025" }
+  ]
 } as const;
 
 /**

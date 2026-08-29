@@ -72,13 +72,13 @@ export default function HomePage() {
       </HeroExperience>
 
       {/*
-        The client asked for a strong hero image or video at the top of the page.
-        The starfield composition above is the hero backdrop DESIGN.md specifies,
-        so the photograph gets its own full-bleed band directly beneath it. When
-        the asset Drive lands, whether it replaces the canvas or stays a band is
-        the client's call — the slot and its dimensions are ready either way.
+        The client's official key visual, directly beneath the hero. The
+        starfield composition above remains the hero backdrop DESIGN.md
+        specifies; this is the photographic counterpart the brief asked for.
+        It is cropped to imagery only — the artwork's own type would otherwise
+        repeat the h1 immediately above it.
       */}
-      <section className="home-band" aria-hidden="true">
+      <section className="home-band" aria-labelledby="hero-title">
         <PlaceholderImage id="home-hero" priority />
       </section>
 
