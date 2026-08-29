@@ -151,3 +151,34 @@ test("homepage image slots are placeholders at their real dimensions", async ({ 
   const box = await hero.boundingBox();
   expect(box!.width / box!.height).toBeCloseTo(2560 / 1440, 1);
 });
+
+test("security headers are real response headers, not a meta tag", async ({ page }) => {
+  // The whole reason static export was dropped. A meta tag cannot carry
+  // frame-ancestors or HSTS, so this asserts the delivery mechanism as much as
+  // the values: if someone reinstates output: "export", headers stop being
+  // emitted and this fails rather than the site quietly losing its protections.
+  const response = await page.goto(sitePath("/register/"));
+  const headers = response!.headers();
+
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toContain("connect-src 'self'");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["strict-transport-security"]).toContain("max-age=");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+
+  // And the old delivery mechanism is gone, not merely duplicated.
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(0);
+});
+
+test("the CSP allows the backend the form posts to", async ({ page }) => {
+  const response = await page.goto(sitePath("/register/"));
+  const csp = response!.headers()["content-security-policy"];
+  const connectSrc = csp.split(";").map(part => part.trim()).find(part => part.startsWith("connect-src"))!;
+  const apiOrigin = connectSrc.split(/\s+/).find(token => /^https?:\/\//.test(token));
+
+  // A CSP that blocks our own API fails silently: the browser refuses the
+  // request and the page shows a network error identical to the backend
+  // being down.
+  expect(apiOrigin, "connect-src must name the API origin").toBeTruthy();
+});

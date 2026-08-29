@@ -132,11 +132,18 @@ describe("the policy itself", () => {
     expect(d["frame-src"]).toEqual(["'none'"]);
   });
 
-  it("claims no directive that a meta tag silently ignores", async () => {
-    // frame-ancestors and report-to are header-only. Listing them would read as
-    // clickjacking protection the site does not actually have.
+  it("now carries frame-ancestors, which only works as a real header", async () => {
+    // This assertion is inverted from what it was. While the policy shipped in
+    // a <meta> tag, frame-ancestors was ignored, so listing it would have read
+    // as clickjacking protection the site did not have. Delivered from
+    // next.config.ts it is enforced, so its ABSENCE would now be the defect.
+    expect(directives(await policy())["frame-ancestors"]).toEqual(["'none'"]);
+  });
+
+  it("still claims no reporting endpoint, because none is configured", async () => {
+    // report-uri/report-to would work as headers now, but nothing collects the
+    // reports. Naming an endpoint that does not exist is worse than silence.
     const text = await policy();
-    expect(text).not.toContain("frame-ancestors");
     expect(text).not.toContain("report-to");
     expect(text).not.toContain("report-uri");
   });

@@ -21,6 +21,19 @@ const { loadEnvConfig } = nextEnv;
 // sees the same values the build will.
 loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production", { info: () => {}, error: () => {} });
 
+/**
+ * True when the value points at a developer's own machine.
+ *
+ * Moved here from finalize-export.mjs, which used to scan the exported HTML for
+ * "localhost" after every build. That script is gone with the static export, so
+ * the check moved to the one place that runs before every build and dev start.
+ * Checking the value is also stricter than scanning output: it cannot be fooled
+ * by an origin that happens not to appear in the pre-rendered HTML.
+ */
+export function isLocalApiOrigin(value) {
+  return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/.test(value);
+}
+
 /** Returns a human-readable problem, or null when the value is usable. */
 export function apiBaseUrlProblem(value) {
   if (!value) return "NEXT_PUBLIC_API_BASE_URL is not set";
@@ -45,7 +58,35 @@ export function apiBaseUrlProblem(value) {
 const invokedDirectly = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop());
 
 if (invokedDirectly) {
-  const problem = apiBaseUrlProblem((process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, ""));
+  const apiBaseUrlValue = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+  const problem = apiBaseUrlProblem(apiBaseUrlValue);
+
+  const isProductionBuild =
+    process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+
+  // A production build against localhost is not a warning, it is a broken
+  // deployment: the form posts to a machine that does not exist and every
+  // submission fails with the generic network error.
+  if (!problem && isLocalApiOrigin(apiBaseUrlValue) && isProductionBuild) {
+    console.error(
+      [
+        "",
+        "  Configuration error",
+        `  NEXT_PUBLIC_API_BASE_URL points at a local machine (${apiBaseUrlValue})`,
+        "  but this is a production build.",
+        "",
+        "  Every registration would fail with the generic network error.",
+        "  Set it to the deployed backend origin, for example:",
+        "    https://spaceapp-back.vercel.app",
+        ""
+      ].join("\n")
+    );
+    process.exit(1);
+  }
+
+  if (!problem && isLocalApiOrigin(apiBaseUrlValue)) {
+    console.warn(`  Building against a local backend (${apiBaseUrlValue}). Fine for development; not deployable.`);
+  }
 
   if (problem) {
     console.error(

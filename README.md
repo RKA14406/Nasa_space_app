@@ -23,7 +23,7 @@ Open [localhost:3000](http://localhost:3000). Production images and fonts are in
 
 ## Environment
 
-No credentials or database are required, and there are no secrets: every `NEXT_PUBLIC_*` value is compiled into a bundle anyone can read. `NEXT_PUBLIC_API_BASE_URL` points at the registration backend and is baked in at **build** time — changing it needs a rebuild, not a config change. See [.env.example](.env.example) for it and for the public URL and base-path settings. Production defaults to `/Nasa_space_app`; development defaults to `/`. A custom domain needs an empty base path and its own canonical URL, followed by a rebuild.
+No credentials or database are required, and there are no secrets: every `NEXT_PUBLIC_*` value is compiled into a bundle anyone can read. `NEXT_PUBLIC_API_BASE_URL` points at the registration backend and is baked in at **build** time — changing it needs a rebuild, not a config change. See [.env.example](.env.example). The site is served from the domain root on Vercel, so there is no base path; a custom domain needs only its own `NEXT_PUBLIC_SITE_URL`, followed by a redeploy.
 
 ## Build and preview
 
@@ -32,13 +32,15 @@ npm run build
 npm start
 ```
 
-Open [localhost:3000/Nasa_space_app/](http://localhost:3000/Nasa_space_app/). The build generates a complete static site in `out/` and copies its actual homepage to the root `index.html`. Edit `src/`, then rebuild; do not hand-edit generated HTML. The HTML needs the companion assets in `out/`, so preview it through the server rather than opening it with `file://`.
+Open [localhost:3000](http://localhost:3000). `npm run build && npm start` previews the production build the way Vercel serves it, including the security headers, which `next dev` does not apply.
 
-## GitHub Pages
+## Deployment
 
-[Live website](https://rka14406.github.io/Nasa_space_app/)
+[Live website](https://spaceapp-front.vercel.app/)
 
-Pushes to `main` run `.github/workflows/pages.yml`: verify, build and deploy `out/` to GitHub Pages. Pages uses **GitHub Actions**, not the repository root as a raw publishing folder. The deployed entry is `index.html`; build caches and QA artifacts are not committed.
+Vercel builds and deploys on push. `.github/workflows/ci.yml` runs lint, typecheck, the unit suite, the build, the e2e suite and `npm audit` — Vercel runs none of those, so CI is what stops a broken commit reaching the deployment.
+
+The site was previously a static export on GitHub Pages. It is no longer: `output: "export"` cannot emit response headers, and the Content-Security-Policy now ships as one (see `next.config.ts`). That is what makes `frame-ancestors` and HSTS possible; a `<meta>` tag ignores both.
 
 ## Routes
 
@@ -57,7 +59,7 @@ Pushes to `main` run `.github/workflows/pages.yml`: verify, build and deploy `ou
 
 Routes beyond `/`, `/register/`, `/2025/` and `/privacy/` are being built out; see [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).
 
-Production routes are prefixed with `/Nasa_space_app`.
+Routes are served from the domain root. There is no base path.
 
 ## Registration
 
@@ -77,7 +79,7 @@ npm run build
 npm run test:e2e
 ```
 
-E2E tests preview the exported site on port 4173 using Microsoft Edge (`npx playwright install msedge` if absent). They check static routes, assets, registration links, accessibility and desktop/mobile motion; no registration records are created.
+E2E tests preview the production build on port 4173 using Microsoft Edge (`npx playwright install msedge` if absent). They check static routes, assets, registration links, accessibility and desktop/mobile motion; no registration records are created.
 
 ## Status
 

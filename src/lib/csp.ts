@@ -1,33 +1,22 @@
 import { apiBaseUrl } from "./registration-client";
 
 /**
- * The Content Security Policy, shipped as a <meta http-equiv> tag.
+ * The Content Security Policy, delivered as a real response header from
+ * next.config.ts.
  *
- * WHAT A META TAG CANNOT DO
- * GitHub Pages serves static files and cannot set response headers, so this is
- * the only delivery mechanism available. Two directives are ignored entirely
- * when delivered this way and are therefore NOT part of this policy:
+ * IT USED TO BE A <meta> TAG, because GitHub Pages cannot set response headers.
+ * That cost two things a meta tag can never carry, both now restored:
+ *   - `frame-ancestors` — clickjacking protection, ignored in meta.
+ *   - reporting (`report-uri` / `report-to`), also ignored in meta.
+ * HSTS is not a CSP directive and is set alongside this in next.config.ts.
  *
- *   - frame-ancestors — clickjacking protection. Unavailable. Nothing here
- *     prevents the site being framed; that needs a real response header, which
- *     means moving off Pages to a host that can set one.
- *   - Strict-Transport-Security — not a CSP directive at all, but worth stating
- *     alongside: it is a header only. GitHub Pages sets its own HSTS on
- *     *.github.io, so the default domain is covered by GitHub rather than by us;
- *     a custom domain would need HSTS from whatever fronts it.
- *
- * `report-uri`/`report-to` are also ignored in meta, so violations are visible
- * in the browser console and nowhere else. This policy is a real reduction in
- * attack surface, not a complete one, and the gap is the point of this comment.
- *
- * WHY 'unsafe-inline' IS PRESENT
- * Next.js static export inlines its bootstrap and route data as <script> tags.
- * A nonce has to be generated per response, which requires a server; there is
- * none. So script-src cannot be tightened without either giving up static
- * export or hashing every inline script on every build. Recorded rather than
- * hidden: this is the weakest part of the policy.
+ * WHY 'unsafe-inline' IS STILL PRESENT
+ * Next inlines its bootstrap and route payload as <script> tags. Tightening
+ * this needs a per-request nonce, which needs the response to be generated per
+ * request — now possible without static export, but it requires proxy wiring
+ * and a nonce threaded through the layout. Recorded as the weakest part of the
+ * policy and the obvious next hardening step, not done here.
  */
-
 /** Thrown at build time. A CSP problem must never become a runtime surprise. */
 export class CspConfigurationError extends Error {
   constructor(detail: string) {
@@ -108,6 +97,10 @@ export function contentSecurityPolicy(): string {
     "font-src 'self'",
     `connect-src 'self' ${api}`,
     "frame-src 'none'",
+    // Only enforceable as a header. It was deliberately absent while this
+    // shipped in a <meta> tag, because listing it there would have read as
+    // protection the site did not have.
+    "frame-ancestors 'none'",
     "manifest-src 'self'",
     "upgrade-insecure-requests"
   ].join("; ");

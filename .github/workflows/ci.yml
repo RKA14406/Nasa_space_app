@@ -1,0 +1,47 @@
+name: CI
+
+# Replaces pages.yml, deleted in the move to Vercel. Vercel builds and deploys
+# on push by itself, but it does not run lint, the unit suite or the e2e suite —
+# so without this the migration would have silently removed all CI.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      # Required: the build fails without it (scripts/check-config.mjs), and the
+      # CSP takes connect-src from this exact value. A repository VARIABLE, not
+      # a secret — every NEXT_PUBLIC_* value ships in a readable bundle.
+      NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'https://spaceapp-back.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          # The suite drives Chromium in CI; the local config uses msedge.
+          PLAYWRIGHT_BROWSER: chromium
+
+      - run: npm audit --audit-level=high

@@ -89,16 +89,21 @@ test("registration navigation and archive navigation survive static route transi
   await expect(page.locator(".archive-hero h1")).toContainText("2025");
 });
 
-test("public assets and metadata retain the Pages base path", async ({ page, request }) => {
+test("public assets and metadata are served from the domain root", async ({ page, request }) => {
+  // Was "retain the Pages base path". Inverted by the move to Vercel: the base
+  // path was the repo name and existed only because Pages serves project sites
+  // from a sub-path. An asset URL carrying it now would 404.
   for (const route of ["/", "/register/", "/2025/", "/privacy/"]) {  // /register/ now has a form
     await page.goto(sitePath(route));
     const assets = await page.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src")));
     for (const asset of assets) {
-      expect(asset).toMatch(new RegExp("^" + sitePath("/images/")));
+      expect(asset, "assets must be root-relative").toMatch(/^\/(images|_next)\//);
+      expect(asset).not.toContain("Nasa_space_app");
       expect((await request.get(asset!)).status()).toBe(200);
     }
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).not.toMatch(/localhost|127\.0\.0\.1/);
+    expect(canonical).not.toContain("github.io");
     expect(canonical).toContain(route);
     // /register/ carries the registration form since phase 4; the other three
     // static routes still collect nothing.

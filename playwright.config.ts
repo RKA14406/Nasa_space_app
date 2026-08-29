@@ -20,7 +20,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 5"], channel: "msedge" } }
   ],
   webServer: {
-    command: "npm start -- --port 4173",
+    command: "next start -p 4173",
     url: `${previewOrigin}${sitePath()}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000
