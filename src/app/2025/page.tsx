@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { archive2025 } from "@/content/event";
+import { experience2025 } from "@/content/pages";
+import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Reveal } from "@/components/Reveal";
 import { assetPath, siteHref } from "@/lib/site";
 
@@ -31,6 +33,27 @@ export default function ArchivePage() {
           <div className="section-marker"><span>01</span> THE EDITION</div>
           <h2>A local story,<br />preserved clearly.</h2>
           <div><p>This archive contains only material supplied for the 2025 Amman edition. It is intentionally separated from current 2026 registration, leadership, venues, and event details.</p><p>The photographs document teams working, experimenting, and presenting during the local challenge.</p></div>
+        </div>
+      </section>
+
+      {/* Client brief §12, verbatim. The stats describe 2025 and stay on /2025. */}
+      <section className="archive-experience section" aria-labelledby="experience-title">
+        <div className="shell">
+          <div className="section-marker section-marker--dark"><span>02</span> THE NUMBERS</div>
+          <h2 id="experience-title">{experience2025.heading}</h2>
+          <p className="archive-experience__intro">{experience2025.intro}</p>
+          <dl className="stat-row">
+            {experience2025.stats.map((stat) => (
+              <div className="stat" key={stat.label}>
+                <dt className="stat__value">{stat.value}</dt>
+                <dd className="stat__label">
+                  {stat.label}
+                  {"detail" in stat ? <span className="stat__detail">{stat.detail}</span> : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <PlaceholderImage id="2025-stats-band" className="archive-experience__band" />
         </div>
       </section>
 

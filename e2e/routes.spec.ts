@@ -1,0 +1,103 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { sitePath } from "./site-path";
+
+/**
+ * Phase 3's definition of done: every route reachable, axe-clean at serious and
+ * critical, and no horizontal overflow at 390, 768 and 1440.
+ *
+ * Horizontal overflow is checked by measuring the document against the viewport
+ * rather than by asserting a CSS property. A page can have `overflow-x: hidden`
+ * on the body and still be broken — the content is clipped instead of scrolling,
+ * which looks fine in a screenshot and is unusable on a phone.
+ */
+const routes = [
+  "/", "/about/", "/event/", "/locations/", "/challenges/",
+  "/2025/", "/gallery/", "/faq/", "/contact/", "/register/", "/privacy/", "/terms/"
+];
+
+for (const route of routes) {
+  test(`${route} is reachable and renders its heading`, async ({ page }) => {
+    const response = await page.goto(sitePath(route));
+    expect(response?.status(), route).toBeLessThan(400);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+}
+
+for (const route of ["/about/", "/event/", "/locations/", "/challenges/", "/gallery/", "/faq/", "/contact/", "/terms/"]) {
+  test(`${route} has no serious accessibility violations`, async ({ page }) => {
+    await page.goto(sitePath(route));
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const serious = results.violations.filter((violation) => ["serious", "critical"].includes(violation.impact || ""));
+    expect(serious.map((violation) => ({
+      id: violation.id,
+      nodes: violation.nodes.map((node) => ({ target: node.target, message: node.failureSummary }))
+    }))).toEqual([]);
+  });
+}
+
+for (const width of [390, 768, 1440]) {
+  test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(sitePath(route));
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth
+      }));
+      // One pixel of tolerance for sub-pixel layout rounding.
+      expect(overflow.scrollWidth, `${route} at ${width}px`).toBeLessThanOrEqual(overflow.clientWidth + 1);
+    }
+  });
+}
+
+test("navigation carries the nine client links and REGISTER NOW as a separate button", async ({ page }) => {
+  // The desktop nav is the landmark under test; the mobile menu is covered in site.spec.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(sitePath());
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(nav.getByRole("link")).toHaveText([
+    "HOME", "ABOUT", "THE EVENT", "LOCATIONS", "CHALLENGES", "2025", "GALLERY", "FAQ", "CONTACT"
+  ]);
+  // The button is deliberately outside the nav landmark, per the brief.
+  await expect(nav.getByRole("link", { name: /REGISTER NOW/ })).toHaveCount(0);
+  await expect(page.locator(".header-register")).toContainText("REGISTER NOW");
+});
+
+test("the current route is marked for assistive technology", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(sitePath("/about/"));
+  await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "ABOUT" })).toHaveAttribute("aria-current", "page");
+});
+
+test("challenges reads as coming soon and carries nothing from 2025", async ({ page }) => {
+  await page.goto(sitePath("/challenges/"));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2026 CHALLENGES");
+  await expect(page.locator('[data-placeholder="challenges-2026"]')).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("2025");
+});
+
+test("placeholders are visible as placeholders, not as content", async ({ page }) => {
+  await page.goto(sitePath("/faq/"));
+  const placeholders = page.locator("[data-placeholder]");
+  await expect(placeholders).toHaveCount(10);
+  await expect(placeholders.first()).toContainText("To be confirmed");
+});
+
+test("image placeholders reserve the photograph's space", async ({ page }) => {
+  await page.goto(sitePath("/gallery/"));
+  const slot = page.locator('[data-image-slot="gallery-item"]').first();
+  await expect(slot).toBeVisible();
+  const box = await slot.boundingBox();
+  // 1600×1200 is 4:3. If the aspect ratio were lost, dropping the real photo in
+  // later would reflow the page — which is the whole point of sizing them now.
+  expect(box!.width / box!.height).toBeCloseTo(4 / 3, 1);
+});
+
+test("the footer keeps the client's list and no longer claims nothing is collected", async ({ page }) => {
+  await page.goto(sitePath());
+  const footer = page.locator(".site-footer");
+  await expect(footer).not.toContainText("does not collect participant details");
+  await expect(footer).toContainText("does not replace registration on the");
+  await expect(footer).toContainText("© 2026 NASA Space Apps Challenge – Amman & Aqaba");
+});

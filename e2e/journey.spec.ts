@@ -35,7 +35,7 @@ test("mobile has full-sized waypoint navigation and a chapter-aligned vertical r
   await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-mobile-ready", "true");
   await expect(page.locator(".flight-map--desktop")).toBeHidden();
-  const waypoint = page.getByRole("link", { name: "NOV 14—15: Space Apps weekend", exact: true });
+  const waypoint = page.getByRole("link", { name: "NOV 13—14: Space Apps weekend", exact: true });
   await waypoint.scrollIntoViewIfNeeded();
   if (isMobile) await waypoint.tap(); else await waypoint.click();
   await expect(page.locator("#journey-step-3")).toBeFocused();
@@ -98,17 +98,19 @@ test("resizing the journey rebuilds geometry and reduced motion preserves waypoi
   await expect(next).toHaveAttribute("aria-current", "step");
 });
 
-test("city links connect to real Local Leads and navigation does not keep a stale section", async ({ page, isMobile }) => {
+test("city links connect to real Local Leads, and the nav marks the route not a section", async ({ page, isMobile }) => {
   await page.goto(sitePath());
   const link = page.getByRole("link", { name: "Meet the Aqaba Local Lead", exact: true });
   if (isMobile) await link.tap(); else await link.click();
   await expect(page).toHaveURL(/#lead-aqaba$/);
   await expect(page.locator("#lead-aqaba")).toBeInViewport();
-  await expect(page.locator('.desktop-nav a[href$="/#leads"]')).toHaveAttribute("aria-current", "location");
+  // The nav carried homepage section anchors until phase 3; it now carries the
+  // client's nine routes, so scrolling must not mark anything but HOME.
+  await expect(page.locator('.desktop-nav a[href="/"]')).toHaveAttribute("aria-current", "page");
   await page.locator(".organizer__grid").evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 120, behavior: "instant" }));
-  await expect(page.locator(".desktop-nav [aria-current]")).toHaveCount(0);
+  await expect(page.locator(".desktop-nav [aria-current]")).toHaveCount(1);
   await page.locator(".site-footer").scrollIntoViewIfNeeded();
-  await expect(page.locator(".desktop-nav [aria-current]")).toHaveCount(0);
+  await expect(page.locator(".desktop-nav [aria-current]")).toHaveCount(1);
 });
 
 test("mobile menu releases scroll when the layout changes to desktop", async ({ page }) => {

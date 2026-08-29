@@ -30,7 +30,7 @@ test("motion can be paused, resumed and disabled by a live OS preference", async
 test("journey waypoints support keyboard navigation and track the selected chapter", async ({ page }) => {
   await page.goto(sitePath());
   await expect(page.locator(".journey-flight")).toHaveAttribute("data-active", "0");
-  const waypoint = page.getByRole("link", { name: "NOV 14—15: Space Apps weekend", exact: true });
+  const waypoint = page.getByRole("link", { name: "NOV 13—14: Space Apps weekend", exact: true });
   await waypoint.scrollIntoViewIfNeeded();
   await waypoint.focus();
   await page.keyboard.press("Enter");
@@ -81,7 +81,7 @@ test("registration navigation and archive navigation survive static route transi
   await expect(page.locator(".hero")).toHaveAttribute("data-entered", "true");
   await page.locator(".archive-callout a").click();
   await expect(page).toHaveURL(new RegExp("/2025/$"));
-  await expect(page.locator(".desktop-nav a").last()).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('.desktop-nav a[href$="/2025/"]')).toHaveAttribute("aria-current", "page");
   await page.reload();
   await expect(page.locator(".archive-hero h1")).toContainText("2025");
 });

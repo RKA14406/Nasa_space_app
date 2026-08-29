@@ -6,7 +6,7 @@ test("homepage communicates what, where, and when", async ({ page }) => {
   await page.goto(sitePath());
   await expect(page.getByRole("heading", { level: 1, name: /the next frontier/i })).toBeVisible();
   await expect(page.getByText("AMMAN + AQABA", { exact: true })).toBeVisible();
-  await expect(page.getByText("14—15 NOV 2026", { exact: true })).toBeVisible();
+  await expect(page.getByText("13—14 NOV 2026", { exact: true })).toBeVisible();
   await expect(page.locator("body")).not.toHaveCSS("overflow-x", "scroll");
 });
 
@@ -24,7 +24,7 @@ test("mobile navigation manages focus and closes with Escape", async ({ page }) 
 
   const trigger = page.getByRole("button", { name: "Open navigation" });
   await trigger.click();
-  await expect(page.getByRole("link", { name: /mission/i })).toBeFocused();
+  await expect(page.getByRole("link", { name: "01 HOME", exact: true })).toBeFocused();
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 
   await page.keyboard.press("Escape");
@@ -51,7 +51,7 @@ test("reduced motion leaves revealed content visible", async ({ page }) => {
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
 });
 
-for (const route of ["/", "/register", "/2025", "/privacy"]) {
+for (const route of ["/", "/register", "/2025", "/privacy"]) {  // new routes are covered in routes.spec.ts
   test(`${route} has no serious accessibility violations`, async ({ page }) => {
     await page.goto(sitePath(route));
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

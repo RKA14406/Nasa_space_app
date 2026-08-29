@@ -7,6 +7,7 @@ import "./globals.css";
 import "./experience.css";
 import "./journey.css";
 import "./registration.css";
+import "./pages.css";
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -21,12 +22,12 @@ export const metadata: Metadata = {
     default: "NASA Space Apps Challenge Jordan 2026 — Amman & Aqaba",
     template: "%s — Space Apps Jordan 2026"
   },
-  description: "Explore the 2026 NASA Space Apps Challenge Local Events in Amman and Aqaba, Jordan, on November 14–15. Follow the journey and find official registration links.",
+  description: "Explore the 2026 NASA Space Apps Challenge Local Events in Amman and Aqaba, Jordan, on November 13–14. Follow the journey and find official registration links.",
   applicationName: "Space Apps Jordan 2026",
   alternates: { canonical: siteHref() },
   openGraph: {
     title: "NASA Space Apps Challenge Jordan 2026",
-    description: "The Next Frontier. Two cities, one global challenge: Amman and Aqaba, November 14–15, 2026.",
+    description: "The Next Frontier. Two cities, one global challenge: Amman and Aqaba, November 13–14, 2026.",
     url: siteHref(),
     siteName: "Space Apps Jordan 2026",
     type: "website"
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NASA Space Apps Challenge Jordan 2026",
-    description: "Amman + Aqaba · November 14–15, 2026"
+    description: "Amman + Aqaba · November 13–14, 2026"
   },
   robots: { index: true, follow: true }
 };

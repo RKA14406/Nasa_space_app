@@ -7,18 +7,16 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MotionToggle } from "./MotionProvider";
 import { assetPath } from "@/lib/site";
+import { nav, registerAction } from "@/content/navigation";
 
-const links = [
-  { href: "/#mission", label: "Mission" },
-  { href: "/#journey", label: "Journey" },
-  { href: "/#jordan", label: "Jordan" },
-  { href: "/#leads", label: "Local Leads" },
-  { href: "/2025", label: "2025 Archive" }
-];
+// The nine links the client listed, in their order. REGISTER NOW is NOT one of
+// them: the brief asks for a clear, fixed button, visually distinct from the
+// nav, so it lives in `registerAction` and is rendered separately at every
+// breakpoint. See CONTENT_SPEC §1.c.
+const links = nav.map((item) => ({ href: item.href, label: item.label }));
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -34,23 +32,18 @@ export function SiteHeader() {
       if (headerRef.current) headerRef.current.dataset.scrolled = String(window.scrollY > 24);
     };
     const scroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const visibleSections = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visibleSections.add(entry.target);
-        else visibleSections.delete(entry.target);
-      });
-      const section = Array.from(visibleSections).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
-      setActiveSection(section?.id === "frontier" ? "mission" : section?.id || "");
-    }, { rootMargin: "-18% 0px -62% 0px" });
-    if (pathname === "/") document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
     update();
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", scroll, { passive: true });
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", scroll); window.removeEventListener("resize", scroll); };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", scroll); window.removeEventListener("resize", scroll); };
   }, [pathname]);
 
-  const current = (href: string) => pathname === "/" ? href === `/#${activeSection}` ? "location" as const : undefined : href === pathname ? "page" as const : undefined;
+  const current = (href: string) => {
+    const target = href.replace(/\/$/, "") || "/";
+    if (target === pathname) return "page" as const;
+    // Deeper routes (e.g. /register/confirmation) still light their parent.
+    return target !== "/" && pathname.startsWith(`${target}/`) ? "page" as const : undefined;
+  };
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -105,8 +98,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="header-actions"><MotionToggle /><Link className="header-register" href="/register" aria-current={pathname === "/register" ? "page" : undefined}>
-          Register <ArrowUpRight aria-hidden="true" size={17} />
+        <div className="header-actions"><MotionToggle /><Link className="header-register" href={registerAction.href} aria-current={pathname === "/register" ? "page" : undefined}>
+          {registerAction.label} <ArrowUpRight aria-hidden="true" size={17} />
         </Link></div>
 
         <button
@@ -129,8 +122,8 @@ export function SiteHeader() {
             <span>{String(index + 1).padStart(2, "0")}</span>{link.label}
           </Link>
         ))}
-        <Link className="button button--primary" href="/register" onClick={() => setOpen(false)}>
-          Register for 2026 <ArrowUpRight aria-hidden="true" size={18} />
+        <Link className="button button--primary" href={registerAction.href} onClick={() => setOpen(false)}>
+          {registerAction.label} <ArrowUpRight aria-hidden="true" size={18} />
         </Link>
       </nav>
       <div ref={progressRef} className="reading-progress" aria-hidden="true" />
