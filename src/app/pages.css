@@ -336,10 +336,19 @@
 
 /* Gallery ---------------------------------------------------------------- */
 
+/*
+ * Photographs are uncropped, so this grid holds both landscape and portrait.
+ * Masonry-style columns let each keep its own height instead of being forced
+ * into a common box — which would mean cropping by another name.
+ */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  columns: 3 260px;
+  column-gap: 18px;
+}
+
+.gallery-grid > * {
+  break-inside: avoid;
+  margin-bottom: 18px;
 }
 
 /* FAQ -------------------------------------------------------------------- */
@@ -679,6 +688,28 @@ h1, h2, h3 {
 }
 
 .archive-gallery__grid--wide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*
+ * Bands are full-bleed at their natural height, uncropped.
+ *
+ * They were briefly capped with `width: auto; max-height: 58vh`, and that broke
+ * the homepage badly: `width: auto` on an image whose intrinsic size is not yet
+ * known resolves to 0, so NO space was reserved and each band snapped from 0 to
+ * 522px when it loaded. Two of them shifted the page 1044px mid-scroll, which
+ * moved every scroll target under the Journey and left it drawing the wrong
+ * chapter. `width: 100%` gives a definite width, so the aspect ratio from the
+ * width/height attributes reserves the box before the file arrives.
+ *
+ * If these ever need to be shorter, cap the CONTAINER and let the image fill
+ * it — never take the width away from the image.
+ */
+.home-band img,
+.content-band__image,
+.archive-experience__band {
   width: 100%;
   height: auto;
   display: block;

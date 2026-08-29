@@ -19,15 +19,21 @@ Attribution is visible in the frames themselves: `IMG_1031` shows the venue scre
 | --- | --- | --- |
 | `home-about-teaser` | `event/about-teaser.webp` | `IMG_1426 (1).jpg` |
 | `home-2025-teaser` | `event/2025-teaser.webp` | `IMG_1630.jpg` |
-| `event-band-participants` | `event/participants-band.webp` | `IMG_1238.jpg` |
+| `event-band-participants` | `event/participants-band.webp` | `IMG_1466.jpg` |
 | `event-band-hackathon` | `event/hackathon-band.webp` | `IMG_1910.jpg` |
-| `location-card-amman` | `event/location-amman.webp` | `IMG_1031.jpg` |
+| `location-card-amman` | `event/location-amman.webp` | `IMG_1560.jpg` |
 | `location-card-aqaba` | `event/location-aqaba.webp` | `IMG_1450.jpg` |
-| `challenges-shell` | `event/challenges-shell.webp` | `IMG_1132.jpg` |
+| `challenges-shell` | `event/challenges-shell.webp` | `IMG_1460.jpg` |
 | `2025-stats-band` | `event/stats-band.webp` | `IMG_1614.jpg` |
-| `faq-band` | `event/faq-band.webp` | `IMG_1275.jpg` |
+| `faq-band` | `event/faq-band.webp` | `IMG_1401.jpg` |
 | `contact-band` | `event/contact-band.webp` | `IMG_1397.jpg` |
 | `gallery` ×10 | `gallery/*.webp` | see `src/content/pages.ts` |
+
+**Photographs are used UNCROPPED.** Each is resized to the slot width and keeps its own aspect ratio; every slot's declared width/height is the real size of the file it points at, not a box the image is forced into. Consequences worth knowing before editing:
+
+- Bands are taller than the original 16:9 design intended — a 3:2 photograph at 2400px wide is 1600px tall.
+- Four slots changed source rather than being cropped: `event-band-participants`, `location-card-amman`, `challenges-shell` and `faq-band` originally pointed at PORTRAIT photographs, which uncropped would have produced 2000×3000 full-width bands. They now use landscape photographs of the same event. Choosing a landscape photo for a landscape slot is selection; squeezing a portrait one into it would have been cropping.
+- The Gallery is a masonry column layout for the same reason: forcing mixed orientations into a common box is cropping by another name.
 
 **Two things a later reader needs to know.**
 

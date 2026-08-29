@@ -95,11 +95,16 @@ test("gallery photographs hold their aspect ratio and actually load", async ({ p
   await page.goto(sitePath("/gallery/"));
   const first = page.locator(".gallery-item img").first();
   await expect(first).toBeVisible();
-  const box = await first.boundingBox();
-  // 1600×1200 is 4:3, the ratio the slot was sized at while it was a
-  // placeholder. Keeping it means swapping photographs never reflows the grid.
-  expect(box!.width / box!.height).toBeCloseTo(4 / 3, 1);
-  expect(await first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  // No fixed ratio is asserted: photographs are used UNCROPPED, so the grid
+  // deliberately mixes landscape and portrait. What must hold is that each one
+  // keeps ITS OWN ratio — a forced common ratio would be cropping or squashing.
+  const rendered = await first.evaluate((img: HTMLImageElement) => ({
+    natural: img.naturalWidth / img.naturalHeight,
+    shown: img.clientWidth / img.clientHeight,
+    loaded: img.naturalWidth
+  }));
+  expect(rendered.loaded).toBeGreaterThan(0);
+  expect(rendered.shown).toBeCloseTo(rendered.natural, 1);
   // Every photograph on this page is from a past edition and says so.
   await expect(page.locator(".gallery-item__year").first()).toHaveText("2025");
 });
