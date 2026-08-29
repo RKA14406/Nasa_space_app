@@ -91,14 +91,17 @@ test("placeholders are visible as placeholders, not as content", async ({ page }
   await expect(placeholders.first()).toContainText("To be confirmed");
 });
 
-test("image placeholders reserve the photograph's space", async ({ page }) => {
+test("gallery photographs hold their aspect ratio and actually load", async ({ page }) => {
   await page.goto(sitePath("/gallery/"));
-  const slot = page.locator('[data-image-slot="gallery-item"]').first();
-  await expect(slot).toBeVisible();
-  const box = await slot.boundingBox();
-  // 1600×1200 is 4:3. If the aspect ratio were lost, dropping the real photo in
-  // later would reflow the page — which is the whole point of sizing them now.
+  const first = page.locator(".gallery-item img").first();
+  await expect(first).toBeVisible();
+  const box = await first.boundingBox();
+  // 1600×1200 is 4:3, the ratio the slot was sized at while it was a
+  // placeholder. Keeping it means swapping photographs never reflows the grid.
   expect(box!.width / box!.height).toBeCloseTo(4 / 3, 1);
+  expect(await first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  // Every photograph on this page is from a past edition and says so.
+  await expect(page.locator(".gallery-item__year").first()).toHaveText("2025");
 });
 
 test("the footer keeps the client's list and no longer claims nothing is collected", async ({ page }) => {
@@ -142,14 +145,17 @@ test("no stale November 14—15 survives anywhere on the homepage", async ({ pag
   await expect(page.locator("body")).not.toContainText("14–15");
 });
 
-test("homepage image slots are placeholders at their real dimensions", async ({ page }) => {
+test("the homepage hero slot still reserves 16:9 while it is empty", async ({ page }) => {
   await page.goto(sitePath());
-  for (const id of ["home-hero", "home-about-teaser", "home-2025-teaser"]) {
-    await expect(page.locator(`[data-image-slot="${id}"]`), id).toHaveCount(1);
-  }
+  // home-hero is the only homepage slot without a photograph. The teaser bands
+  // now carry real ones, so only this should still be a placeholder.
   const hero = page.locator('[data-image-slot="home-hero"]');
+  await expect(hero).toHaveCount(1);
   const box = await hero.boundingBox();
   expect(box!.width / box!.height).toBeCloseTo(2560 / 1440, 1);
+  for (const id of ["home-about-teaser", "home-2025-teaser"]) {
+    await expect(page.locator(`[data-image-slot="${id}"]`), id).toHaveCount(0);
+  }
 });
 
 test("security headers are real response headers, not a meta tag", async ({ page }) => {

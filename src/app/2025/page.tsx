@@ -82,7 +82,7 @@ export default function ArchivePage() {
           are deliberately not used anywhere. See ASSET_SOURCES.md.
         */}
         <div className="archive-gallery__grid archive-gallery__grid--wide shell">
-          {gallery.items.map((item) => (
+          {gallery.items.slice(0, 6).map((item) => (
             <Reveal variant="soft" key={item.src}>
               <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 100vw, 33vw" />
             </Reveal>

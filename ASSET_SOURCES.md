@@ -9,6 +9,32 @@
 | `public/images/organizer/salam-abualhayjaa.webp` | Organizer-supplied Salam Abualhayjaa portrait, used only in local-organizer context. |
 | `public/images/2025/*.webp` | Organizer-supplied 2025 event photographs, restricted to the historical `/2025` archive. |
 
+## Organizer photo folder — "NASA SPACE APP (WBSITE)", supplied 30 Aug 2026
+
+Full-resolution originals: 6000×4000 and 5184×2916, straight from the camera rather than extracted from a document. These fill the ten band and card slots that PDF-embedded copies were too soft for, and replace the four gallery photographs taken from the deck.
+
+Attribution is visible in the frames themselves: `IMG_1031` shows the venue screen reading "…PS CHALLENGE 2025 — AMMAN", and `IMG_2032`/`IMG_2033` show prize cheques carrying the NASA Space Apps mark and "Winner Amman". They are the 2025 Amman edition.
+
+| Slot | Output | Source |
+| --- | --- | --- |
+| `home-about-teaser` | `event/about-teaser.webp` | `IMG_1426 (1).jpg` |
+| `home-2025-teaser` | `event/2025-teaser.webp` | `IMG_1630.jpg` |
+| `event-band-participants` | `event/participants-band.webp` | `IMG_1238.jpg` |
+| `event-band-hackathon` | `event/hackathon-band.webp` | `IMG_1910.jpg` |
+| `location-card-amman` | `event/location-amman.webp` | `IMG_1031.jpg` |
+| `location-card-aqaba` | `event/location-aqaba.webp` | `IMG_1450.jpg` |
+| `challenges-shell` | `event/challenges-shell.webp` | `IMG_1132.jpg` |
+| `2025-stats-band` | `event/stats-band.webp` | `IMG_1614.jpg` |
+| `faq-band` | `event/faq-band.webp` | `IMG_1275.jpg` |
+| `contact-band` | `event/contact-band.webp` | `IMG_1397.jpg` |
+| `gallery` ×10 | `gallery/*.webp` | see `src/content/pages.ts` |
+
+**Two things a later reader needs to know.**
+
+Every photograph in the folder is from the **2025 Amman** edition. They now appear on 2026 pages (`/event`, `/faq`, `/contact`, `/locations`), which goes beyond DESIGN.md's "2025 imagery is restricted to `/2025`". That was a deliberate instruction, taken on visual fit. Gallery items still carry a visible year label; the bands do not.
+
+**`location-card-aqaba` is not an Aqaba photograph.** No Aqaba imagery exists in the folder — the card is filled with an audience shot from Amman so the two location cards match visually. The alt text describes only what is in the frame and makes no location claim, but the card is headed AQABA. Replace it as soon as real Aqaba photography exists.
+
 ## Photographs from the partnership deck — a provenance split
 
 `_Partnership Proposal - NASA Space Apps Challenge 2026.pdf` (organizer-supplied, 29 Aug 2026) embeds 13 unique photographs. **Four are usable and seven are not, and the difference is not visible in the images themselves** — which is exactly why it is written down here rather than left to whoever opens the file next.

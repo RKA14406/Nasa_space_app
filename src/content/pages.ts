@@ -187,10 +187,16 @@ export const gallery = {
    * mistaken for the 2026 event that has not happened yet.
    */
   items: [
-    { src: "/images/2025/2025-vr-demo.webp", alt: "A participant trying a virtual reality headset under blue stage lighting at the 2025 event", year: "2025" },
-    { src: "/images/2025/2025-participants.webp", alt: "Participants seated together, one holding up a phone, at the 2025 event", year: "2025" },
-    { src: "/images/2025/2025-audience.webp", alt: "The audience watching a presentation under green stage lighting at the 2025 event", year: "2025" },
-    { src: "/images/2025/2025-portrait-moment.webp", alt: "A participant photographed during the 2025 event", year: "2025" }
+    { src: "/images/gallery/team-photo.webp", alt: "The organizing team gathered together on stage", year: "2025" },
+    { src: "/images/gallery/winners.webp", alt: "A winning team receiving their award on stage", year: "2025" },
+    { src: "/images/gallery/prize.webp", alt: "A team holding an oversized winner's cheque", year: "2025" },
+    { src: "/images/gallery/collaboration.webp", alt: "Participants gathered around a laptop, working through a problem together", year: "2025" },
+    { src: "/images/gallery/building.webp", alt: "A participant working at a laptop during the hackathon", year: "2025" },
+    { src: "/images/gallery/young-builders.webp", alt: "Two young participants working together at a laptop", year: "2025" },
+    { src: "/images/gallery/vr.webp", alt: "A participant trying a virtual reality headset", year: "2025" },
+    { src: "/images/gallery/audience.webp", alt: "Participants seated together watching a presentation", year: "2025" },
+    { src: "/images/gallery/discussion.webp", alt: "Three participants standing and talking", year: "2025" },
+    { src: "/images/gallery/participants-pair.webp", alt: "Two participants side by side under coloured lighting", year: "2025" }
   ]
 } as const;
 

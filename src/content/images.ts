@@ -39,15 +39,15 @@ export const imageSlots = [
     alt: null,
     notes: "The single strongest asset on the site. The organizer's key visual was tried here and removed; it needs a hero image or video that works without its own baked-in type."
   },
-  { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 900, src: null, alt: null },
+  { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 900, src: "/images/event/about-teaser.webp", alt: "Participants working together at laptops in front of a colourful mural" },
   {
     id: "home-2025-teaser",
     route: "/",
     purpose: "2025 experience teaser",
     width: 1600,
     height: 1000,
-    src: null,
-    alt: null,
+    src: "/images/event/2025-teaser.webp",
+    alt: "A large group of participants and organizers gathered on stage",
     notes: "2025 material — archival treatment, distinct from 2026."
   },
   {
@@ -90,16 +90,16 @@ export const imageSlots = [
     alt: "Kamal Dia in a dark suit, standing with arms crossed",
     notes: "Brief asks for the background removed."
   },
-  { id: "event-band-participants", route: "/event/", purpose: "Full-width band, who can participate", width: 2000, height: 900, src: null, alt: null },
-  { id: "event-band-hackathon", route: "/event/", purpose: "Full-width band, the six steps", width: 2000, height: 900, src: null, alt: null },
+  { id: "event-band-participants", route: "/event/", purpose: "Full-width band, who can participate", width: 2000, height: 900, src: "/images/event/participants-band.webp", alt: "A team of participants working side by side at a long table of laptops" },
+  { id: "event-band-hackathon", route: "/event/", purpose: "Full-width band, the six steps", width: 2000, height: 900, src: "/images/event/hackathon-band.webp", alt: "A participant leaning over a laptop showing code, watched by two others" },
   {
     id: "location-card-amman",
     route: "/locations/",
     purpose: "Amman card image",
     width: 1200,
     height: 800,
-    src: null,
-    alt: null,
+    src: "/images/event/location-amman.webp",
+    alt: "The event venue interior, lit in blue with large screens",
     notes: "Must be a real event or venue photograph. No invented city photography."
   },
   {
@@ -108,12 +108,12 @@ export const imageSlots = [
     purpose: "Aqaba card image",
     width: 1200,
     height: 800,
-    src: null,
-    alt: null,
+    src: "/images/event/location-aqaba.webp",
+    alt: "Participants seated together in the audience area",
     notes: "Must be a real event or venue photograph. No invented city photography."
   },
-  { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 800, src: null, alt: null },
-  { id: "2025-stats-band", route: "/2025/", purpose: "Band behind the four stats", width: 2400, height: 800, src: null, alt: null },
+  { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 800, src: "/images/event/challenges-shell.webp", alt: "Participants at laptops in front of a large illustrated wall" },
+  { id: "2025-stats-band", route: "/2025/", purpose: "Band behind the four stats", width: 2400, height: 800, src: "/images/event/stats-band.webp", alt: "A crowd of participants gathered in the venue" },
   {
     id: "gallery-item",
     route: "/gallery/",
@@ -124,8 +124,8 @@ export const imageSlots = [
     alt: null,
     notes: "Thumbnail 800×600. Quantity unknown until the Drive is accessible."
   },
-  { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 700, src: null, alt: null },
-  { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 700, src: null, alt: null }
+  { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 700, src: "/images/event/faq-band.webp", alt: "Three participants standing and talking" },
+  { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 700, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }
 ] as const satisfies readonly ImageSlot[];
 
 export type ImageSlotId = (typeof imageSlots)[number]["id"];

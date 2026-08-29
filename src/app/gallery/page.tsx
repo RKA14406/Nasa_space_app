@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Placeholder } from "@/components/Placeholder";
 import Image from "next/image";
-import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { assetPath } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 import { gallery } from "@/content/pages";
@@ -48,10 +47,7 @@ export default function GalleryPage() {
                 <figcaption className="gallery-item__year">{item.year}</figcaption>
               </figure>
             ))}
-            {/* Slots still waiting on the organizer's asset Drive. */}
-            {[0, 1].map((index) => (
-              <PlaceholderImage id="gallery-item" key={`pending-${index}`} />
-            ))}
+
           </div>
         </Reveal>
       </section>
