@@ -1,35 +1,130 @@
-import { describe, expect, it } from "vitest";
-import { contentSecurityPolicy } from "@/lib/csp";
-import { apiBaseUrl } from "@/lib/registration-client";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-/** Parse the policy into directive -> sources. */
-function directives(): Record<string, string[]> {
+/**
+ * apiBaseUrl is read from process.env at module load, so each case has to load
+ * the module fresh with the value it is testing.
+ */
+async function withApiBaseUrl<T>(
+  value: string | undefined,
+  run: (module: typeof import("@/lib/csp")) => T
+): Promise<T> {
+  vi.resetModules();
+  vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", value ?? "");
+  const csp = await import("@/lib/csp");
+  return run(csp);
+}
+
+/** Parse a policy into directive -> sources. */
+function directives(policy: string): Record<string, string[]> {
   return Object.fromEntries(
-    contentSecurityPolicy()
-      .split(";")
-      .map(part => part.trim().split(/\s+/))
-      .map(([name, ...sources]) => [name, sources])
+    policy.split(";").map(part => part.trim().split(/\s+/)).map(([name, ...sources]) => [name, sources])
   );
 }
 
-describe("the CSP", () => {
-  it("allows the backend the form actually posts to", () => {
-    // The whole point of deriving it from the same value: a CSP that blocks our
-    // own API fails silently, and the page shows a network error identical to
-    // the backend being down.
-    const connect = directives()["connect-src"];
-    expect(connect).toContain("'self'");
-    if (apiBaseUrl) expect(connect).toContain(apiBaseUrl);
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+describe("the API origin is normalised", () => {
+  it("strips a trailing slash", async () => {
+    await withApiBaseUrl("https://api.example.org/", ({ apiOrigin }) => {
+      expect(apiOrigin()).toBe("https://api.example.org");
+    });
   });
 
-  it("cannot drift from the fetch target", () => {
-    // Both read the same env var. If someone hardcodes one of them, this fails.
-    const connect = directives()["connect-src"].filter(source => source.startsWith("http"));
-    expect(connect).toEqual(apiBaseUrl ? [apiBaseUrl] : []);
+  it("strips a path, which connect-src does not accept", async () => {
+    // connect-src takes host-sources. A path is either ignored or makes the
+    // directive meaningless, depending on the browser.
+    await withApiBaseUrl("https://api.example.org/v1/registration", ({ apiOrigin }) => {
+      expect(apiOrigin()).toBe("https://api.example.org");
+    });
   });
 
-  it("locks down the directives that do work in a meta tag", () => {
-    const d = directives();
+  it("strips query and fragment", async () => {
+    await withApiBaseUrl("https://api.example.org/?x=1#f", ({ apiOrigin }) => {
+      expect(apiOrigin()).toBe("https://api.example.org");
+    });
+  });
+
+  it("keeps a non-default port, which is part of the origin", async () => {
+    await withApiBaseUrl("http://localhost:3001/", ({ apiOrigin }) => {
+      expect(apiOrigin()).toBe("http://localhost:3001");
+    });
+  });
+
+  it("cannot be used to inject extra directives", async () => {
+    // Interpolating this value raw would end connect-src and append a wide-open
+    // script-src. Going through URL().origin makes that impossible: an origin
+    // has no room for a semicolon.
+    await withApiBaseUrl("https://api.example.org/; script-src *", ({ apiOrigin, contentSecurityPolicy }) => {
+      expect(apiOrigin()).toBe("https://api.example.org");
+      const policy = contentSecurityPolicy();
+      expect(policy).not.toContain("script-src *");
+      expect(directives(policy)["script-src"]).toEqual(["'self'", "'unsafe-inline'"]);
+    });
+  });
+
+  it("still covers the URL the form actually posts to", async () => {
+    // The fetch target may carry a path; the CSP source is its origin, which
+    // has to cover that URL or the request is blocked.
+    const origin = await withApiBaseUrl("https://api.example.org/v1", ({ apiOrigin }) => apiOrigin());
+    const { apiBaseUrl } = await import("@/lib/registration-client");
+    expect(new URL(`${apiBaseUrl}/api/register`).origin).toBe(origin);
+  });
+});
+
+describe("a missing or malformed value fails the build", () => {
+  it("throws when the variable is unset", async () => {
+    // Neither alternative may ship: `connect-src 'self'` alone silently blocks
+    // every registration and looks identical to the backend being down, and a
+    // bare `connect-src` with no sources is malformed enough that a browser may
+    // drop the whole policy.
+    await withApiBaseUrl(undefined, ({ contentSecurityPolicy }) => {
+      expect(() => contentSecurityPolicy()).toThrow(/NEXT_PUBLIC_API_BASE_URL is not set/);
+    });
+  });
+
+  it("throws on a value that is not a URL", async () => {
+    await withApiBaseUrl("api.example.org", ({ contentSecurityPolicy }) => {
+      expect(() => contentSecurityPolicy()).toThrow(/not a valid URL/);
+    });
+  });
+
+  it("throws on a non-http scheme", async () => {
+    await withApiBaseUrl("javascript:alert(1)", ({ contentSecurityPolicy }) => {
+      expect(() => contentSecurityPolicy()).toThrow(/must be http or https/);
+    });
+  });
+
+  it("names the variable and where to set it", async () => {
+    await withApiBaseUrl(undefined, ({ contentSecurityPolicy }) => {
+      expect(() => contentSecurityPolicy()).toThrow(/\.env\.example/);
+      expect(() => contentSecurityPolicy()).toThrow(/repository variable/);
+    });
+  });
+
+  it("never emits a connect-src without a source list", async () => {
+    // The malformed shape, asserted as unreachable rather than assumed.
+    await withApiBaseUrl("https://api.example.org", ({ contentSecurityPolicy }) => {
+      expect(directives(contentSecurityPolicy())["connect-src"].length).toBeGreaterThan(1);
+    });
+    await withApiBaseUrl(undefined, ({ contentSecurityPolicy }) => {
+      expect(() => contentSecurityPolicy()).toThrow();
+    });
+  });
+});
+
+describe("the policy itself", () => {
+  const policy = () =>
+    withApiBaseUrl("https://api.example.org", ({ contentSecurityPolicy }) => contentSecurityPolicy());
+
+  it("allows the backend and self, and nothing else, to be connected to", async () => {
+    expect(directives(await policy())["connect-src"]).toEqual(["'self'", "https://api.example.org"]);
+  });
+
+  it("locks down the directives that do work in a meta tag", async () => {
+    const d = directives(await policy());
     expect(d["default-src"]).toEqual(["'self'"]);
     expect(d["object-src"]).toEqual(["'none'"]);
     expect(d["base-uri"]).toEqual(["'self'"]);
@@ -37,18 +132,17 @@ describe("the CSP", () => {
     expect(d["frame-src"]).toEqual(["'none'"]);
   });
 
-  it("claims no directive that a meta tag silently ignores", () => {
+  it("claims no directive that a meta tag silently ignores", async () => {
     // frame-ancestors and report-to are header-only. Listing them would read as
     // clickjacking protection the site does not actually have.
-    const policy = contentSecurityPolicy();
-    expect(policy).not.toContain("frame-ancestors");
-    expect(policy).not.toContain("report-to");
-    expect(policy).not.toContain("report-uri");
+    const text = await policy();
+    expect(text).not.toContain("frame-ancestors");
+    expect(text).not.toContain("report-to");
+    expect(text).not.toContain("report-uri");
   });
 
-  it("never allows a wildcard host", () => {
-    for (const sources of Object.values(directives())) {
-      expect(sources).not.toContain("*");
+  it("never allows a wildcard host", async () => {
+    for (const sources of Object.values(directives(await policy()))) {
       expect(sources.some(source => source.includes("*"))).toBe(false);
     }
   });
