@@ -34,6 +34,10 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Baked in at build time and public by design. A repository VARIABLE,
+          # never a secret: every NEXT_PUBLIC_* value ships in a readable bundle.
+          # The fallback keeps e2e meaningful before the backend is deployed.
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
       - run: npx playwright install --with-deps msedge
       - run: npm run test:e2e
       - name: Upload website only

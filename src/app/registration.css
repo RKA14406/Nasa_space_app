@@ -1,28 +1,5 @@
-.registration-handoff {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  padding: clamp(24px, 4vw, 56px);
-  color: var(--white);
-  background: var(--deep-blue);
-}
-
-.registration-handoff__symbol { margin-bottom: 32px; color: var(--blue-yonder); }
-.registration-handoff .eyebrow { color: var(--blue-yonder); }
-.registration-handoff h2 { margin: 24px 0; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.05; }
-.registration-handoff > p:not(.eyebrow) { max-width: 48ch; color: rgba(255, 255, 255, .8); }
-.registration-handoff .button { margin-top: 24px; }
-.registration-handoff__external { margin-top: 16px; font-size: .85rem; }
-.registration-handoff__cities { display: grid; gap: 28px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .25); }
-.registration-handoff__cities > div { display: grid; justify-items: start; gap: 12px; }
-.registration-handoff__cities span { color: var(--blue-yonder); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
-.registration-handoff__cities .text-link { color: var(--white); }
-.registration-handoff__cities p { max-width: 42ch; margin: 0; color: rgba(255, 255, 255, .8); font-size: .9rem; }
-.register-layout .registration-handoff :focus-visible { outline-color: var(--neon-yellow); }
-
-.registration-guide { grid-column: 1; grid-row: 1; }
-
-@media (max-width: 900px) {
+.registration-handoff .eyebrow { color: var(--blue-yonder); }.registration-handoff > p:not(.eyebrow) { max-width: 48ch; color: rgba(255, 255, 255, .8); }
+.registration-handoff .button { margin-top: 24px; }.registration-handoff__cities .text-link { color: var(--white); }@media (max-width: 900px) {
   .registration-handoff,
   .registration-guide { grid-column: auto; grid-row: auto; }
 }
@@ -30,3 +7,207 @@
 @media (max-width: 700px) {
   .registration-handoff .button { width: 100%; justify-content: space-between; gap: 12px; }
 }
+
+/* Eight-step form — phase 4. Form surfaces are white with Deep Blue text and
+   visible labels, per DESIGN.md. No imagery behind form text. */
+.register-page__deadline { margin-top: 26px; max-width: 52ch; }
+
+.form-lede {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  letter-spacing: 0.04em;
+  margin: 0 0 26px;
+}
+
+.registration-form {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid rgba(7, 23, 63, 0.16);
+  padding: clamp(22px, 4vw, 40px);
+  max-width: 860px;
+}
+
+.form-progress { margin-bottom: 26px; }
+
+.form-progress__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--electric-blue);
+  margin: 0 0 10px;
+}
+
+.form-progress__track {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.form-progress__track li {
+  flex: 1;
+  height: 4px;
+  background: rgba(7, 23, 63, 0.14);
+}
+
+.form-progress__track li[data-state="done"] { background: var(--electric-blue); }
+.form-progress__track li[data-state="current"] { background: var(--neon-blue); }
+
+.form-step-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  margin: 0 0 24px;
+}
+
+.form-step-heading:focus-visible { outline: 3px solid var(--electric-blue); outline-offset: 4px; }
+
+.field-optional {
+  font-weight: 400;
+  font-size: 0.84rem;
+  color: #4a5f8a;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+.choice-panel {
+  border: 2px solid rgba(7, 23, 63, 0.2);
+  padding: 22px 20px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.choice-panel[data-selected] { border-color: var(--electric-blue); background: rgba(0, 66, 166, 0.06); }
+.choice-panel:focus-within { outline: 3px solid var(--electric-blue); outline-offset: 2px; }
+
+.inline-options { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(7, 23, 63, 0.16);
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.45;
+}
+
+.check-row[data-selected] { border-color: var(--electric-blue); background: rgba(0, 66, 166, 0.05); }
+.check-row:focus-within { outline: 3px solid var(--electric-blue); outline-offset: 2px; }
+
+.skill-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+
+.consent-block { display: grid; gap: 14px; }
+.consent-block a { color: var(--electric-blue); }
+
+.form-status:empty { display: none; }
+.form-status { margin-top: 22px; }
+.form-status:focus-visible { outline: 3px solid var(--electric-blue); outline-offset: 4px; }
+
+.form-status__message {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--martian-red);
+  background: rgba(142, 17, 0, 0.07);
+  color: #6b1400;
+  line-height: 1.55;
+}
+
+.form-status__message[data-kind="closed"],
+.form-status__message[data-kind="rateLimited"] {
+  border-left-color: var(--electric-blue);
+  background: rgba(0, 66, 166, 0.06);
+  color: var(--ink);
+}
+
+.form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+.form-footnote { margin-top: 18px; font-size: 0.88rem; color: #4a5f8a; }
+
+.spin { animation: form-spin 900ms linear infinite; }
+@keyframes form-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+/* Honeypot: off-screen, and aria-hidden in the markup. */
+.sr-honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Confirmation ----------------------------------------------------------- */
+
+.confirmation-page__location {
+  margin-top: 20px;
+  font-size: 1.15rem;
+}
+
+.confirmation-page__location span {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--blue-yonder);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.confirmation-page__submitted { margin-top: 18px; max-width: 60ch; line-height: 1.6; }
+
+/* The official-registration notice. Deliberately the loudest thing on the page:
+   a participant who misses it never completes the global registration. */
+.official-notice {
+  border: 2px solid var(--neon-yellow);
+  padding: clamp(22px, 4vw, 36px);
+  max-width: 72ch;
+}
+
+.official-notice__flag {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--deep-blue);
+  background: var(--neon-yellow);
+  display: inline-block;
+  padding: 4px 10px;
+  margin: 0 0 16px;
+}
+
+.official-notice h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin: 0 0 16px;
+}
+
+.official-notice p { line-height: 1.65; margin: 0 0 14px; max-width: none; }
+.official-notice .button { margin-top: 10px; }
+
+/* /register and /register/confirmation use the light surface, where the shared
+   .page-head colours (translucent white, for the dark content routes) measure
+   1.05:1. Axe caught this on /register. */
+.register-page .page-head__intro,
+.register-page .eyebrow {
+  color: var(--ink);
+}
+
+.register-page .page-head h1 { color: var(--ink); }

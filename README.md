@@ -51,13 +51,21 @@ Pushes to `main` run `.github/workflows/pages.yml`: verify, build and deploy `ou
 - `/gallery/` — event photography.
 - `/faq/` — frequently asked questions.
 - `/contact/` — MENA ORG contact details.
-- `/register/` — the multi-step registration form.
+- `/register/` — the eight-step registration form.
 - `/register/confirmation/` — post-submit confirmation, carrying the mandatory official-registration message.
 - `/privacy/`, `/terms/` — placeholder pending legal review.
 
 Routes beyond `/`, `/register/`, `/2025/` and `/privacy/` are being built out; see [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).
 
 Production routes are prefixed with `/Nasa_space_app`.
+
+## Registration
+
+`/register/` posts to the `nasa-backend` API at `{NEXT_PUBLIC_API_BASE_URL}/api/register`. The request is cookie-less and must never set `credentials: "include"` — the endpoint sends no `Access-Control-Allow-Credentials`, so credentials fail CORS.
+
+`src/contracts/registration.v1.ts` is a **byte-identical mirror** of the file in `nasa-backend`. Do not edit one without the other; a test pins its SHA-256 so a one-sided edit fails loudly instead of surfacing in production as a rejected payload.
+
+Form answers are never written to `localStorage`: they are personal data on a shared-device risk profile, and the client has not consented to storing them.
 
 ## Checks
 

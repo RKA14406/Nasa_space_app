@@ -650,6 +650,8 @@ Each needs **distinct copy**. A generic "something went wrong" is a defect.
 | 500 | `INTERNAL_ERROR` | Show `error.requestId` so the participant can quote it |
 | — | network failure | **Must** show contact@menaorg.com — never a silent spinner |
 
+**Backend change required — `Access-Control-Expose-Headers`.** `Retry-After` is not a CORS-safelisted response header. On a cross-origin fetch the browser hides it from JavaScript unless the response carries `Access-Control-Expose-Headers: Retry-After`. `nasa-backend/src/lib/cors.ts` does not send it today, so the frontend cannot read the value and every 429 silently falls back to a 60-second wait — found while building the 429 path in phase 4, and reproduced in `e2e/registration.spec.ts`. The client code is correct; the backend must expose the header. **Phase 5 task.**
+
 The contract additionally defines `ORIGIN_REJECTED`, `PAYLOAD_TOO_LARGE` and `UNSUPPORTED_MEDIA_TYPE`. These indicate a misconfigured or misbehaving client rather than a participant mistake, so they fall through to a generic failure that still surfaces contact@menaorg.com. Flagged here rather than given invented copy.
 
 ### §7.e — Mirroring and tests

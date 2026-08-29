@@ -26,6 +26,13 @@ for (const route of routes) {
 
 for (const route of ["/about/", "/event/", "/locations/", "/challenges/", "/gallery/", "/faq/", "/contact/", "/terms/"]) {
   test(`${route} has no serious accessibility violations`, async ({ page }) => {
+    // Scan the settled page. The Reveal animation fades content in from 0.25
+    // opacity, and axe measures whatever is composited at that instant -- on
+    // the slower mobile profile it caught .location-card__role mid-fade at
+    // 4.44:1 against 5.3:1 settled. Transient animation states are not a WCAG
+    // contrast failure; the resting state is what must pass, so reduced motion
+    // is emulated to test it.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(sitePath(route));
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const serious = results.violations.filter((violation) => ["serious", "critical"].includes(violation.impact || ""));

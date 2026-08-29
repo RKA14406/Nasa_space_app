@@ -75,9 +75,12 @@ test("registration navigation and archive navigation survive static route transi
   await page.goto(sitePath());
   await page.locator(".hero__actions .button--primary").click();
   await expect(page).toHaveURL(new RegExp("/register/$"));
-  await expect(page.getByRole("link", { name: "Register on Space Apps", exact: true })).toBeVisible();
+  // /register was a link-out to the official platform until phase 4; it is now
+  // the form itself, and the official step moved to the confirmation page.
+  await expect(page.getByRole("heading", { level: 1, name: "REGISTER NOW" })).toBeVisible();
+  await expect(page.locator(".registration-form")).toBeVisible();
   await expect(page.locator(".header-register")).toHaveAttribute("aria-current", "page");
-  await page.getByRole("link", { name: "Back to 2026", exact: true }).click();
+  await page.getByRole("link", { name: /home$/i }).first().click();
   await expect(page.locator(".hero")).toHaveAttribute("data-entered", "true");
   await page.locator(".archive-callout a").click();
   await expect(page).toHaveURL(new RegExp("/2025/$"));
@@ -87,7 +90,7 @@ test("registration navigation and archive navigation survive static route transi
 });
 
 test("public assets and metadata retain the Pages base path", async ({ page, request }) => {
-  for (const route of ["/", "/register/", "/2025/", "/privacy/"]) {
+  for (const route of ["/", "/register/", "/2025/", "/privacy/"]) {  // /register/ now has a form
     await page.goto(sitePath(route));
     const assets = await page.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src")));
     for (const asset of assets) {
@@ -97,7 +100,9 @@ test("public assets and metadata retain the Pages base path", async ({ page, req
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).not.toMatch(/localhost|127\.0\.0\.1/);
     expect(canonical).toContain(route);
-    await expect(page.locator("form")).toHaveCount(0);
+    // /register/ carries the registration form since phase 4; the other three
+    // static routes still collect nothing.
+    await expect(page.locator("form")).toHaveCount(route === "/register/" ? 1 : 0);
   }
 });
 

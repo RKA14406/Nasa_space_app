@@ -21,6 +21,8 @@ Before editing UI, read `DESIGN.md` and treat it as the visual source of truth.
 - Prefix public assets using `assetPath`; Next Link handles the configured base path itself.
 - Use server components by default. Add `"use client"` only for interaction.
 - Keep event facts in `src/content/event.ts`.
+- `src/contracts/registration.v1.ts` is a byte-identical mirror of the backend's copy, pinned by a SHA-256 assertion in `tests/registration.test.ts`. Never edit it here alone.
+- `ageGroup`, `guardianAcknowledged` and `nasaStatus` are deliberately hardcoded in `toPayload` pending client confirmation. They are not dead code; do not "fix" them or build UI for them without a decision.
 - The old registration code (`src/server/registration-route.ts`, `src/lib/db/`, `src/lib/registration-schema.ts`, `src/components/RegistrationForm.tsx`) was deleted on 2026-08-29. It was built against a superseded 11-field contract and now lives in `nasa-backend`. Do not resurrect it. The new form is built against `src/contracts/registration.v1.ts`, mirrored byte-identically from the backend.
 - Do not add another animation library without a documented need.
 - Every motion feature must respect `prefers-reduced-motion`.
