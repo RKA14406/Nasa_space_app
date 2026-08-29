@@ -188,17 +188,7 @@ describe("image slots", () => {
 
   it("still knows which slots are blocked on the asset Drive", () => {
     expect(awaitingAssets.length).toBeGreaterThan(0);
-    // home-hero is no longer among them: the organizer supplied the official
-    // key visual. The rest of the site is still waiting.
-    expect(awaitingAssets.map((slot) => slot.id)).not.toContain("home-hero");
-    expect(awaitingAssets.map((slot) => slot.id)).toContain("gallery-item");
-  });
-
-  it("ships the supplied hero at the slot's declared dimensions", () => {
-    const hero = getImageSlot("home-hero");
-    expect(hero.src).toBe("/images/hero/space-apps-jordan-2026.webp");
-    expect(hero.alt).toBeTruthy();
-    expect(hero.width / hero.height).toBeCloseTo(16 / 9, 2);
+    expect(getImageSlot("home-hero").src).toBeNull();
   });
 
   it("puts no imagery behind the form, per DESIGN.md", () => {

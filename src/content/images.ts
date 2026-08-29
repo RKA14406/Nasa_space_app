@@ -35,10 +35,9 @@ export const imageSlots = [
     width: 2560,
     height: 1440,
     mobile: { width: 1080, height: 1350 },
-    src: "/images/hero/space-apps-jordan-2026.webp",
-    alt: "An astronaut standing on a rocky outcrop facing Earth, with the Jordanian flag beside them and the columns of Amman's citadel below",
-    notes:
-      "Organizer-supplied official key visual, 2026. CROPPED to the imagery: the artwork's left ~45% carries the event name, dates, cities and logos as baked-in type, and the hero renders all of that as live text directly above, so the full frame printed it twice. Cropping is what lets this band be announced rather than aria-hidden, and keeps the text selectable, scalable and translatable. Source 5125x2888 PNG / 18.1 MB; shipped 2560x1440 webp / 162 KB."
+    src: null,
+    alt: null,
+    notes: "The single strongest asset on the site. The organizer's key visual was tried here and removed; it needs a hero image or video that works without its own baked-in type."
   },
   { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 900, src: null, alt: null },
   {

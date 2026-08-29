@@ -72,13 +72,13 @@ export default function HomePage() {
       </HeroExperience>
 
       {/*
-        The client's official key visual, directly beneath the hero. The
-        starfield composition above remains the hero backdrop DESIGN.md
-        specifies; this is the photographic counterpart the brief asked for.
-        It is cropped to imagery only — the artwork's own type would otherwise
-        repeat the h1 immediately above it.
+        The brief asks for a strong hero image or video. The starfield above is
+        the hero backdrop DESIGN.md specifies, so the photograph gets its own
+        full-bleed band beneath it. Awaiting an asset: whatever goes here must
+        work without baked-in type, since the h1 directly above already carries
+        the event name, dates and cities as live text.
       */}
-      <section className="home-band" aria-labelledby="hero-title">
+      <section className="home-band" aria-hidden="true">
         <PlaceholderImage id="home-hero" priority />
       </section>
 

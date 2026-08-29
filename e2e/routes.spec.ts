@@ -144,18 +144,12 @@ test("no stale November 14—15 survives anywhere on the homepage", async ({ pag
 
 test("homepage image slots are placeholders at their real dimensions", async ({ page }) => {
   await page.goto(sitePath());
-  // home-hero now renders the real photograph, so only the two still awaiting
-  // the asset Drive are placeholders.
-  for (const id of ["home-about-teaser", "home-2025-teaser"]) {
+  for (const id of ["home-hero", "home-about-teaser", "home-2025-teaser"]) {
     await expect(page.locator(`[data-image-slot="${id}"]`), id).toHaveCount(1);
   }
-  // The supplied hero is a real <img>; it must still hold 16:9 so the band
-  // does not reflow, and it must actually load.
-  const hero = page.locator('img[src*="space-apps-jordan-2026"]').first();
-  await expect(hero).toBeVisible();
+  const hero = page.locator('[data-image-slot="home-hero"]');
   const box = await hero.boundingBox();
   expect(box!.width / box!.height).toBeCloseTo(2560 / 1440, 1);
-  expect(await hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("security headers are real response headers, not a meta tag", async ({ page }) => {

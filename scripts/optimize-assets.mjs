@@ -32,19 +32,7 @@ const jobs = [
     input: `${name}.png`,
     output: `public/images/2025/${name}.webp`,
     transform: (image) => image.resize({ width: 960, withoutEnlargement: true })
-  })),
-  {
-    // Organizer-supplied official key visual, 5125x2888 PNG (18.1 MB).
-    // CROPPED to the imagery only. The artwork's left ~45% carries the event
-    // name, dates, cities and logos as baked-in type, and the hero renders all
-    // of that as live text directly above -- shipping the whole frame printed
-    // it twice. This window keeps the astronaut head-to-feet, Earth, the flag
-    // and the citadel columns, and is already 16:9 so nothing is squashed.
-    input: ".research/originals/NASA SPACE APPS CHALLENGE 2026 (1).png",
-    output: "public/images/hero/space-apps-jordan-2026.webp",
-    transform: (image) =>
-      image.extract({ left: 2306, top: 651, width: 2819, height: 1586 }).resize(2560, 1440)
-  }
+  }))
 ];
 
 for (const job of jobs) {
