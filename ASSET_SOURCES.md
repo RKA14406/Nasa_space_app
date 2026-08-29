@@ -7,6 +7,7 @@
 | `public/images/leads/wessam-sweiss.webp` | Organizer-supplied Wessam Sweiss portrait, optimized for the Amman Local Lead composition. |
 | `public/images/leads/kamal-dia.webp` | Organizer-supplied Kamal Dia portrait, optimized for the Aqaba Local Lead composition. |
 | `public/images/organizer/salam-abualhayjaa.webp` | Organizer-supplied Salam Abualhayjaa portrait, used only in local-organizer context. |
+| `public/images/hero/space-apps-jordan-2026.webp` | Organizer-supplied official key visual for 2026, received 29 Aug 2026. Source PNG 5125×2888 (18.1 MB), shipped as 2560×1440 WebP (234 KB) via `scripts/optimize-assets.mjs`. A composite illustration, not documentary photography: it merges an astronaut, Earth, Amman's citadel columns and a waterfront into a scene that is not a real place. That is acceptable because it is the client's own promotional artwork and is presented as such — it must not be used anywhere that implies a real venue or a real photograph of the event. |
 | `public/images/2025/*.webp` | Organizer-supplied 2025 event photographs, restricted to the historical `/2025` archive. |
 
 No people or event photography are AI-generated. The website does not use invented city or venue photography. The official MENA logo is not a recreated mark or screenshot.

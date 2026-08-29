@@ -32,7 +32,13 @@ const jobs = [
     input: `${name}.png`,
     output: `public/images/2025/${name}.webp`,
     transform: (image) => image.resize({ width: 960, withoutEnlargement: true })
-  }))
+  })),
+  {
+    // Organizer-supplied official key visual. 5125x2888 PNG, 18.1 MB -> 234 KB.
+    input: ".research/originals/NASA SPACE APPS CHALLENGE 2026 (1).png",
+    output: "public/images/hero/space-apps-jordan-2026.webp",
+    transform: (image) => image.resize(2560, 1440, { fit: "cover", position: "centre" })
+  }
 ];
 
 for (const job of jobs) {
