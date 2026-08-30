@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/Placeholder";
 import Image from "next/image";
 import { assetPath } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
@@ -21,8 +20,6 @@ export default function GalleryPage() {
       </header>
 
       <section className="content-section shell">
-        <Placeholder id={gallery.placeholder} />
-
         <ul className="tag-list">
           {gallery.subjects.map((subject) => (
             <li key={subject}>{subject}</li>

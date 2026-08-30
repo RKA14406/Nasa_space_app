@@ -91,10 +91,16 @@ export const placeholders = [
   },
   {
     id: "legal-terms",
+    // The page is no longer empty: standard participation terms were written at
+    // the client's instruction (src/content/legal.ts) and /terms renders them.
+    // This entry stays because the BLOCKER is the review, not the drafting --
+    // nobody with legal training has read that text, and it has not been checked
+    // against Jordanian law or the rules covering participants outside Jordan.
+    // Close this only when someone qualified has signed it off.
     label: "Terms and conditions are being finalised and are pending legal review",
-    awaiting: "Final legal wording, reviewed",
+    awaiting: "Legal review and sign-off of the drafted terms in src/content/legal.ts",
     owner: "legal",
-    blocks: ["/terms", "/register — consentTerms"],
+    blocks: ["/terms — drafted but unreviewed", "/register — consentTerms"],
     launchBlocker: true
   },
   {
@@ -118,14 +124,8 @@ export const placeholders = [
     awaiting: "How projects are judged",
     owner: "client",
     blocks: ["/faq — How are projects judged?"]
-  },
-  {
-    id: "gallery-images",
-    label: "Photographs to be added",
-    awaiting: "Photograph selection from the organizer's asset Drive, which is not yet accessible",
-    owner: "mena-org",
-    blocks: ["/gallery"]
   }
+
 ] as const satisfies readonly PlaceholderRecord[];
 
 export type PlaceholderId = (typeof placeholders)[number]["id"];

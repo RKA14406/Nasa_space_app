@@ -9,7 +9,15 @@
  * No stock imagery and no generated images — no generated people, no invented
  * venues, no fabricated event photography. See ASSET_SOURCES.md and DESIGN.md.
  *
- * `src: null` means "awaiting the Drive". Set it, write real `alt`, done.
+ * Every slot now has a photograph. A slot with no suitable image is REMOVED
+ * rather than left as a placeholder: an empty box on a live page is worse than
+ * a section that simply is not there.
+ *
+ * The homepage hero band was removed for exactly that reason. The only artwork
+ * available for it carries the event name, dates and cities as baked-in type,
+ * and the <h1> directly above already renders all three as live text -- so it
+ * printed everything twice. Restore the band only with an image that has no
+ * type of its own.
  *
  * Photographs are used UNCROPPED. Each slot's width/height is the real size of
  * the file it points at, not a target the image is squeezed into, so aspect
@@ -33,17 +41,6 @@ export interface ImageSlot {
 }
 
 export const imageSlots = [
-  {
-    id: "home-hero",
-    route: "/",
-    purpose: "Hero image or video",
-    width: 2560,
-    height: 1440,
-    mobile: { width: 1080, height: 1350 },
-    src: null,
-    alt: null,
-    notes: "The single strongest asset on the site. The organizer's key visual was tried here and removed; it needs a hero image or video that works without its own baked-in type."
-  },
   { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 1350, src: "/images/event/about-teaser.webp", alt: "Participants working together at laptops in front of a colourful mural" },
   {
     id: "home-2025-teaser",
@@ -119,16 +116,6 @@ export const imageSlots = [
   },
   { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 1333, src: "/images/event/challenges-shell.webp", alt: "Participants seated together in the venue under coloured lighting" },
   { id: "2025-stats-band", route: "/2025/", purpose: "Band behind the four stats", width: 2400, height: 1600, src: "/images/event/stats-band.webp", alt: "A crowd of participants gathered in the venue" },
-  {
-    id: "gallery-item",
-    route: "/gallery/",
-    purpose: "Grid item, repeated",
-    width: 1600,
-    height: 1067,
-    src: null,
-    alt: null,
-    notes: "Photographs are used UNCROPPED, so the grid mixes landscape and portrait. Dimensions here are the landscape case; portraits are taller."
-  },
   { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/faq-band.webp", alt: "A participant trying a virtual reality headset beside a teammate" },
   { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }
 ] as const satisfies readonly ImageSlot[];

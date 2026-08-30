@@ -150,17 +150,13 @@ test("no stale November 14—15 survives anywhere on the homepage", async ({ pag
   await expect(page.locator("body")).not.toContainText("14–15");
 });
 
-test("the homepage hero slot still reserves 16:9 while it is empty", async ({ page }) => {
+test("the homepage has no empty image boxes", async ({ page }) => {
+  // Slots without a suitable photograph were removed rather than left as
+  // placeholders, so nothing on this page should render one.
   await page.goto(sitePath());
-  // home-hero is the only homepage slot without a photograph. The teaser bands
-  // now carry real ones, so only this should still be a placeholder.
-  const hero = page.locator('[data-image-slot="home-hero"]');
-  await expect(hero).toHaveCount(1);
-  const box = await hero.boundingBox();
-  expect(box!.width / box!.height).toBeCloseTo(2560 / 1440, 1);
-  for (const id of ["home-about-teaser", "home-2025-teaser"]) {
-    await expect(page.locator(`[data-image-slot="${id}"]`), id).toHaveCount(0);
-  }
+  await expect(page.locator("[data-image-slot]")).toHaveCount(0);
+  const bands = page.locator(".home-band img");
+  expect(await bands.count()).toBeGreaterThan(0);
 });
 
 test("security headers are real response headers, not a meta tag", async ({ page }) => {

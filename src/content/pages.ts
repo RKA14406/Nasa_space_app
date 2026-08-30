@@ -175,7 +175,6 @@ export const gallery = {
     "Amman",
     "Aqaba"
   ],
-  placeholder: "gallery-images" satisfies PlaceholderId,
 
   /**
    * Photographs confirmed as NASA Space Apps 2025, from the partnership deck's

@@ -71,17 +71,6 @@ export default function HomePage() {
         </div>
       </HeroExperience>
 
-      {/*
-        The brief asks for a strong hero image or video. The starfield above is
-        the hero backdrop DESIGN.md specifies, so the photograph gets its own
-        full-bleed band beneath it. Awaiting an asset: whatever goes here must
-        work without baked-in type, since the h1 directly above already carries
-        the event name, dates and cities as live text.
-      */}
-      <section className="home-band" aria-hidden="true">
-        <PlaceholderImage id="home-hero" priority />
-      </section>
-
       <section className="about section section--light" id="mission" aria-labelledby="about-title">
         <div className="shell about__grid">
           <div className="section-marker"><span>01</span> GLOBAL MISSION</div>

@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { Placeholder, PlaceholderValue } from "@/components/Placeholder";
 import { getPlaceholder, launchBlockers, placeholders } from "@/content/placeholders";
-import { awaitingAssets, getImageSlot, imageSlots } from "@/content/images";
+import { awaitingAssets, imageSlots } from "@/content/images";
 import { about, challenges, confirmation, contact, eventPage, experience2025, faq, gallery, home, locations, officialRegistrationNotice, registerPage } from "@/content/pages";
 import { footer, nav, registerAction } from "@/content/navigation";
+import { terms } from "@/content/legal";
 
 describe("a placeholder cannot be mistaken for confirmed content", () => {
   it("renders every registry entry as a marked, labelled note — never bare prose", () => {
@@ -179,16 +180,19 @@ describe("image slots", () => {
     expect(new Set(imageSlots.map((s) => s.id)).size).toBe(imageSlots.length);
   });
 
-  it("never claims alt text for a photograph that does not exist yet", () => {
+  it("has a real photograph and real alt text in every slot", () => {
+    // A slot with no suitable image is removed, not left empty: an empty box on
+    // a live page is worse than a section that is simply not there.
+    expect(awaitingAssets).toHaveLength(0);
     for (const slot of imageSlots) {
-      if (slot.src === null) expect(slot.alt, slot.id).toBeNull();
-      else expect(slot.alt, slot.id).toBeTruthy();
+      expect(slot.src, slot.id).toBeTruthy();
+      expect(slot.alt, slot.id).toBeTruthy();
     }
   });
 
-  it("still knows which slots are blocked on the asset Drive", () => {
-    expect(awaitingAssets.length).toBeGreaterThan(0);
-    expect(getImageSlot("home-hero").src).toBeNull();
+  it("describes each photograph rather than reusing one caption", () => {
+    const alts = imageSlots.map((slot) => slot.alt);
+    expect(new Set(alts).size).toBe(alts.length);
   });
 
   it("puts no imagery behind the form, per DESIGN.md", () => {
@@ -206,5 +210,36 @@ describe("locations", () => {
       expect(() => getPlaceholder(card.venuePlaceholder)).not.toThrow();
       expect(() => getPlaceholder(card.mapPlaceholder)).not.toThrow();
     }
+  });
+});
+
+describe("the drafted terms", () => {
+  it("keeps the mandatory-registration message, which is the site's top risk", () => {
+    const text = terms.sections.flatMap((section) => section.body).join(" ");
+    expect(text).toMatch(/not your NASA Space Apps registration/i);
+    expect(text).toMatch(/must also register on the official/i);
+  });
+
+  it("never lets MENA ORG read as NASA", () => {
+    // AGENTS.md forbids any wording that presents the organizer as NASA. Legal
+    // copy is exactly where that slip would be costly.
+    const text = terms.sections.flatMap((section) => section.body).join(" ");
+    expect(text).toMatch(/is not NASA, is not part of NASA/i);
+  });
+
+  it("describes only fields the form actually collects", () => {
+    const collection = terms.sections.find((section) => section.heading === "The information you give us")!;
+    const text = collection.body.join(" ").toLowerCase();
+    // Naming data we do not collect would be a false statement in a legal
+    // document; omitting what we do collect would be worse.
+    expect(text).toContain("phone number");
+    expect(text).toContain("motivation");
+    expect(text).not.toMatch(/passport|national id|payment|credit card|salary/);
+  });
+
+  it("stays a launch blocker: drafted is not reviewed", () => {
+    const entry = getPlaceholder("legal-terms");
+    expect(entry.awaiting).toMatch(/review/i);
+    expect(launchBlockers.map((p) => p.id)).toContain("legal-terms");
   });
 });

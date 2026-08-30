@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Placeholder } from "@/components/Placeholder";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { officialLinks } from "@/content/event";
+import { terms, termsUpdated } from "@/content/legal";
 import { siteHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Terms and conditions for the NASA Space Apps Challenge Amman and Aqaba 2026 local event website.",
+  description: "Terms and conditions for the NASA Space Apps Challenge Amman and Aqaba 2026 local event.",
   alternates: { canonical: siteHref("/terms/") },
   robots: { index: false, follow: true }
 };
 
 /**
- * DELIBERATELY EMPTY OF LEGAL COPY.
+ * The copy lives in src/content/legal.ts, which records what it is: standard
+ * participation wording, written at the client's instruction, NOT reviewed by a
+ * lawyer. `legal-terms` stays a launch blocker in the placeholder registry —
+ * the page is no longer empty, but the review has not happened.
  *
- * The registration form collects names, emails, phone numbers, employer and
- * free-text essays. The terms covering that need drafting and legal review, and
- * the client said the final wording must be approved before registration
- * launches. Writing plausible legal text here would be worse than writing
- * nothing: it would look reviewed. See CONTENT_SPEC §8.
+ * Still noindex, for the same reason.
  */
 export default function TermsPage() {
   return (
@@ -26,14 +26,31 @@ export default function TermsPage() {
       <Link className="back-link" href="/"><ArrowLeft aria-hidden="true" size={17} /> Back to 2026</Link>
       <p className="eyebrow">LOCAL WEBSITE / TERMS</p>
       <h1>Terms &amp; Conditions</h1>
-      <Placeholder id="legal-terms" />
-      <section>
-        <h2>Questions</h2>
-        <p>
-          Until this page is published, contact the local organizer at{" "}
-          <a href="mailto:contact@menaorg.com">contact@menaorg.com</a> with any question about participation terms.
-        </p>
-      </section>
+      <p className="policy-page__intro">{terms.intro}</p>
+
+      {terms.sections.map((section) => (
+        <section key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {section.heading === "Official NASA registration is separate, and required" ? (
+            <a className="text-link" href={officialLinks.register} target="_blank" rel="noreferrer">
+              Register on the official NASA Space Apps platform <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          ) : null}
+          {section.heading === "Your work" ? (
+            <a className="text-link" href={officialLinks.participantTerms} target="_blank" rel="noreferrer">
+              Official NASA Space Apps participant terms <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          ) : null}
+          {section.heading === "The information you give us" ? (
+            <Link className="text-link" href="/privacy/">Read the Privacy Policy</Link>
+          ) : null}
+        </section>
+      ))}
+
+      <p className="policy-page__updated">Last updated: {termsUpdated}</p>
     </article>
   );
 }

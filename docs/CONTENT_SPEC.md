@@ -68,7 +68,7 @@ Existing: 4. Named in the brief: 11. Implied and also required: 2 more (`/regist
 | `/locations` | **new** | 8; lead cards drawn from 9 | "CHOOSE YOUR LOCATION" |
 | `/challenges` | **new** | 7 | **Shell only.** No 2025 challenges. Reads as "coming soon". |
 | `/2025` | exists — extended | 12 | Existing archive plus the 2025 Experience stats |
-| `/gallery` | **new** | 13 | Blocked on Drive access; see §5 |
+| `/gallery` | **new** | 13 | Ten 2025 photographs, each year-labelled; see §5 |
 | `/faq` | **new** | 16 | Ten questions supplied; **no answers supplied** |
 | `/contact` | **new** | 17 | |
 | `/register` | exists — **replaced** | 14 (second version) | Location selector, then the 8-step form |
@@ -462,7 +462,6 @@ The client listed these as **not yet approved**: final venues, exact addresses, 
 | `legal-privacy` | Final legal wording | Legal review | `/privacy` |
 | `faq-answers` | All ten answers | Client | `/faq` — every entry |
 | `judging-criteria` | How projects are judged | Client | `/faq` "How are projects judged?" |
-| `gallery-images` | Photograph selection | Client / Drive | `/gallery` |
 
 The brief also states plainly, of the registration form, that the final legal wording must be approved **before registration launches**. That makes `legal-terms` and `legal-privacy` launch blockers, not cosmetic gaps.
 
@@ -482,7 +481,13 @@ The brief devotes an entire message to this and is emphatic. In substance: the s
 
 The client's assets are in a Google Drive folder, "NASA Space Apps Amman & Aqaba – Website Assets", with the instruction to review it in full and to say what is missing.
 
-**That Drive is not accessible.** A human must either grant access to it or export the files into the repository. This blocks **final visuals**. It does not block layout.
+**Resolved 30 August 2026.** The organizer supplied a folder of full-resolution originals (6000×4000 and 5184×2916) from the 2025 Amman edition, and every remaining slot now carries a real photograph, used uncropped. Provenance is recorded in `ASSET_SOURCES.md`.
+
+**Slots with no suitable photograph were removed rather than left empty.** The homepage hero band is the one that went: the only artwork for it carries the event name, dates and cities as baked-in type, and the `<h1>` directly above renders all three as live text, so the full frame printed everything twice — and cropping it to the imagery was rejected. Restore that band only with an image carrying no type of its own. An empty box on a live page is worse than a section that is simply not there.
+
+The `gallery-images` placeholder is retired for the same reason, and `/gallery` now shows ten real photographs.
+
+*Originally:* that Drive was not accessible, which blocked final visuals but not layout.
 
 Until then: every slot gets a **placeholder image treatment at the correct dimensions**, so the layout is real and swapping in a photograph is a file drop with no reflow. Consistent with `ASSET_SOURCES.md` and `DESIGN.md`: **no stock imagery and no generated images** — no generated people, no invented venues, no fabricated event photography.
 
@@ -676,7 +681,11 @@ The contract additionally defines `ORIGIN_REJECTED`, `PAYLOAD_TOO_LARGE` and `UN
 
 `/privacy` today describes a website that collects nothing. Once the form ships, the site collects **names, email addresses, phone numbers, employer or institution, and free-text essays**. Both `/privacy` and `/terms` need a full rewrite plus legal review.
 
-**That is deliberately deferred and is not in scope now. No legal copy is drafted in this document.**
+**Superseded for `/terms` on 30 August 2026, at the client's instruction.** Standard participation terms are now drafted in `src/content/legal.ts` and rendered by `/terms`: organizer identity, the separate and mandatory NASA registration, registration and places, the information the form collects, conduct, ownership of work, photography, changes and cancellation, liability limits, and Jordanian governing law.
+
+**The drafting is done; the review is not.** No one with legal training has read that text, and it has not been checked against Jordanian consumer or data-protection law, or against the rules covering participants in the EU or UK. `legal-terms` therefore remains a **launch blocker** — the blocker was always the review, not the empty page — and `/terms` stays `noindex`.
+
+`/privacy` is unchanged and still carries the placeholder. It is the more sensitive of the two, because it describes what happens to names, emails, phone numbers, employer and free-text essays.
 
 What is in scope: build both pages with the placeholder treatment, wire `consentTerms` and `consentPrivacy` to link to them, and record the blocker with its owner (§4.b, `legal-terms` and `legal-privacy`). The client's own instruction — that the final legal wording must be approved before registration launches — makes these **launch blockers**.
 
