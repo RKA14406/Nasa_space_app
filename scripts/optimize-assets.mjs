@@ -8,13 +8,17 @@ const source = path.join(root, ".research", "originals");
 const jobs = [
   {
     input: "wessam-sweiss.jpg",
+    // Re-derived 30 Aug 2026 from the organizer folder original (6000x4000).
+    // The crop is matched to Kamal's below: head height the same fraction of the
+    // frame, eyes at ~38% from the top, both output 4:5.
     output: "public/images/leads/wessam-sweiss.webp",
-    transform: (image) => image.extract({ left: 1500, top: 350, width: 3000, height: 3600 }).resize(1500, 1800)
+    transform: (image) => image.extract({ left: 1369, top: 675, width: 2450, height: 3063 }).resize(1200, 1500)
   },
   {
     input: "kamal-dia.png",
+    // Matched to Wessam's crop above. Source 3375x4219.
     output: "public/images/leads/kamal-dia.webp",
-    transform: (image) => image.resize(1500, 1875, { fit: "cover", position: "centre" })
+    transform: (image) => image.extract({ left: 688, top: 388, width: 2107, height: 2633 }).resize(1200, 1500)
   },
   {
     input: "salam-abualhayjaa.png",

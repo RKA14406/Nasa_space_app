@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { archive2025 } from "@/content/event";
-import { experience2025, gallery } from "@/content/pages";
-import { PlaceholderImage } from "@/components/PlaceholderImage";
+import { archiveIntro, experience2025, gallery } from "@/content/pages";
 import { Reveal } from "@/components/Reveal";
 import { assetPath, siteHref } from "@/lib/site";
 
@@ -31,8 +30,12 @@ export default function ArchivePage() {
       <section className="archive-intro section section--light">
         <div className="shell archive-intro__grid">
           <div className="section-marker"><span>01</span> THE EDITION</div>
-          <h2>A local story,<br />preserved clearly.</h2>
-          <div><p>This archive contains only material supplied for the 2025 Amman edition. It is intentionally separated from current 2026 registration, leadership, venues, and event details.</p><p>The photographs document teams working, experimenting, and presenting during the local challenge.</p></div>
+          {/* Client copy, 30 August 2026, verbatim. */}
+          <h2>{archiveIntro.heading}</h2>
+          <div>
+            <p className="lead-copy">{archiveIntro.subhead}</p>
+            <p>{archiveIntro.body}</p>
+          </div>
         </div>
       </section>
 
@@ -41,7 +44,9 @@ export default function ArchivePage() {
         <div className="shell">
           <div className="section-marker section-marker--dark"><span>02</span> THE NUMBERS</div>
           <h2 id="experience-title">{experience2025.heading}</h2>
-          <p className="archive-experience__intro">{experience2025.intro}</p>
+          {experience2025.intro.map((paragraph) => (
+            <p className="archive-experience__intro" key={paragraph}>{paragraph}</p>
+          ))}
           <dl className="stat-row">
             {experience2025.stats.map((stat) => (
               <div className="stat" key={stat.label}>
@@ -53,7 +58,20 @@ export default function ArchivePage() {
               </div>
             ))}
           </dl>
-          <PlaceholderImage id="2025-stats-band" className="archive-experience__band" />
+          {/*
+            Was a single band image. The client asked for several. Each carries
+            its year, which is how 2025 imagery stays distinct from a 2026 event
+            that has not happened. Drawn from the tail of gallery.items so it
+            does not repeat the six shown further down this page.
+          */}
+          <div className="archive-experience__grid">
+            {gallery.items.slice(6, 10).map((item) => (
+              <figure className="gallery-item" key={item.src}>
+                <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 50vw, 25vw" />
+                <figcaption className="gallery-item__year">{item.year}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

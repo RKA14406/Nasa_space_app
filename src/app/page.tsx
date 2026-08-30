@@ -278,7 +278,9 @@ export default function HomePage() {
           <span>ARCHIVE / 2025</span>
           <div>
             <h2>{experience2025.heading}</h2>
-            <p>{experience2025.intro}</p>
+            {experience2025.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <dl className="stat-row stat-row--compact">
               {experience2025.stats.map((stat) => (
                 <div className="stat" key={stat.label}>

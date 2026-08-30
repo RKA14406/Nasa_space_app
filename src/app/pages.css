@@ -772,3 +772,85 @@ h1, h2, h3 {
   .hero__marks { gap: 16px; }
   .hero__mark { height: 52px; }
 }
+
+/*
+ * LOCAL LEAD PORTRAITS — one frame, one treatment.
+ *
+ * The two photographs come from different worlds: Wessam on a dark green stage,
+ * Kamal in a light grey studio. Side by side they read as unrelated images.
+ *
+ * The unifying pass is CSS, not baked into the files: a restrained deep-blue
+ * scrim applied IDENTICALLY to both, over a shared 4:5 frame. Neither subject is
+ * cut out and neither background is replaced — these are photographs of real
+ * people, and a tonal pass is a design decision where a fabricated background
+ * would be misrepresentation (ASSET_SOURCES.md).
+ *
+ * DESIGN.md line 60: "Photos remain recognizable and documentary… restrained
+ * masks." The scrim stops well short of a duotone for that reason.
+ */
+.person__portrait,
+.lead-portrait__image {
+  position: relative;
+}
+
+.person--stacked .person__portrait-frame,
+.lead-portrait__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.person--stacked .person__portrait-frame img,
+.person__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  /* Pulls a green stage and a grey studio toward the same neutral before the
+     scrim tints them. Light enough that skin stays natural. */
+  filter: saturate(0.78) contrast(1.04);
+}
+
+.person--stacked .person__portrait-frame::after,
+.lead-portrait__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 66, 166, 0.3) 0%, rgba(7, 23, 63, 0.66) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* 2025 experience: several photographs where a single band used to sit. */
+.archive-experience__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.archive-experience__grid .gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*
+ * /challenges coming-soon statement. Deliberately NOT the retired placeholder
+ * treatment: that component and its registry were removed, and an e2e asserts
+ * no [data-placeholder] survives anywhere on the site.
+ */
+.challenge-statement {
+  max-width: 34ch;
+  margin: clamp(36px, 6vw, 72px) auto;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line-dark);
+  border-top: 2px solid var(--neon-yellow);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  line-height: 1.45;
+}

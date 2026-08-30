@@ -227,3 +227,45 @@ for (const width of [390, 768, 1440]) {
     expect(hero.overflow, "no horizontal overflow").toBeLessThanOrEqual(1);
   });
 }
+
+test("both Local Lead portraits share one frame, in both sections", async ({ page }) => {
+  // They used to differ: declared 1000x1250 while the files were 1500x1800 and
+  // 1500x1875, so the boxes and the images disagreed and one rendered taller.
+  // The homepage pair was additionally unequal by design (DESIGN.md:126),
+  // overridden by the client on 30 Aug 2026.
+  const identical = async (selector: string) => {
+    const boxes = await page.locator(selector).evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { w: Math.round(r.width), h: Math.round(r.height) };
+      })
+    );
+    expect(boxes.length).toBe(2);
+    expect(boxes[0]).toEqual(boxes[1]);
+  };
+
+  await page.goto(sitePath("/about/"));
+  await identical(".person__portrait-frame");
+  await page.goto(sitePath());
+  await identical(".lead-portrait__image");
+});
+
+test("the 2025 experience shows several photographs, each dated", async ({ page }) => {
+  await page.goto(sitePath("/2025/"));
+  const items = page.locator(".archive-experience__grid .gallery-item");
+  expect(await items.count()).toBeGreaterThan(1);
+  // Every 2025 photograph says 2025. The 2026 event has not happened, so an
+  // undated one would read as a picture of it.
+  const years = await page.locator(".archive-experience__grid .gallery-item__year").allTextContents();
+  expect(years.length).toBe(await items.count());
+  expect(new Set(years)).toEqual(new Set(["2025"]));
+});
+
+test("challenges shows one statement, not empty card skeletons", async ({ page }) => {
+  await page.goto(sitePath("/challenges/"));
+  await expect(page.locator(".challenge-statement")).toContainText("once NASA releases them");
+  // The skeletons read as a broken page. The component and its styles stay for
+  // when the statements land; what must not return is an empty instance.
+  await expect(page.locator(".challenge-preview__card")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("2025");
+});

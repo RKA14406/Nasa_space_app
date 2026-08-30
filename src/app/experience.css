@@ -97,14 +97,21 @@
 .leads { padding-top: 85px; }
 .leads__header { margin-bottom: 75px; }
 .leads__grid { gap: 30px; align-items: start; }
-.lead-portrait--1 { grid-column: 1 / 8; }
-.lead-portrait--2 { grid-column: 9 / 13; margin-top: 235px; }
+/* Equal columns and no offset. Both the span and the 235px drop existed to make
+   the pair deliberately unequal (DESIGN.md:126); the client overrode that on
+   30 Aug 2026 so the two read as one set. */
+.lead-portrait--1 { grid-column: 1 / 7; }
+.lead-portrait--2 { grid-column: 7 / 13; }
 .lead-portrait__city { display: flex; position: relative; align-items: flex-end; justify-content: space-between; gap: 14px; padding-bottom: 14px; font-family: var(--font-display); font-size: clamp(3.3rem, 6vw, 6.1rem); font-weight: 900; line-height: .85; letter-spacing: var(--tracking-display); text-transform: uppercase; }
 .lead-portrait__city span { max-width: 75px; color: var(--muted); font-family: var(--font-body); font-size: .62rem; font-weight: 700; line-height: 1.4; letter-spacing: .09em; }
 .lead-portrait__city { scroll-margin-top: calc(var(--header-height) + 36px); }
-.lead-portrait__image { aspect-ratio: 5 / 4.8; }
-.lead-portrait__image img { object-position: center 62%; }
-.lead-portrait--2 .lead-portrait__image { aspect-ratio: 4 / 4.5; }
+/* One frame for both leads. DESIGN.md previously asked for "unequal portrait
+   sizes" here; the client overrode that on 30 Aug 2026 because the two read as
+   unrelated images side by side. The crops are matched in the files, so this
+   only has to stop the containers diverging. */
+.lead-portrait__image { aspect-ratio: 4 / 5; }
+.lead-portrait__image img { object-fit: cover; object-position: center 30%; filter: saturate(.78) contrast(1.04); }
+.lead-portrait--2 .lead-portrait__image { aspect-ratio: 4 / 5; }
 .lead-portrait__image::after { border: 0; }
 .lead-portrait__caption { border-top: 0; padding-top: 24px; flex-direction: column; gap: 9px; }
 .lead-portrait__caption h3 { font-size: clamp(1.8rem, 3vw, 3rem); }
@@ -168,7 +175,7 @@
   .hero__orbital { right: -28%; top: 4%; width: 100vw; }
   .organizer__copy { grid-column: 8 / 13; }
   .organizer h2 { font-size: 3rem; }
-  .lead-portrait--2 { grid-column: 8 / 13; }
+  .lead-portrait--2 { grid-column: 7 / 13; }
 }
 @media (max-width: 900px) {
   .city--amman { grid-column: 1 / 8; }
@@ -219,7 +226,7 @@
   .leads { padding-top: 72px; }
   .leads__header { margin-bottom: 60px; }
   .lead-portrait--1, .lead-portrait--2 { grid-column: 1 / 5; }
-  .lead-portrait--2 { margin-top: 55px; padding-left: 28px; }
+  .lead-portrait--2 { margin-top: 0; padding-left: 0; }
   .lead-portrait__city { font-size: 3.7rem; }
   .lead-portrait--2 .lead-portrait__image { aspect-ratio: 4 / 5; }
   .lead-portrait__caption h3 { font-size: 2rem; }

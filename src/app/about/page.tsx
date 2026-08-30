@@ -57,7 +57,9 @@ export default function AboutPage() {
           <div className="person-grid">
             {about.leadership.people.map((person, index) => (
               <div className="person person--stacked" key={person.name}>
-                <PlaceholderImage id={index === 0 ? "about-lead-amman" : "about-lead-aqaba"} className="person__portrait" />
+                <div className="person__portrait-frame">
+                  <PlaceholderImage id={index === 0 ? "about-lead-amman" : "about-lead-aqaba"} className="person__portrait" />
+                </div>
                 <div className="person__copy">
                   <p className="person__name">{person.name}</p>
                   <p className="person__role">{person.role}</p>

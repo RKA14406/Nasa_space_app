@@ -281,6 +281,8 @@ Each card carries: Local Lead photo with background removed, name, position, loc
 
 > 2026 CHALLENGES
 
+**Simplified by the client on 30 August 2026.** The three empty card skeletons read as a broken page and were replaced by one centred statement: *"Challenge statements will be published here once NASA releases them."* The heading, the explanatory line and the official-NASA link stay. The card component and its styles are **kept** — this becomes a grid again when the statements are released; only the empty instances stopped rendering.
+
 The brief is explicit that **no 2025 challenges appear**, and that the page must be ready to receive the 2026 Official Challenge Statements when they are released.
 
 **The page contains no 2025 challenges.** It is a shell awaiting the official 2026 statements, and it must read as a deliberate **"coming soon"**, never as broken or empty. The card structure it will eventually hold, per the brief:
@@ -292,12 +294,33 @@ The brief is explicit that **no 2025 challenges appear**, and that the page must
 
 And optionally: Challenge ID, challenge category/theme, official NASA challenge link.
 
+### `/2025` — section intro (client, 30 August 2026)
+
+Replaces "A local story, preserved clearly." and the two paragraphs beneath it. Verbatim:
+
+> THE 2025 EDITION
+>
+> A look back at where it started.
+>
+> Explore highlights from NASA Space Apps Challenge Jordan 2025, featuring teams, projects, mentors, and moments from our local event.
+
 ### `/2025` (brief §12)
 
 **Heading:**
 
 > OUR 2025 EXPERIENCE
 
+**Replaced by the client on 30 August 2026**, now two paragraphs where it was one. Verbatim:
+
+> In 2025, NASA Space Apps brought together young innovators in Jordan to explore NASA's data, tackle real-world challenges, and turn ideas into solutions.
+>
+> The experience connected participants with mentors, experts, and teammates from diverse backgrounds creating a space to learn, collaborate, and build together.
+
+*Raised with the client, shipped as given:* the second paragraph is missing a comma after "backgrounds".
+
+Rendered in two places — `/2025` and the homepage teaser. The heading and the four stats are unchanged.
+
+*Previously:*
 > The 2025 edition established NASA Space Apps in Jordan as a platform connecting young talent with space, technology, innovation, and real-world problem solving.
 
 Stats:

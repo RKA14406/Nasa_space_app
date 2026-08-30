@@ -106,21 +106,21 @@ export const imageSlots = [
     id: "about-lead-amman",
     route: "/about/",
     purpose: "Wessam Sweiss portrait",
-    width: 1000,
-    height: 1250,
+    width: 1200,
+    height: 1500,
     src: "/images/leads/wessam-sweiss.webp",
-    alt: "Eng. Wessam Sweiss speaking at an event against a star-filled backdrop",
-    notes: "Brief asks for the background removed."
+    alt: "Eng. Wessam Sweiss, Amman Local Lead",
+    notes: "Re-cropped 30 Aug 2026 from the organizer folder original. Both leads share one 4:5 frame at a matched head-and-shoulders scale with eye lines level -- previously they were declared 1000x1250 while the files were 1500x1800 and 1500x1875, so the boxes and the images disagreed and one rendered taller. The tonal treatment that unifies their very different backgrounds is CSS, not baked in: the photographs stay documentary."
   },
   {
     id: "about-lead-aqaba",
     route: "/about/",
     purpose: "Kamal Dia portrait",
-    width: 1000,
-    height: 1250,
+    width: 1200,
+    height: 1500,
     src: "/images/leads/kamal-dia.webp",
-    alt: "Kamal Dia in a dark suit, standing with arms crossed",
-    notes: "Brief asks for the background removed."
+    alt: "Kamal Dia, Aqaba Local Lead",
+    notes: "Re-cropped 30 Aug 2026 from the organizer folder original. Both leads share one 4:5 frame at a matched head-and-shoulders scale with eye lines level -- previously they were declared 1000x1250 while the files were 1500x1800 and 1500x1875, so the boxes and the images disagreed and one rendered taller. The tonal treatment that unifies their very different backgrounds is CSS, not baked in: the photographs stay documentary."
   },
   { id: "event-band-participants", route: "/event/", purpose: "Full-width band, who can participate", width: 2000, height: 1125, src: "/images/event/participants-band.webp", alt: "Two young participants working together at a laptop" },
   { id: "event-band-hackathon", route: "/event/", purpose: "Full-width band, the six steps", width: 2000, height: 1125, src: "/images/event/hackathon-band.webp", alt: "A participant leaning over a laptop showing code, watched by two others" },
@@ -145,7 +145,6 @@ export const imageSlots = [
     notes: "Must be a real event or venue photograph. No invented city photography."
   },
   { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 1333, src: "/images/event/challenges-shell.webp", alt: "Participants seated together in the venue under coloured lighting" },
-  { id: "2025-stats-band", route: "/2025/", purpose: "Band behind the four stats", width: 2400, height: 1600, src: "/images/event/stats-band.webp", alt: "A crowd of participants gathered in the venue" },
   { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/faq-band.webp", alt: "A participant trying a virtual reality headset beside a teammate" },
   { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }
 ] as const satisfies readonly ImageSlot[];

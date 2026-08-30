@@ -32,16 +32,16 @@ export default function ChallengesPage() {
       </header>
 
       <section className="content-section shell">
-        <div className="challenge-preview" aria-hidden="true">
-          {[0, 1, 2].map((index) => (
-            <div className="challenge-preview__card" key={index}>
-              {challenges.cardFields.map((field) => (
-                <span key={field}>{field}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-        <p className="content-caption">The structure each challenge will use once the statements are released.</p>
+        {/*
+          One statement instead of three empty card skeletons, which read as a
+          broken page. The .challenge-preview styles and challenges.cardFields
+          are deliberately KEPT: when NASA releases the 2026 statements this
+          becomes a card grid again, and the fix was never to delete the
+          component -- only to stop rendering empty instances of it.
+        */}
+        <p className="challenge-statement">
+          Challenge statements will be published here once NASA releases them.
+        </p>
 
         <a className="text-link" href={officialLinks.register} target="_blank" rel="noreferrer">
           Follow the official 2026 challenge announcements <ArrowUpRight aria-hidden="true" size={16} />

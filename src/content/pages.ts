@@ -144,14 +144,30 @@ export const challenges = {
 
 export const experience2025 = {
   heading: "OUR 2025 EXPERIENCE",
-  intro:
-    "The 2025 edition established NASA Space Apps in Jordan as a platform connecting young talent with space, technology, innovation, and real-world problem solving.",
+  /*
+   * Client copy, 30 August 2026, verbatim and now two paragraphs where it was
+   * one. Rendered on /2025 and in the homepage teaser.
+   *
+   * "diverse backgrounds creating a space" is missing a comma after
+   * "backgrounds". Shipped as given, raised with the client.
+   */
+  intro: [
+    "In 2025, NASA Space Apps brought together young innovators in Jordan to explore NASA's data, tackle real-world challenges, and turn ideas into solutions.",
+    "The experience connected participants with mentors, experts, and teammates from diverse backgrounds creating a space to learn, collaborate, and build together."
+  ],
   stats: [
     { value: "249", label: "Participants" },
     { value: "3", label: "Winning Teams" },
     { value: "2", label: "Locations", detail: "Amman & Aqaba" },
     { value: "48", label: "Hours" }
   ]
+} as const;
+
+/** Client copy, 30 August 2026, replacing "A local story, preserved clearly." */
+export const archiveIntro = {
+  heading: "THE 2025 EDITION",
+  subhead: "A look back at where it started.",
+  body: "Explore highlights from NASA Space Apps Challenge Jordan 2025, featuring teams, projects, mentors, and moments from our local event."
 } as const;
 
 export const gallery = {

@@ -123,7 +123,7 @@ The signature is an exploratory flight path: connected constellation → short h
 - **Hero:** preserve THE NEXT / FRONTIER. Use an asymmetric title/intro, sparse node links, thin trajectories, tiny pointer depth (≤12px), and immediate usable CTAs.
 - **Journey:** five joined cubic orbital segments, six real dated waypoints, one scroll-linked signal. Links jump to and focus the corresponding chapter; hover/focus coordinates the node, adjacent path segments and chapter text. Mobile route geometry is measured from the actual chapter positions and refreshed on resize. Filled, ringed and dashed markers distinguish explored/current/ahead states. These reflect reading progress, not real-world event completion.
 - **Jordan:** one shared light field continues into Local Leads; offset Amman/Aqaba typography is connected by a faint geographic trajectory. City hover/focus traces the connection; local links lead directly to the corresponding portrait. No invented city photographs.
-- **Local Leads:** unequal portrait sizes and offset city labels, real documentary crops, restrained image movement, useful city-registration links. No employee-card borders or arbitrary numbered photo badges.
+- **Local Leads:** ~~unequal portrait sizes and offset city labels~~ **superseded 30 August 2026 — see "Local Lead portrait parity" below.** Real documentary crops, restrained image movement, useful city-registration links. No employee-card borders or arbitrary numbered photo badges.
 - **Organizer:** large unaltered Salam photography in the foreground. All orbital decoration stays behind the entire photo layer, not just behind her face. Organizer label and official MENA mark sit near concise copy. The clean 512×768 official transparent mark from the read-only MENA project replaces the 128×192 preview in visible UI; no recoloring or redrawing.
 - **Archive and form:** quieter archive motion and reduced yellow, stable registration fields, no parallax behind form text. Preserve all backend and validation behavior.
 
@@ -151,3 +151,15 @@ The hero `h1` is one continuous title in two parts: **"NASA Space Apps Challenge
 This reverses the earlier arrangement, where the yellow cities line was the largest element and dominated the competition name. Client instruction.
 
 The base size dropped from `clamp(5rem, 11.2vw, 10.4rem)` to `clamp(2.6rem, 6.2vw, 5.6rem)`: the promoted line is 24 characters where the old one was 18, so the same size would have wrapped into three lines at every breakpoint. An e2e test asserts the name stays at least 1.3× the subtitle at 390, 768 and 1440.
+
+## Local Lead portrait parity / August 30, 2026
+
+**Client override of the "unequal portrait sizes" rule above.** Reviewed on the live site, the two leads read as unrelated images: different frame sizes, and backgrounds from different worlds — a dark green stage and a light grey studio.
+
+Both portraits now share **one 4:5 frame** in both the homepage Local Leads section and the `/about` Local Leadership section, at a matched head-and-shoulders scale with eye lines roughly level. The crops are baked into the files and recorded in `scripts/optimize-assets.mjs`, re-derived from the organizer's folder originals rather than re-cropped from the smaller webp versions.
+
+**The tonal treatment is CSS, not baked in:** a `saturate(0.78) contrast(1.04)` pass plus a deep-blue gradient scrim in multiply, applied **identically** to both. It stops short of a duotone so skin stays natural, which is what line 60 asks for — *"photos remain recognizable and documentary… restrained masks."*
+
+**Neither subject is cut out and neither background is replaced.** These are photographs of real people: an even tonal pass is a design decision, a fabricated background is misrepresentation.
+
+**A residual difference remains and cannot be fixed here.** One scene is dark and one is bright; matching frames and treatment brings them into the same visual world but cannot equalise the light. Closing that gap needs a portrait of Wessam shot against a comparable background, not more processing.
