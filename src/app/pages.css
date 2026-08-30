@@ -626,7 +626,8 @@ h1, h2, h3 {
 .hero__organizer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 14px;
   margin-top: 26px;
   font-size: 0.78rem;
   letter-spacing: 0.09em;
@@ -634,9 +635,10 @@ h1, h2, h3 {
   color: rgba(255, 255, 255, 0.82);
 }
 
+/* Sized by .hero__organizer-mark below. This element selector used to set 34px
+   and silently won on specificity (0-1-1 beats the class's 0-1-0). */
 .hero__organizer img {
   width: auto;
-  height: 34px;
 }
 
 .hero__organizer strong {
@@ -733,4 +735,40 @@ h1, h2, h3 {
 
 .faq-list--questions li:last-child {
   border-bottom: 1px solid var(--line-dark);
+}
+
+/* Official Space Apps locale marks, organizer-supplied. Never recoloured. */
+.hero__marks {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 34px);
+  margin-top: 30px;
+}
+
+.hero__mark {
+  width: auto;
+  height: clamp(58px, 7vw, 88px);
+}
+
+/* Enlarged at the client's request. Safe to do: this is the 6250x6250 mark
+   from the organizer's LOGOS folder, not the 512x768 PNG the site used before,
+   so it scales without softening.
+
+   The lockup stays one unit — mark, "Organized by" and the wordmark together —
+   because DESIGN.md forbids any placement where the MENA mark could be read as
+   a NASA logo. Do not let the label wrap away from the mark. */
+.hero__organizer-mark {
+  width: auto;
+  height: clamp(52px, 5.4vw, 84px);
+}
+
+.location-card__mark {
+  width: auto;
+  height: 74px;
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .hero__marks { gap: 16px; }
+  .hero__mark { height: 52px; }
 }

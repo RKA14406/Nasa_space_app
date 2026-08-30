@@ -62,9 +62,18 @@ export default function HomePage() {
             or placement implying MENA ORG is NASA, so the label is part of the
             lockup rather than a caption that could be cropped away from it.
           */}
+          <div className="hero__marks">
+            <PlaceholderImage id="logo-spaceapps-amman" className="hero__mark" />
+            <PlaceholderImage id="logo-spaceapps-aqaba" className="hero__mark" />
+          </div>
+          {/*
+            The organizer mark is kept in its own lockup with the words that
+            name it. AGENTS.md forbids any placement where MENA ORG could read
+            as NASA, so the label is part of the group, not a caption beside it.
+          */}
           <div className="hero__organizer">
             <span>Organized by</span>
-            <Image src={assetPath("/images/organizer/mena-logo-official.png")} width={512} height={768} alt="MENA ORG" />
+            <PlaceholderImage id="logo-mena" className="hero__organizer-mark" />
             <strong>MENA ORG</strong>
           </div>
           <div className="hero__signal" aria-hidden="true"><span /> OPEN DATA. CONNECTED MINDS.</div>

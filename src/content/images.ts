@@ -41,6 +41,36 @@ export interface ImageSlot {
 }
 
 export const imageSlots = [
+  {
+    id: "logo-spaceapps-amman",
+    route: "/locations/",
+    purpose: "Official Space Apps locale mark, Amman",
+    width: 900,
+    height: 959,
+    src: "/images/brand/space-apps-amman.webp",
+    alt: "NASA Space Apps Challenge Amman",
+    notes: "Organizer-supplied official locale mark. Unaltered apart from trimming transparent margin and resizing. Never recoloured or redrawn."
+  },
+  {
+    id: "logo-spaceapps-aqaba",
+    route: "/locations/",
+    purpose: "Official Space Apps locale mark, Aqaba",
+    width: 900,
+    height: 917,
+    src: "/images/brand/space-apps-aqaba.webp",
+    alt: "NASA Space Apps Challenge Aqaba",
+    notes: "Organizer-supplied official locale mark. Unaltered apart from trimming and resizing."
+  },
+  {
+    id: "logo-mena",
+    route: "/",
+    purpose: "MENA ORG mark, organizer lockup",
+    width: 900,
+    height: 1323,
+    src: "/images/brand/mena-mark.webp",
+    alt: "MENA ORG",
+    notes: "Used only in organizer context, always beside wording naming MENA ORG as the local organizer -- never where it could read as a NASA mark."
+  },
   { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 1350, src: "/images/event/about-teaser.webp", alt: "Participants working together at laptops in front of a colourful mural" },
   {
     id: "home-2025-teaser",

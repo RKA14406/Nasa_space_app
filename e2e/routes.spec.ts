@@ -196,3 +196,34 @@ test("the CSP allows the backend the form posts to", async ({ page }) => {
   // being down.
   expect(apiOrigin, "connect-src must name the API origin").toBeTruthy();
 });
+
+for (const width of [390, 768, 1440]) {
+  test(`hero hierarchy and tracking hold at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(sitePath());
+
+    const hero = await page.evaluate(() => {
+      const h1 = document.querySelector<HTMLElement>(".hero h1")!;
+      const name = h1.querySelector<HTMLElement>("span")!;
+      const cities = h1.querySelector<HTMLElement>("strong")!;
+      const px = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize);
+      return {
+        name: px(name),
+        cities: px(cities),
+        tracking: parseFloat(getComputedStyle(h1).letterSpacing),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+      };
+    });
+
+    // The competition name is the headline; the cities and year are the
+    // subtitle. Both stay inside the h1 — it is one continuous title.
+    expect(hero.name, "name must be the largest element").toBeGreaterThan(hero.cities * 1.3);
+
+    // Tracking was between -0.04em and -0.07em across eight display headings,
+    // which made large type read as touching. It must stay gentle: never more
+    // than 3% of the font size, and never so tight at this size that glyphs
+    // collide.
+    expect(Math.abs(hero.tracking)).toBeLessThan(hero.name * 0.03);
+    expect(hero.overflow, "no horizontal overflow").toBeLessThanOrEqual(1);
+  });
+}

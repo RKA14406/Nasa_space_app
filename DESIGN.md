@@ -36,6 +36,8 @@ The visual rhythm is built from deep space, orbital geometry, full-scale photogr
 - No novelty sci-fi typefaces.
 - Hero display scales with `clamp()` and caps before wrapping becomes theatrical rather than readable.
 - Uppercase labels use modest tracking; body copy never uses wide tracking.
+- **Display tracking comes from `--tracking-display`** and is never hardcoded per heading. It is -0.012em below 768px, -0.02em to 1100px, and -0.025em above — looser on small screens, because the same em value is optically tighter there.
+  *Amended 30 August 2026:* this file previously said nothing about display tracking, and eight headings had each picked their own value between -0.04em and -0.07em. At hero sizes that read as touching letters. A new display heading uses the token.
 - Keep line lengths between 48 and 72 characters for reading copy.
 
 ## Layout
@@ -141,3 +143,11 @@ The client brief of 28 August supersedes the "GitHub Pages edition" note above o
 - **Every failure gets its own words.** A generic "something went wrong" is a defect. Errors are associated with their controls, summarized after submit, and announced through the `aria-live` region.
 - **Placeholders are a visual component**, not a comment: unapproved content renders in a treatment that cannot be mistaken for confirmed information. `/challenges` is a deliberate "coming soon" shell and must not read as broken.
 - **Images run across every section**, not only the Gallery, per the brief. Until the organizer's asset Drive is accessible, every slot uses a placeholder at its final dimensions so layout is real. No stock imagery and no generated images — the Photography rules above are unchanged.
+
+## Hero hierarchy / August 30, 2026
+
+The hero `h1` is one continuous title in two parts: **"NASA Space Apps Challenge" is the headline and the largest element**, with "Amman & Aqaba 2026" beneath it at 0.6em in Neon Yellow. Both stay inside the `h1` — the cities are a `<strong>`, not a demoted `h2`, because semantically it is a single title.
+
+This reverses the earlier arrangement, where the yellow cities line was the largest element and dominated the competition name. Client instruction.
+
+The base size dropped from `clamp(5rem, 11.2vw, 10.4rem)` to `clamp(2.6rem, 6.2vw, 5.6rem)`: the promoted line is 24 characters where the old one was 18, so the same size would have wrapped into three lines at every breakpoint. An e2e test asserts the name stays at least 1.3× the subtitle at 390, 768 and 1440.
