@@ -39,7 +39,9 @@ Attribution is visible in the frames themselves: `IMG_1031` shows the venue scre
 
 Every photograph in the folder is from the **2025 Amman** edition. They now appear on 2026 pages (`/event`, `/faq`, `/contact`, `/locations`), which goes beyond DESIGN.md's "2025 imagery is restricted to `/2025`". That was a deliberate instruction, taken on visual fit. Gallery items still carry a visible year label; the bands do not.
 
-**`location-card-aqaba` is not an Aqaba photograph.** No Aqaba imagery exists in the folder — the card is filled with an audience shot from Amman so the two location cards match visually. The alt text describes only what is in the frame and makes no location claim, but the card is headed AQABA. Replace it as soon as real Aqaba photography exists.
+**RESOLVED 30 August 2026 — the location cards no longer carry photographs.** The client replaced them with a typographic treatment, which removes the problem below rather than papering over it. The fact still matters: **no Aqaba photography exists in anything supplied**, so if imagery ever returns to those cards, the same trap is waiting.
+
+*The problem, as it stood:* **`location-card-aqaba` was not an Aqaba photograph.** No Aqaba imagery exists in the folder — the card is filled with an audience shot from Amman so the two location cards match visually. The alt text describes only what is in the frame and makes no location claim, but the card is headed AQABA. Replace it as soon as real Aqaba photography exists.
 
 ## Photographs from the partnership deck — a provenance split
 

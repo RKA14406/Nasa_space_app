@@ -254,9 +254,26 @@
   gap: clamp(28px, 4vw, 48px);
 }
 
+/* The Reveal wrapper is the grid item; without this the card never stretches to
+   the row and the flex foot below cannot align the two Register buttons. */
+.location-grid > * {
+  display: flex;
+}
+
+.location-grid .location-card {
+  width: 100%;
+}
+
+/*
+ * The card was built around a photograph that bled to its edges — the image was
+ * the top of the card. With it gone the card needs its own top, and the city
+ * name carries the weight the photo used to.
+ */
 .location-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line-dark);
-  padding: 0 0 28px;
+  padding: clamp(26px, 3vw, 38px) 0 28px;
 }
 
 .location-card > * {
@@ -264,16 +281,28 @@
   margin-right: 24px;
 }
 
-.location-card > .slot-image,
-.location-card > .image-placeholder {
-  margin: 0;
-  width: 100%;
-  height: auto;
-}
+/*
+ * Removed with the card photograph on 30 August 2026. It made a full-bleed
+ * image the top of the card, and after the photo went it was still matching the
+ * locale mark — an element-child selector (0-2-0) quietly beating the mark's
+ * own class (0-1-0), which rendered the mark at card width.
+ */
 
+/*
+ * Display type, in the same family as .city h3 on the homepage Jordan section
+ * (clamp(4.7rem, 10vw, 9.7rem)) — scaled for a card rather than a full-bleed
+ * band, and using --tracking-display rather than inventing another value.
+ */
 .location-card h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin: 22px 24px 6px;
+  /* Room below for the descender on AQABA's Q, and above so the type does not
+     sit on the locale mark. */
+  margin: 18px 24px 16px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 7vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
 }
 
 .location-card__lead {
@@ -291,6 +320,9 @@
 
 .location-card__facts {
   margin: 0 24px 24px;
+  /* Pushes the Register button to the card's foot so the two cards agree on
+     where their action sits, whatever the content above it. */
+  flex: 1 1 auto;
   display: grid;
   gap: 14px;
 }
@@ -763,9 +795,12 @@ h1, h2, h3 {
 }
 
 .location-card__mark {
+  /* align-self, because the card is a column flex and its children stretch
+     across by default — which flattened the mark to the card's width. */
+  align-self: flex-start;
   width: auto;
-  height: 74px;
-  margin-top: 20px;
+  height: clamp(64px, 7vw, 88px);
+  margin: 0 24px;
 }
 
 @media (max-width: 520px) {

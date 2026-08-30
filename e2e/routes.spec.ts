@@ -269,3 +269,34 @@ test("challenges shows one statement, not empty card skeletons", async ({ page }
   await expect(page.locator(".challenge-preview__card")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("2025");
 });
+
+test("location cards are typographic, matched, and carry no photograph", async ({ page }) => {
+  await page.goto(sitePath("/locations/"));
+
+  // The client removed the photographs on 30 Aug 2026 and asked for the city
+  // name to carry the card. This guards the size: a future CSS change must not
+  // quietly shrink it back to a label where a photo used to be.
+  const headings = await page.locator(".location-card h2").evaluateAll((els) =>
+    els.map((el) => ({
+      size: parseFloat(getComputedStyle(el).fontSize),
+      lines: Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
+      text: el.textContent
+    }))
+  );
+  expect(headings.map((h) => h.text)).toEqual(["AMMAN", "AQABA"]);
+  for (const h of headings) {
+    expect(h.size, `${h.text} must read as display type`).toBeGreaterThan(40);
+    expect(h.lines, `${h.text} must not wrap`).toBe(1);
+  }
+
+  // The cards were sized around an image; both must still agree.
+  const cards = await page.locator(".location-card").evaluateAll((els) =>
+    els.map((el) => Math.round(el.getBoundingClientRect().height))
+  );
+  expect(cards).toHaveLength(2);
+  expect(cards[0]).toBe(cards[1]);
+
+  // Only the locale mark remains — no card photography.
+  await expect(page.locator(".location-card img")).toHaveCount(2);
+  await expect(page.locator(".location-card__mark")).toHaveCount(2);
+});

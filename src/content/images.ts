@@ -78,9 +78,9 @@ export const imageSlots = [
     purpose: "2025 experience teaser",
     width: 1600,
     height: 1067,
-    src: "/images/event/2025-teaser.webp",
-    alt: "A large group of participants and organizers gathered on stage",
-    notes: "2025 material — archival treatment, distinct from 2026."
+    src: "/images/gallery/winners.webp",
+    alt: "A winning team receiving their award on stage at the 2025 event",
+    notes: "The winners photograph, moved here on 30 August 2026 at the client's request. It also appears on /2025 and in /gallery: a teaser showing the photograph you will find on the page it links to IS the connection, and /gallery is the complete set by definition. Carries a year label, like every 2025 image."
   },
   {
     id: "about-founder",
@@ -124,26 +124,6 @@ export const imageSlots = [
   },
   { id: "event-band-participants", route: "/event/", purpose: "Full-width band, who can participate", width: 2000, height: 1125, src: "/images/event/participants-band.webp", alt: "Two young participants working together at a laptop" },
   { id: "event-band-hackathon", route: "/event/", purpose: "Full-width band, the six steps", width: 2000, height: 1125, src: "/images/event/hackathon-band.webp", alt: "A participant leaning over a laptop showing code, watched by two others" },
-  {
-    id: "location-card-amman",
-    route: "/locations/",
-    purpose: "Amman card image",
-    width: 1200,
-    height: 800,
-    src: "/images/event/location-amman.webp",
-    alt: "A winning team receiving their award on stage",
-    notes: "Must be a real event or venue photograph. No invented city photography."
-  },
-  {
-    id: "location-card-aqaba",
-    route: "/locations/",
-    purpose: "Aqaba card image",
-    width: 1200,
-    height: 800,
-    src: "/images/event/location-aqaba.webp",
-    alt: "Participants seated together in the audience area",
-    notes: "Must be a real event or venue photograph. No invented city photography."
-  },
   { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 1333, src: "/images/event/challenges-shell.webp", alt: "Participants seated together in the venue under coloured lighting" },
   { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/faq-band.webp", alt: "A participant trying a virtual reality headset beside a teammate" },
   { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }

@@ -293,7 +293,12 @@ export default function HomePage() {
           <Link href="/2025/">Explore 2025 <ArrowRight aria-hidden="true" /></Link>
         </div>
         <div className="home-band home-band--inset shell">
-          <PlaceholderImage id="home-2025-teaser" />
+          {/* Labelled 2025, like every archive image: the 2026 event has not
+              happened, so an undated photo here would read as one of it. */}
+          <figure className="gallery-item">
+            <PlaceholderImage id="home-2025-teaser" />
+            <figcaption className="gallery-item__year">2025</figcaption>
+          </figure>
         </div>
       </aside>
     </>

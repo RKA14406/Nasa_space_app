@@ -24,7 +24,6 @@ export default function LocationsPage() {
           {locations.cards.map((card, index) => (
             <Reveal variant="image" key={card.localEvent}>
               <article className="location-card">
-                <PlaceholderImage id={index === 0 ? "location-card-amman" : "location-card-aqaba"} />
                 {/*
                   The official Space Apps locale mark for this city, supplied by
                   the organizer. It names the city itself, so it belongs on the
@@ -34,6 +33,11 @@ export default function LocationsPage() {
                   id={index === 0 ? "logo-spaceapps-amman" : "logo-spaceapps-aqaba"}
                   className="location-card__mark"
                 />
+                {/*
+                  The city name IS the card now. The client removed the
+                  photographs on 30 August 2026 and asked for a typographic
+                  treatment, so this carries the visual weight a photo used to.
+                */}
                 <h2>{card.city}</h2>
                 <p className="location-card__lead">{card.lead.name}</p>
                 <p className="location-card__role">{card.lead.role}</p>

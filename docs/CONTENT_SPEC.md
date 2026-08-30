@@ -273,7 +273,9 @@ Two cards:
 > Kamal Dia
 > Aqaba Local Lead
 
-Each card carries: Local Lead photo with background removed, name, position, location, **venue**, **map**, and a Register button. Venue and map are placeholders — see §4.
+**Restructured by the client on 30 August 2026 — the cards are now typographic and carry no photograph.** The city name is the visual anchor, set as display type in the same family as the homepage Jordan section, with the official Space Apps locale mark above it. Everything else stays: Local Lead name, role, the location line, and the Register button.
+
+*Previously:* each card carried a Local Lead photo with background removed, name, position, location, **venue**, **map**, and a Register button. Venue and map are placeholders — see §4.
 
 ### `/challenges` (brief §7)
 
@@ -293,6 +295,12 @@ The brief is explicit that **no 2025 challenges appear**, and that the page must
 > VIEW CHALLENGE →
 
 And optionally: Challenge ID, challenge category/theme, official NASA challenge link.
+
+### Homepage 2025 teaser — winners photograph (client, 30 August 2026)
+
+The teaser image is now the winners photograph — a team receiving their award on stage — moved there because the client wanted it more prominent. It keeps its year label, like every 2025 image.
+
+It appears in three places, deliberately: the homepage teaser, the `/2025` grid, and `/gallery`. A teaser showing the photograph you find on the page it links to *is* the connection, and `/gallery` is the complete set by definition.
 
 ### `/2025` — section intro (client, 30 August 2026)
 
