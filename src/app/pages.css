@@ -714,3 +714,23 @@ h1, h2, h3 {
   height: auto;
   display: block;
 }
+
+/* FAQ with questions but no answers yet: a plain list, not a broken <dl>. */
+.faq-list--questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faq-list--questions li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.14rem;
+  line-height: 1.3;
+}
+
+.faq-list--questions li:last-child {
+  border-bottom: 1px solid var(--line-dark);
+}

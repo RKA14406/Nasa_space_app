@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/Placeholder";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Reveal } from "@/components/Reveal";
 import { about } from "@/content/pages";
@@ -70,10 +69,6 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="content-section shell">
-        <h2>Eligibility</h2>
-        <Placeholder id="eligibility-local" />
-      </section>
-    </article>
+   </article>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Placeholder } from "@/components/Placeholder";
 import { RegistrationEntry } from "@/components/RegistrationEntry";
 import { registerPage } from "@/content/pages";
 import { siteHref } from "@/lib/site";
@@ -21,7 +20,6 @@ export default function RegisterPage() {
           Registration takes a few minutes and is split into eight short steps. Your answers stay in this page until
           you submit them.
         </p>
-        <Placeholder id="registration-deadline" className="register-page__deadline" />
       </header>
 
       <section className="content-section shell">

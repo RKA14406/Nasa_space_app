@@ -2479,52 +2479,6 @@ img {
   }
 }
 
-/* Placeholders — CONTENT_SPEC §4. Unapproved content must never look confirmed.
- *
- * The panel paints its OWN surface rather than inheriting the section's. It
- * appears on deep-blue sections, light sections and the policy pages, and a
- * colour that depends on its parent will eventually land on the wrong one:
- * blue-yonder marker text on the light policy page measured 2.7:1, which axe
- * caught. Fixing the palette here makes the contrast the same everywhere.
- */
-.placeholder {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px dashed var(--electric-blue);
-  border-left: 3px solid var(--electric-blue);
-  background: #eef3fb;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.placeholder-inline {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 8px;
-  padding: 4px 10px;
-}
-
-.placeholder-marker {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--electric-blue);
-  white-space: nowrap;
-}
-
-.placeholder-label {
-  font-style: italic;
-  color: var(--ink);
-}
-
 /* Visually hidden but announced. Clipped rather than positioned off-screen, so
    it can never contribute to document scroll width. */
 .sr-only {

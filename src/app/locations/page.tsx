@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlaceholderValue } from "@/components/Placeholder";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Reveal } from "@/components/Reveal";
 import { locations } from "@/content/pages";
@@ -33,14 +32,6 @@ export default function LocationsPage() {
                   <div>
                     <dt>Location</dt>
                     <dd>{card.location}</dd>
-                  </div>
-                  <div>
-                    <dt>Venue</dt>
-                    <dd><PlaceholderValue id={card.venuePlaceholder} /></dd>
-                  </div>
-                  <div>
-                    <dt>Map</dt>
-                    <dd><PlaceholderValue id={card.mapPlaceholder} /></dd>
                   </div>
                 </dl>
                 {/*

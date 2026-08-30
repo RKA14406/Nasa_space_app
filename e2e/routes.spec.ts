@@ -80,15 +80,22 @@ test("the current route is marked for assistive technology", async ({ page }) =>
 test("challenges reads as coming soon and carries nothing from 2025", async ({ page }) => {
   await page.goto(sitePath("/challenges/"));
   await expect(page.getByRole("heading", { level: 1 })).toContainText("2026 CHALLENGES");
-  await expect(page.locator('[data-placeholder="challenges-2026"]')).toBeVisible();
+  // The page explains the wait in its own prose now that the placeholder is
+  // gone, so it still reads as "coming soon" rather than as broken or empty.
+  await expect(page.locator("main")).toContainText("released by NASA");
   await expect(page.locator("main")).not.toContainText("2025");
 });
 
-test("placeholders are visible as placeholders, not as content", async ({ page }) => {
+test("no placeholder boxes survive anywhere on the site", async ({ page }) => {
+  // They were removed rather than filled. This asserts none crept back, and
+  // that the FAQ still publishes all ten questions without inventing answers.
+  for (const route of ["/", "/about/", "/event/", "/locations/", "/challenges/", "/faq/", "/register/", "/terms/", "/privacy/"]) {
+    await page.goto(sitePath(route));
+    await expect(page.locator("[data-placeholder]"), route).toHaveCount(0);
+    await expect(page.locator("main"), route).not.toContainText("To be confirmed");
+  }
   await page.goto(sitePath("/faq/"));
-  const placeholders = page.locator("[data-placeholder]");
-  await expect(placeholders).toHaveCount(10);
-  await expect(placeholders.first()).toContainText("To be confirmed");
+  await expect(page.locator(".faq-list--questions li")).toHaveCount(10);
 });
 
 test("gallery photographs hold their aspect ratio and actually load", async ({ page }) => {

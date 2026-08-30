@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/Placeholder";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Reveal } from "@/components/Reveal";
 import { eventPage } from "@/content/pages";
@@ -41,10 +40,6 @@ export default function EventPage() {
                 <dd>{row.value}</dd>
               </div>
             ))}
-            <div className="detail-list__row">
-              <dt>Agenda</dt>
-              <dd><Placeholder id="agenda" /></dd>
-            </div>
           </dl>
         </Reveal>
       </section>

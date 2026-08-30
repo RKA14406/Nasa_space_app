@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { Placeholder } from "@/components/Placeholder";
 import { challenges } from "@/content/pages";
 import { officialLinks } from "@/content/event";
 import { siteHref } from "@/lib/site";
@@ -33,8 +32,6 @@ export default function ChallengesPage() {
       </header>
 
       <section className="content-section shell">
-        <Placeholder id={challenges.placeholder} />
-
         <div className="challenge-preview" aria-hidden="true">
           {[0, 1, 2].map((index) => (
             <div className="challenge-preview__card" key={index}>

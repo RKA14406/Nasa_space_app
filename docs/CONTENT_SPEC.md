@@ -426,7 +426,13 @@ Also stated as a governing constraint: this is a **Local Website for NASA Space 
 
 ## §4 — Placeholders
 
-### §4.a — Why they are a typed layer, not comments
+> **RETIRED 30 August 2026.** The placeholder layer no longer exists. Everything below describes what it did and why, because the reasoning still governs what may be written on this site — but `src/content/placeholders.ts`, `src/components/Placeholder.tsx` and their styles are deleted, and no page renders a "To be confirmed" box.
+>
+> Slots and sections with nothing to show were **removed instead**: the homepage hero band, the Venue and Map rows on `/locations`, the Agenda row on `/event`, the registration deadline on `/register`, the Eligibility section on `/about`, and the ten FAQ answers. `/faq` publishes the questions alone.
+>
+> **The rule survives the machinery.** Nothing here may be filled with a guess. The venues, the deadline, the eligibility rules, the judging criteria and the FAQ answers are still undecided — the difference is that the site is now silent about them rather than visibly holding a space. **That silence is the risk this layer existed to prevent**, so the outstanding items are tracked in §9 and an e2e test asserts no placeholder box ever returns.
+
+### §4.a — Why they were a typed layer, not comments
 
 Placeholders live in **`src/content/placeholders.ts`** as a typed registry and render through a single `<Placeholder />` component with a visually distinct treatment.
 
@@ -696,6 +702,10 @@ What is in scope: build both pages with the placeholder treatment, wire `consent
 ---
 
 ## §9 — Open questions for the client
+
+**These are now the only record.** The placeholder boxes that used to hold these open on the pages themselves were removed on 30 August 2026, so nothing on the live site signals that they are missing.
+
+
 
 1. **Confirm both venues.** The partnership deck's cover names **"The ARC (King Hussein Business Park)"** beside the dates, which appears to answer the Amman venue — but a proposal deck is not client approval, no Aqaba venue is named anywhere in it, and the deck does not say which city the ARC refers to. `venue-amman`, `venue-aqaba`, `address-amman` and `address-aqaba` all stay placeholders until both are confirmed in writing.
 2. **Google Drive access.** Grant access to "NASA Space Apps Amman & Aqaba – Website Assets", or export the files. Blocks all final visuals. The brief also asks us to say what is missing — that answer is impossible until the folder can be seen.

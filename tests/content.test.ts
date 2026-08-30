@@ -1,84 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { renderToStaticMarkup } from "react-dom/server";
-import { createElement } from "react";
-import { Placeholder, PlaceholderValue } from "@/components/Placeholder";
-import { getPlaceholder, launchBlockers, placeholders } from "@/content/placeholders";
 import { awaitingAssets, imageSlots } from "@/content/images";
 import { about, challenges, confirmation, contact, eventPage, experience2025, faq, gallery, home, locations, officialRegistrationNotice, registerPage } from "@/content/pages";
 import { footer, nav, registerAction } from "@/content/navigation";
-import { privacy, terms } from "@/content/legal";
+import { privacy, privacyUpdated, terms, termsUpdated } from "@/content/legal";
 
-describe("a placeholder cannot be mistaken for confirmed content", () => {
-  it("renders every registry entry as a marked, labelled note — never bare prose", () => {
-    for (const record of placeholders) {
-      const html = renderToStaticMarkup(createElement(Placeholder, { id: record.id }));
-      expect(html, record.id).toContain(`data-placeholder="${record.id}"`);
-      expect(html, record.id).toContain('role="note"');
-      expect(html, record.id).toContain("To be confirmed");
-      expect(html, record.id).toContain(record.label);
-      // The prose is the label alone. If the marker or the attribute were ever
-      // dropped, this is the assertion that fails: strip the markup and what is
-      // left must still announce itself as unconfirmed.
-      const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-      expect(text.toLowerCase(), record.id).toContain("to be confirmed");
-    }
-  });
-
-  it("marks the inline variant the same way", () => {
-    const html = renderToStaticMarkup(createElement(PlaceholderValue, { id: "venue-amman" }));
-    expect(html).toContain('data-placeholder="venue-amman"');
-    expect(html).toContain("To be confirmed");
-  });
-
-  it("never states the fact it is standing in for", () => {
-    // A label that guessed at the answer would defeat the whole registry, so no
-    // label may contain a date, a street address, or a legal-sounding clause.
-    for (const record of placeholders) {
-      expect(record.label, record.id).not.toMatch(/\b(20\d\d|street|road|st\.|building|shall|hereby|warrant)\b/i);
-    }
-  });
-
-  it("throws on an unknown id rather than silently rendering nothing", () => {
-    // @ts-expect-error — the point of the test is the runtime guard behind the type
-    expect(() => getPlaceholder("no-such-placeholder")).toThrow(/Unknown placeholder id/);
-  });
-
-  it("has unique ids and records who must approve each one", () => {
-    expect(new Set(placeholders.map((p) => p.id)).size).toBe(placeholders.length);
-    for (const record of placeholders) {
-      expect(record.awaiting.length, record.id).toBeGreaterThan(0);
-      expect(record.blocks.length, record.id).toBeGreaterThan(0);
-    }
-  });
-
-  it("keeps the two legal blockers marked as launch blockers", () => {
-    // The client said the final legal wording must be approved before
-    // registration launches. That is not a cosmetic gap.
-    expect(launchBlockers.map((p) => p.id).sort()).toEqual(["legal-privacy", "legal-terms"]);
-  });
-});
-
-describe("every unapproved item in the brief has a registry entry", () => {
-  it("covers the seven the client listed, plus the ones they imply", () => {
-    const ids = placeholders.map((p) => p.id);
-    for (const id of [
-      "venue-amman", "venue-aqaba",        // final venues
-      "address-amman", "address-aqaba",    // exact addresses
-      "challenges-2026",                   // official 2026 challenge statements
-      "agenda",                            // detailed agenda
-      "registration-deadline",             // registration deadline
-      "eligibility-local",                 // local eligibility requirements
-      "legal-terms", "legal-privacy"       // final legal wording
-    ]) {
-      expect(ids, `client listed this as unapproved: ${id}`).toContain(id);
-    }
-  });
-
-  it("routes every FAQ answer through the registry, because the brief gave none", () => {
+describe("the FAQ", () => {
+  it("publishes the client's ten questions, and invents no answers", () => {
     expect(faq.entries).toHaveLength(10);
-    for (const entry of faq.entries) {
-      expect(() => getPlaceholder(entry.answer), entry.question).not.toThrow();
-    }
+    // If an `answer` field ever reappears, it must come from the client -- the
+    // three that depend on venues, challenge statements and judging criteria
+    // cannot be written until those are decided.
+    for (const entry of faq.entries) expect(Object.keys(entry)).toEqual(["question"]);
   });
 });
 
@@ -87,8 +19,8 @@ describe("challenges is a coming-soon shell, not a 2025 reprint", () => {
     expect(challenges.cards).toHaveLength(0);
   });
 
-  it("explains itself rather than rendering empty", () => {
-    expect(getPlaceholder(challenges.placeholder).label.length).toBeGreaterThan(0);
+  it("still previews the card structure, so the page is not blank", () => {
+    expect(challenges.cardFields.length).toBeGreaterThan(0);
   });
 
   it("mentions 2026 and never 2025", () => {
@@ -205,11 +137,12 @@ describe("locations", () => {
     expect(locations.cards.map((c) => c.localEvent)).toEqual(["amman", "aqaba"]);
   });
 
-  it("leaves venue and map to the registry rather than guessing", () => {
-    for (const card of locations.cards) {
-      expect(() => getPlaceholder(card.venuePlaceholder)).not.toThrow();
-      expect(() => getPlaceholder(card.mapPlaceholder)).not.toThrow();
-    }
+  it("states no venue or address, because neither is confirmed", () => {
+    // The cards carry city, lead and a Register button and nothing else. The
+    // placeholders that used to hold these open were removed with the rest;
+    // what must never happen is a guessed venue appearing here instead.
+    const text = JSON.stringify(locations);
+    expect(text).not.toMatch(/King Hussein|The ARC|street|building/i);
   });
 });
 
@@ -237,10 +170,8 @@ describe("the drafted terms", () => {
     expect(text).not.toMatch(/passport|national id|payment|credit card|salary/);
   });
 
-  it("stays a launch blocker: drafted is not reviewed", () => {
-    const entry = getPlaceholder("legal-terms");
-    expect(entry.awaiting).toMatch(/review/i);
-    expect(launchBlockers.map((p) => p.id)).toContain("legal-terms");
+  it("is dated, so a reader can tell how current it is", () => {
+    expect(termsUpdated).toMatch(/\d{4}$/);
   });
 });
 
@@ -273,8 +204,7 @@ describe("the drafted privacy policy", () => {
     expect(text).toContain("mena org is not nasa");
   });
 
-  it("stays a launch blocker until reviewed", () => {
-    expect(getPlaceholder("legal-privacy").awaiting).toMatch(/review/i);
-    expect(launchBlockers.map((p) => p.id).sort()).toEqual(["legal-privacy", "legal-terms"]);
+  it("is dated, so a reader can tell how current it is", () => {
+    expect(privacyUpdated).toMatch(/\d{4}$/);
   });
 });

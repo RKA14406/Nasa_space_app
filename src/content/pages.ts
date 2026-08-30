@@ -9,8 +9,6 @@
  * copy itself is §2, and this file is its executable form.
  */
 
-import type { PlaceholderId } from "./placeholders";
-
 export const home = {
   title: ["NASA Space Apps Challenge", "Amman & Aqaba 2026"],
   intro:
@@ -109,8 +107,7 @@ export const eventPage = {
       { number: "05", title: "GET MENTORED", detail: "Receive guidance from mentors and experts." },
       { number: "06", title: "PRESENT", detail: "Present your final project to the judges." }
     ]
-  },
-  agendaPlaceholder: "agenda" satisfies PlaceholderId
+  }
 } as const;
 
 export const locations = {
@@ -120,17 +117,13 @@ export const locations = {
       city: "AMMAN",
       localEvent: "amman",
       lead: { name: "Eng. Wessam Sweiss", role: "Amman Local Lead" },
-      location: "Amman, Jordan",
-      venuePlaceholder: "venue-amman" satisfies PlaceholderId,
-      mapPlaceholder: "address-amman" satisfies PlaceholderId
+      location: "Amman, Jordan"
     },
     {
       city: "AQABA",
       localEvent: "aqaba",
       lead: { name: "Kamal Dia", role: "Aqaba Local Lead" },
-      location: "Aqaba, Jordan",
-      venuePlaceholder: "venue-aqaba" satisfies PlaceholderId,
-      mapPlaceholder: "address-aqaba" satisfies PlaceholderId
+      location: "Aqaba, Jordan"
     }
   ],
   registerLabel: "Register"
@@ -144,7 +137,6 @@ export const locations = {
  */
 export const challenges = {
   heading: "2026 CHALLENGES",
-  placeholder: "challenges-2026" satisfies PlaceholderId,
   cardFields: ["Challenge Title", "Short Description", "VIEW CHALLENGE →"],
   optionalCardFields: ["Challenge ID", "Challenge category/theme", "Official NASA challenge link"],
   cards: [] as readonly { id: string; title: string; description: string; href: string }[]
@@ -206,17 +198,17 @@ export const gallery = {
 export const faq = {
   heading: "FREQUENTLY ASKED QUESTIONS",
   entries: [
-    { question: "What is NASA Space Apps Challenge?", answer: "faq-answers" },
-    { question: "Who can participate?", answer: "eligibility-local" },
-    { question: "Do I need coding experience?", answer: "faq-answers" },
-    { question: "Can I participate without a team?", answer: "faq-answers" },
-    { question: "Can I choose between Amman and Aqaba?", answer: "faq-answers" },
-    { question: "What happens during the hackathon?", answer: "faq-answers" },
-    { question: "Where will the event take place?", answer: "venue-amman" },
-    { question: "How do I register?", answer: "faq-answers" },
-    { question: "What are the challenges?", answer: "challenges-2026" },
-    { question: "How are projects judged?", answer: "judging-criteria" }
-  ] satisfies readonly { question: string; answer: PlaceholderId }[]
+    { question: "What is NASA Space Apps Challenge?" },
+    { question: "Who can participate?" },
+    { question: "Do I need coding experience?" },
+    { question: "Can I participate without a team?" },
+    { question: "Can I choose between Amman and Aqaba?" },
+    { question: "What happens during the hackathon?" },
+    { question: "Where will the event take place?" },
+    { question: "How do I register?" },
+    { question: "What are the challenges?" },
+    { question: "How are projects judged?" }
+  ] as const
 } as const;
 
 export const contact = {
@@ -239,8 +231,7 @@ export const registerPage = {
       { label: "AQABA", value: "aqaba" }
     ]
   },
-  formHeading: "REGISTRATION FORM",
-  deadlinePlaceholder: "registration-deadline" satisfies PlaceholderId
+  formHeading: "REGISTRATION FORM"
 } as const;
 
 export const confirmation = {
