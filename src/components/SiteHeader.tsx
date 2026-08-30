@@ -89,6 +89,21 @@ export function SiteHeader() {
       <div className="site-header__inner">
         <Link className="brand-link" href="/" aria-label="NASA Space Apps Challenge Jordan 2026 home" onClick={() => setOpen(false)}>
           <Image src={assetPath("/images/brand/space-apps-color-white.svg")} width={178} height={72} alt="NASA Space Apps Challenge" priority />
+          {/*
+            The two official local event marks, organizer-supplied. They sit
+            smaller than the global mark and behind a divider: ASSET_SOURCES.md
+            records that "NASA Space Apps remains the primary event brand", and
+            each locale mark carries its own SPACE APPS wordmark, so equal
+            weighting would print the wordmark three times across the lockup.
+
+            alt="" is deliberate. The link already has an aria-label naming the
+            event; captioning each mark would make a screen reader read the
+            brand three times to announce one link.
+          */}
+          <span className="brand-link__locales" aria-hidden="true">
+            <Image src={assetPath("/images/brand/space-apps-amman.webp")} width={900} height={959} alt="" />
+            <Image src={assetPath("/images/brand/space-apps-aqaba.webp")} width={900} height={917} alt="" />
+          </span>
           <span className="brand-link__local">Jordan / 2026</span>
         </Link>
 

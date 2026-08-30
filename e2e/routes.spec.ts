@@ -318,3 +318,44 @@ test("every page ships a share card, and the image actually exists", async ({ pa
   expect(file.status(), "the declared image must exist").toBe(200);
   expect(Number(file.headers()["content-length"])).toBeGreaterThan(10_000);
 });
+
+test("the navbar carries both local event marks, and drops them before they go illegible", async ({ page }) => {
+  const locales = page.locator(".brand-link__locales img");
+  const primary = page.locator('.brand-link img[alt="NASA Space Apps Challenge"]');
+
+  for (const width of [1440, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(sitePath());
+    await expect(locales, `${width}px`).toHaveCount(2);
+
+    const sizes = await locales.evaluateAll((els) =>
+      els.map((el) => ({ w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height }))
+    );
+    // Legibility floor. These marks carry a wordmark and a city name inside a
+    // circle; below roughly 40px the city becomes a smudge.
+    for (const s of sizes) expect(s.h, `${width}px mark height`).toBeGreaterThanOrEqual(40);
+
+    // Subordinate to the global mark, per ASSET_SOURCES: "NASA Space Apps
+    // remains the primary event brand". Each locale mark also contains its own
+    // SPACE APPS wordmark, so equal weighting would print it three times.
+    const primaryW = (await primary.boundingBox())!.width;
+    expect(sizes[0].w, "locale mark must not rival the primary mark").toBeLessThan(primaryW * 0.6);
+
+    // The nav must still sit on one line beside a wider lockup.
+    if (width === 1440) {
+      const lines = await page.locator(".desktop-nav a").evaluateAll(
+        (els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))).size
+      );
+      expect(lines, "nav must not wrap").toBe(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  }
+
+  // At 390 the global mark stands alone: three marks cannot be shown legibly
+  // beside the menu button, and shrinking all of them would sacrifice the
+  // primary mark to keep two secondary ones.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(sitePath());
+  await expect(locales.first()).toBeHidden();
+  await expect(primary).toBeVisible();
+});

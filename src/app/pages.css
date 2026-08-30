@@ -889,3 +889,52 @@ h1, h2, h3 {
   font-size: clamp(1.05rem, 2.1vw, 1.35rem);
   line-height: 1.45;
 }
+
+/*
+ * NAVBAR LOCAL EVENT MARKS
+ *
+ * The two official locale marks beside the global Space Apps mark. Deliberately
+ * smaller than it: ASSET_SOURCES.md records that NASA Space Apps remains the
+ * primary event brand, and DESIGN.md puts official brand guidance above local
+ * preference. Each locale mark also contains its own SPACE APPS wordmark, so
+ * equal sizing would repeat that wordmark three times in one lockup.
+ *
+ * Never recoloured or redrawn — the files are used unaltered.
+ */
+.brand-link__locales {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line-dark);
+}
+
+.brand-link__locales img {
+  width: auto;
+  height: 48px;
+  /* The lockup is on Deep Blue; the marks are white-on-transparent already. */
+  opacity: 0.92;
+}
+
+@media (max-width: 1280px) {
+  .brand-link__locales {
+    gap: 9px;
+    padding-left: 12px;
+  }
+
+  .brand-link__locales img {
+    height: 42px;
+  }
+}
+
+/*
+ * Below 700 the header keeps the global mark alone. Three marks cannot be shown
+ * at a legible size next to the menu button and REGISTER NOW, and shrinking all
+ * of them until they fit would make the primary mark illegible to save two
+ * secondary ones.
+ */
+@media (max-width: 700px) {
+  .brand-link__locales {
+    display: none;
+  }
+}
