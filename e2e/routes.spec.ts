@@ -300,3 +300,21 @@ test("location cards are typographic, matched, and carry no photograph", async (
   await expect(page.locator(".location-card img")).toHaveCount(2);
   await expect(page.locator(".location-card__mark")).toHaveCount(2);
 });
+
+test("every page ships a share card, and the image actually exists", async ({ page, request }) => {
+  // The site declared twitter:card "summary_large_image" while shipping no
+  // image, so every WhatsApp, LinkedIn and Twitter share rendered blank. A
+  // declared card with no image is worse than no card at all.
+  for (const route of ["/", "/register/", "/2025/", "/locations/"]) {
+    await page.goto(sitePath(route));
+    const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(og, `${route} must declare og:image`).toBeTruthy();
+    // Absolute, not relative: crawlers do not resolve relative OG URLs.
+    expect(og, `${route} og:image must be absolute`).toMatch(/^https?:\/\//);
+    expect(await page.locator('meta[name="twitter:image"]').getAttribute("content")).toBeTruthy();
+  }
+
+  const file = await request.get(sitePath("/og-image.jpg"));
+  expect(file.status(), "the declared image must exist").toBe(200);
+  expect(Number(file.headers()["content-length"])).toBeGreaterThan(10_000);
+});

@@ -67,6 +67,14 @@ If the organizer confirms any of them *is* Space Apps, they become usable — th
 **Where 2025 photographs may appear.** `DESIGN.md` restricts 2025 imagery to `/2025`. The client brief §13 lists "NASA Space Apps 2025" as a Gallery subject, and the brief is newer, so the Gallery may carry them — but each one renders with a visible year label. The 2026 event has not happened, and an unlabelled photograph on a 2026 site reads as a picture of it.
 
 
+## `public/og-image.jpg` — the social share card
+
+The organizer's official key visual, cropped from 5125×2888 to the 1.91:1 share ratio (1200×630, 151 KB). The height came off the empty sky rather than the horizon or the type block, so the logos, the wordmark, the astronaut and the flag all survive.
+
+**This is the one place the artwork's baked-in type is an asset.** A share card is an image: the event name, dates, cities and logos have to be pixels there. On a page they compete with the heading beside them, which is why the homepage hero band was removed.
+
+It is a composite illustration, not documentary photography — it merges an astronaut, Earth, Amman's citadel columns and a waterfront into a place that does not exist. Acceptable as the client's own promotional artwork; it must not be reused anywhere implying a real venue or a real photograph of the event.
+
 No people or event photography are AI-generated. The website does not use invented city or venue photography. The official MENA logo is not a recreated mark or screenshot.
 
 Optimized images are committed. Optional regeneration uses `scripts/optimize-assets.mjs` and privately held originals in the ignored `.research/originals/` directory; originals are not required to install or build the site. Typography is provided by the Fira Sans and Overpass packages, with their respective licenses.
