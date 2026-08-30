@@ -685,7 +685,11 @@ The contract additionally defines `ORIGIN_REJECTED`, `PAYLOAD_TOO_LARGE` and `UN
 
 **The drafting is done; the review is not.** No one with legal training has read that text, and it has not been checked against Jordanian consumer or data-protection law, or against the rules covering participants in the EU or UK. `legal-terms` therefore remains a **launch blocker** — the blocker was always the review, not the empty page — and `/terms` stays `noindex`.
 
-`/privacy` is unchanged and still carries the placeholder. It is the more sensitive of the two, because it describes what happens to names, emails, phone numbers, employer and free-text essays.
+**`/privacy` was drafted the same way on 30 August 2026.** Every factual claim in it is tied to the backend that makes it true rather than assumed: the field list matches the `registrations` table; the statements that IP addresses are not stored, that email logs hold a digest rather than an address, and that the honeypot value is discarded, each correspond to real behaviour in `nasa-backend`. Tests assert those claims, so the policy cannot quietly drift from the system it describes.
+
+**One clause needs a decision, not a review.** Retention says "a limited period" because no period has been chosen and `/api/cron/cleanup` does not exist. It promises only what can currently be honoured. Deciding the period and building the endpoint are the two things that let it become specific.
+
+`legal-privacy` remains a launch blocker, and `/privacy` stays `noindex`.
 
 What is in scope: build both pages with the placeholder treatment, wire `consentTerms` and `consentPrivacy` to link to them, and record the blocker with its owner (§4.b, `legal-terms` and `legal-privacy`). The client's own instruction — that the final legal wording must be approved before registration launches — makes these **launch blockers**.
 

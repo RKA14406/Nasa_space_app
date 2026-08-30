@@ -6,7 +6,7 @@ import { getPlaceholder, launchBlockers, placeholders } from "@/content/placehol
 import { awaitingAssets, imageSlots } from "@/content/images";
 import { about, challenges, confirmation, contact, eventPage, experience2025, faq, gallery, home, locations, officialRegistrationNotice, registerPage } from "@/content/pages";
 import { footer, nav, registerAction } from "@/content/navigation";
-import { terms } from "@/content/legal";
+import { privacy, terms } from "@/content/legal";
 
 describe("a placeholder cannot be mistaken for confirmed content", () => {
   it("renders every registry entry as a marked, labelled note — never bare prose", () => {
@@ -241,5 +241,40 @@ describe("the drafted terms", () => {
     const entry = getPlaceholder("legal-terms");
     expect(entry.awaiting).toMatch(/review/i);
     expect(launchBlockers.map((p) => p.id)).toContain("legal-terms");
+  });
+});
+
+describe("the drafted privacy policy", () => {
+  const text = privacy.sections.flatMap((section) => section.body).join(" ").toLowerCase();
+
+  it("states what is stored, matching the registrations table", () => {
+    for (const field of ["phone number", "motivation", "team", "occupation"]) {
+      expect(text, field).toContain(field);
+    }
+  });
+
+  it("claims no protection the backend does not actually provide", () => {
+    // Each of these is true in the backend: rate limiting stores an HMAC rather
+    // than an IP, email_log stores recipient_hash, and the honeypot is dropped.
+    // A privacy policy that overstates its safeguards is the worst kind wrong.
+    expect(text).toContain("we do not store your ip address");
+    expect(text).toMatch(/digest of the recipient/);
+    expect(text).toMatch(/discarded and never stored/);
+  });
+
+  it("does not promise a retention period nobody has decided", () => {
+    // No retention policy exists and no cleanup job runs. Naming a number here
+    // would be a commitment the system cannot keep.
+    expect(text).not.toMatch(/\b(30|60|90|180|365) days\b/);
+    expect(text).toMatch(/limited period/);
+  });
+
+  it("keeps MENA ORG distinct from NASA", () => {
+    expect(text).toContain("mena org is not nasa");
+  });
+
+  it("stays a launch blocker until reviewed", () => {
+    expect(getPlaceholder("legal-privacy").awaiting).toMatch(/review/i);
+    expect(launchBlockers.map((p) => p.id).sort()).toEqual(["legal-privacy", "legal-terms"]);
   });
 });

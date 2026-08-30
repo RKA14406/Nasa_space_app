@@ -105,10 +105,16 @@ export const placeholders = [
   },
   {
     id: "legal-privacy",
+    // Drafted at the client's instruction (src/content/legal.ts) and rendered by
+    // /privacy. Still a blocker for the same reason as legal-terms: nobody
+    // qualified has reviewed it. One clause needs a decision rather than a
+    // review -- retention says "a limited period" because no period has been
+    // chosen and /api/cron/cleanup does not exist, so it promises only what can
+    // currently be honoured.
     label: "The privacy policy is being rewritten and is pending legal review",
-    awaiting: "Final legal wording, reviewed, covering the data the form now collects",
+    awaiting: "Legal review of the drafted policy, and a decided retention period to replace the open wording",
     owner: "legal",
-    blocks: ["/privacy", "/register — consentPrivacy"],
+    blocks: ["/privacy — drafted but unreviewed", "/register — consentPrivacy"],
     launchBlocker: true
   },
   {

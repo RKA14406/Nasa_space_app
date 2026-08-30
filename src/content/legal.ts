@@ -104,3 +104,101 @@ export const terms = {
     }
   ]
 } as const;
+
+/**
+ * PRIVACY POLICY — DRAFT, NOT LEGALLY REVIEWED.
+ *
+ * Same standing as the terms above: written at the client's instruction, and
+ * `legal-privacy` stays a launch blocker until someone qualified signs it off.
+ *
+ * Every factual claim here was checked against the backend rather than assumed,
+ * because a privacy policy that misstates what is stored is worse than none:
+ *   - the field list is registrations table (migrations/0001_baseline.sql)
+ *   - raw IPs and raw emails are never persisted for rate limiting; only HMAC
+ *     digests reach rate_limits.request_hash, admin_sessions.ip_hash and
+ *     audit_log.ip_hash (src/lib/rate-limit.ts)
+ *   - email_log stores recipient_hash, not the address (§4.2)
+ *   - the honeypot field and any Turnstile token are never stored
+ *   - the database is Neon Postgres in eu-central-1; the API runs in Vercel fra1
+ *
+ * ONE THING IS DELIBERATELY VAGUE AND SHOULD NOT STAY THAT WAY: retention. No
+ * retention period has been decided and no cleanup job exists, so the policy
+ * promises only what can currently be honoured. Fixing that is a client
+ * decision plus the /api/cron/cleanup endpoint.
+ */
+
+export const privacyUpdated = "30 August 2026";
+
+export const privacy = {
+  intro:
+    "This policy explains what MENA ORG collects when you register for the NASA Space Apps Challenge local event in Amman or Aqaba, why we collect it, and what you can ask us to do with it.",
+
+  sections: [
+    {
+      heading: "Who is responsible",
+      body: [
+        "MENA ORG, the local organizer of the NASA Space Apps Challenge in Jordan, decides what is collected here and why. Contact us at contact@menaorg.com.",
+        "MENA ORG is not NASA and does not act for NASA. If you register on the official NASA Space Apps platform, that is a separate organization with its own privacy policy, and this one does not cover it."
+      ]
+    },
+    {
+      heading: "What the registration form collects",
+      body: [
+        "Your name, email address and phone number. Your country, city, and the university, school or organization you belong to, and your current position or occupation. The city you want to attend. Whether you have taken part before and whether this is your first hackathon. The skills you select. Whether you have a team, its name if so, and whether you would like to be matched with one. Anything you choose to write about previous hackathons or relevant experience, and any LinkedIn or portfolio links you add. Your answer to the motivation question. Your three consent choices.",
+        "The optional fields are optional in the ordinary sense: leave them blank and your registration is unaffected."
+      ]
+    },
+    {
+      heading: "Why we collect it",
+      body: [
+        "To run the event: to confirm your place in the city you chose, to plan capacity and logistics, to help form teams, and to contact you about the event you registered for.",
+        "Consent to event-related communication is asked separately from the terms and the privacy policy, and you can decline it and still register.",
+        "We do not sell your information, and we do not use it for advertising."
+      ]
+    },
+    {
+      heading: "What we deliberately do not store",
+      body: [
+        "We do not store your IP address. To stop the form being abused we keep a one-way cryptographic digest instead, which cannot be turned back into an address.",
+        "Where we log that an email was sent, we store a digest of the recipient rather than the address itself, so those logs are not a contact list.",
+        "The form contains a hidden field used to catch automated submissions. Whatever is placed in it is discarded and never stored.",
+        "We do not collect identity documents, payment details or any special category of personal data, and you should never send them to us."
+      ]
+    },
+    {
+      heading: "Where it is kept, and who else can see it",
+      body: [
+        "Registrations are stored in a Neon PostgreSQL database hosted in the European Union (Frankfurt), and the service that receives the form runs on Vercel in the same region.",
+        "The organizing team can see registrations through an administrator area that requires a password and records who looked at what.",
+        "Where the event sends confirmation emails, they are delivered by an email provider acting on our instructions. We do not share your information with sponsors or partners as a contact list."
+      ]
+    },
+    {
+      heading: "How long we keep it",
+      body: [
+        "We keep registration information for as long as we need it to run the 2026 event and for a limited period afterwards to report on it, then delete it.",
+        "If you want your information removed sooner, email contact@menaorg.com and we will delete it, unless we are required to keep it."
+      ]
+    },
+    {
+      heading: "What you can ask for",
+      body: [
+        "You can ask what we hold about you, ask us to correct it, ask us to delete it, or withdraw your consent to event communications at any time. Withdrawing communication consent does not cancel your registration.",
+        "Email contact@menaorg.com and tell us what you would like. We may ask you to confirm the email address you registered with, so that we do not disclose someone else's information."
+      ]
+    },
+    {
+      heading: "This website",
+      body: [
+        "The website itself sets no advertising or analytics cookies and carries no third-party trackers. Fonts and images are served with the site rather than fetched from another company.",
+        "The registration form sends what you enter directly to our own service. Links to the official NASA Space Apps platform and to social media lead to sites with their own policies."
+      ]
+    },
+    {
+      heading: "Changes",
+      body: [
+        "If this policy changes, the updated version appears on this page with a new date."
+      ]
+    }
+  ]
+} as const;
