@@ -43,7 +43,7 @@ export interface ImageSlot {
 export const imageSlots = [
   {
     id: "logo-spaceapps-amman",
-    route: "/locations/",
+    route: "/event/",
     purpose: "Official Space Apps locale mark, Amman",
     width: 900,
     height: 959,
@@ -53,23 +53,13 @@ export const imageSlots = [
   },
   {
     id: "logo-spaceapps-aqaba",
-    route: "/locations/",
+    route: "/event/",
     purpose: "Official Space Apps locale mark, Aqaba",
     width: 900,
     height: 917,
     src: "/images/brand/space-apps-aqaba.webp",
     alt: "NASA Space Apps Challenge Aqaba",
     notes: "Organizer-supplied official locale mark. Unaltered apart from trimming and resizing."
-  },
-  {
-    id: "logo-mena",
-    route: "/",
-    purpose: "MENA ORG mark, organizer lockup",
-    width: 900,
-    height: 1323,
-    src: "/images/brand/mena-mark.webp",
-    alt: "MENA ORG",
-    notes: "Used only in organizer context, always beside wording naming MENA ORG as the local organizer -- never where it could read as a NASA mark."
   },
   { id: "home-about-teaser", route: "/", purpose: "Section band behind the About teaser", width: 2400, height: 1350, src: "/images/event/about-teaser.webp", alt: "Participants working together at laptops in front of a colourful mural" },
   {
@@ -80,7 +70,7 @@ export const imageSlots = [
     height: 1067,
     src: "/images/gallery/winners.webp",
     alt: "A winning team receiving their award on stage at the 2025 event",
-    notes: "The winners photograph, moved here on 30 August 2026 at the client's request. It also appears on /2025 and in /gallery: a teaser showing the photograph you will find on the page it links to IS the connection, and /gallery is the complete set by definition. Carries a year label, like every 2025 image."
+    notes: "The winners photograph is a homepage teaser for the complete 2025 gallery. Carries a year label, like every 2025 image."
   },
   {
     id: "about-founder",
@@ -124,9 +114,9 @@ export const imageSlots = [
   },
   { id: "event-band-participants", route: "/event/", purpose: "Full-width band, who can participate", width: 2000, height: 1125, src: "/images/event/participants-band.webp", alt: "Two young participants working together at a laptop" },
   { id: "event-band-hackathon", route: "/event/", purpose: "Full-width band, the six steps", width: 2000, height: 1125, src: "/images/event/hackathon-band.webp", alt: "A participant leaning over a laptop showing code, watched by two others" },
-  { id: "challenges-shell", route: "/challenges/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 1333, src: "/images/event/challenges-shell.webp", alt: "Participants seated together in the venue under coloured lighting" },
-  { id: "faq-band", route: "/faq/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/faq-band.webp", alt: "A participant trying a virtual reality headset beside a teammate" },
-  { id: "contact-band", route: "/contact/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }
+  { id: "challenges-shell", route: "/event/", purpose: "Quiet background for the coming-soon shell", width: 2000, height: 1333, src: "/images/event/challenges-shell.webp", alt: "Participants seated together in the venue under coloured lighting" },
+  { id: "faq-band", route: "/help/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/faq-band.webp", alt: "A participant trying a virtual reality headset beside a teammate" },
+  { id: "contact-band", route: "/help/", purpose: "Single supporting image", width: 1800, height: 1200, src: "/images/event/contact-band.webp", alt: "A participant trying a virtual reality headset" }
 ] as const satisfies readonly ImageSlot[];
 
 export type ImageSlotId = (typeof imageSlots)[number]["id"];

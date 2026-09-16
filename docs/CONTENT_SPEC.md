@@ -1,5 +1,19 @@
 # Content Specification — NASA Space Apps Challenge, Amman & Aqaba 2026
 
+## Team registration override — 16 September 2026
+
+The client supplied the 2025 local registration form as the guide for a new 2026 team-led submission and confirmed that one lead enters all team members. This supersedes the individual eight-step registration in §7 and the local-first sequence in §6. The active flow is described in `TEAM_REGISTRATION_2026.md`; the old sections remain historical context. Every member completes official NASA registration first, then the lead submits the local team form.
+
+## Navigation consolidation — 16 September 2026
+
+The client approved five primary destinations in this order: **Home · The Event · About · 2025 · Help**, with **Register Now** separate. This supersedes the original route and navigation map in §1 for the current site, while retaining its approved copy and factual constraints.
+
+- `/event/` contains the original Event content plus the Amman/Aqaba cards at `#locations` and the 2026 coming-soon statement at `#challenges`.
+- `/2025/` contains the complete 2025 gallery once at `#gallery`; no 2025 photography moves to 2026 pages.
+- `/help/` contains the unanswered FAQ at `#faq` and organizer contact details at `#contact`.
+- `/locations/`, `/challenges/`, `/gallery/`, `/faq/`, and `/contact/` permanently redirect to those sections. Footer detail links point directly to the canonical anchors.
+- The registration flow, legal pages, official NASA registration requirement, and approved copy remain as specified below.
+
 **Status:** for client and maintainer review. This document is the content source of truth for the site rebuild. It contains no page or component code.
 
 **Source:** client brief, MENA ORG, WhatsApp thread of 28 August 2026 (sections numbered 1–21 by the client). Where this document quotes the brief, the copy is **verbatim**. Nothing here is paraphrased, improved, or invented.

@@ -1,12 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { RegistrationForm } from "./RegistrationForm";
+import { TeamRegistrationForm } from "./TeamRegistrationForm";
 import type { LocalEvent } from "@/contracts/registration.v1";
 import { registerPage } from "@/content/pages";
 
 /**
- * Reads the city pre-selected by the /locations cards, if any.
+ * Reads the city pre-selected by the location cards on /event, if any.
  *
  * The client asked for the location choice to be explicit and up front, so it
  * is also step 2 of the form: arriving from a location card fills it in,
@@ -23,7 +23,7 @@ export function RegistrationEntry() {
   return (
     <>
       <h2 className="form-lede">{registerPage.formHeading}</h2>
-      <RegistrationForm initialLocation={initial} />
+      <TeamRegistrationForm initialLocation={initial} />
     </>
   );
 }

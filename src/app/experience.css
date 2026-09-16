@@ -2,9 +2,6 @@
 .site-header { transition: background-color 220ms ease; }
 .site-header[data-scrolled="true"] { background: rgba(4, 14, 43, .96); }
 .header-actions { display: flex; align-items: center; gap: 14px; }
-.motion-toggle { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border: 0; color: #c4d3ea; background: transparent; font-size: .66rem; cursor: pointer; }
-.motion-toggle:hover { color: white; }
-.motion-toggle:disabled { cursor: default; }
 .reading-progress { position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--blue-yonder); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .desktop-nav a[aria-current] { color: white; }
 .desktop-nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
@@ -31,16 +28,6 @@
 .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: .92; letter-spacing: var(--tracking-display); }
 .hero h1 span { font-size: 1em; }
 .hero__intro { width: 100%; max-width: 340px; margin-bottom: 5px; font-size: 1.07rem; }
-.hero__orbital { top: 1%; right: -8%; width: min(72vw, 950px); opacity: .7; }
-.hero__orbital .hero__orbit-guide { stroke: var(--blue-yonder); stroke-width: .9; stroke-dasharray: 3 12; opacity: .48; }
-.hero__orbital .hero__trajectory { stroke: var(--neon-yellow); stroke-width: 1.25; stroke-dasharray: 1; stroke-dashoffset: 0; filter: none; animation: none; }
-.hero__orbital .hero__crosshair { stroke: var(--blue-yonder); stroke-dasharray: none; filter: none; animation: none; opacity: .5; }
-.hero__orbital > svg { display: block; }
-/* Keep the ambient orbit on an HTML compositor layer. Rotating an SVG group
-   caused an SVG layout on every frame in the measured Chromium build. */
-.hero__satellite { position: absolute; inset: 0; transform-origin: 50% 50%; }
-.hero__satellite > span { position: absolute; left: 72.778%; top: 25.222%; width: 1.334%; aspect-ratio: 1; border-radius: 50%; background: white; transform: translate(-50%, -50%); }
-.hero__satellite > span::after { position: absolute; inset: -90%; border: 1px solid var(--blue-yonder); border-radius: 50%; opacity: .6; content: ""; }
 .hero__statement { grid-column: 1 / 7; color: #afc5e4; }
 .hero__signal { display: flex; grid-column: 8 / 13; align-self: start; justify-content: flex-end; align-items: center; gap: 9px; margin-top: 27px; color: #afc5e4; font-size: .64rem; letter-spacing: .1em; }
 .hero__signal > span { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-yonder); }
@@ -156,23 +143,19 @@
 .archive-page .eyebrow { color: #c6d8ed; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__satellite { animation: satellite-drift 38s linear infinite; }
   .hero__signal > span { animation: signal-breathe 3s ease-in-out infinite; }
   .registration-success__mark { animation: confirmation-arrive 360ms var(--ease-out) both; }
 }
-@keyframes satellite-drift { to { transform: rotate(360deg); } }
 @keyframes signal-breathe { 50% { opacity: .35; } }
 @keyframes confirmation-arrive { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 1600px) {
-  .hero__orbital { right: -2%; }
   .hero__intro { max-width: 380px; font-size: 1.2rem; }
 }
 @media (max-width: 1100px) {
   .site-header__inner { grid-template-columns: 1fr auto auto; gap: 14px; }
   .hero__title-wrap { grid-template-columns: 1fr; gap: 32px; }
   .hero__intro { max-width: 510px; font-size: 1rem; }
-  .hero__orbital { right: -28%; top: 4%; width: 100vw; }
   .organizer__copy { grid-column: 8 / 13; }
   .organizer h2 { font-size: 3rem; }
   .lead-portrait--2 { grid-column: 7 / 13; }
@@ -190,13 +173,12 @@
 @media (max-width: 700px) {
   .site-header__inner { gap: 8px; }
   .header-actions { gap: 0; }
-  .motion-toggle span { display: none; }
+  .header-actions { display: none; }
   .hero { min-height: max(790px, 100svh); }
   .hero__inner { min-height: calc(max(790px, 100svh) - var(--header-height)); padding-block: 34px 25px; }
   .hero__title-wrap { grid-column: 1 / 5; gap: 28px; }
   .hero h1 { font-size: clamp(2.3rem, 8.4vw, 3.4rem); }
   .hero__intro { max-width: 36ch; font-size: .95rem; }
-  .hero__orbital { top: 12%; right: -67%; width: 155vw; }
   .hero__facts { grid-column: 1 / 5; grid-template-columns: 1fr 1fr; margin-top: 28px; }
   .hero__facts strong { font-size: .92rem; }
   .hero__facts div + div { margin-top: 0; padding: 18px 0 0 14px; border-top: 0; border-left: 1px solid var(--line-dark); }
@@ -244,8 +226,7 @@
   .participants { padding-top: 92px; }
 }
 
-/* User pause and OS preference both stop spatial/ambient motion, not focus cues. */
-html[data-motion="paused"] .hero__satellite,
+/* OS reduced-motion preference stops spatial and ambient motion, not focus cues. */
 html[data-motion="paused"] .hero__signal > span { animation-play-state: paused; }
 html[data-motion="paused"] .button,
 html[data-motion="paused"] .header-register,
@@ -262,13 +243,12 @@ html[data-motion="paused"] .spin { animation: none; }
 html[data-motion="paused"] .cities__trace,
 html[data-motion="paused"] .city h3::after { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero__orbital, .organizer__photo, .lead-portrait__image img, .lead-portrait__link svg, .button svg, .header-register svg, .text-link svg, .city a svg, .flight-waypoint__dot { transform: none !important; }
+  .organizer__photo, .lead-portrait__image img, .lead-portrait__link svg, .button svg, .header-register svg, .text-link svg, .city a svg, .flight-waypoint__dot { transform: none !important; }
   .cities__trace, .city h3::after { transition: none; }
-  .button, .header-register, .motion-toggle, .field input, .field select { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease !important; }
+  .button, .header-register, .field input, .field select { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease !important; }
   .spin { animation: none !important; }
 }
 /* Do not run decorative CSS motion while its scene is outside the viewport. */
-.hero[data-visible="false"] .hero__satellite,
 .hero[data-visible="false"] .hero__signal > span { animation-play-state: paused; }
 
 /* Audit corrections: readable controls, native touch, stable focus below chrome. */

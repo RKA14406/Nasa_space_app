@@ -16,15 +16,6 @@ export default function HomePage() {
     <>
       <HeroExperience>
         <Starfield />
-        <div className="hero__orbital" aria-hidden="true">
-          <svg viewBox="0 0 900 900">
-            <circle className="hero__orbit-guide" cx="450" cy="450" r="330" />
-            <ellipse className="hero__orbit-guide" cx="450" cy="450" rx="390" ry="200" transform="rotate(-32 450 450)" />
-            <path className="hero__trajectory" d="M90 662 C30 410 358 147 655 227 S882 626 550 702" pathLength="1" />
-            <path className="hero__crosshair" d="M435 450H465 M450 435V465" />
-          </svg>
-          <div className="hero__satellite"><span /></div>
-        </div>
         <div className="hero__coordinate hero__coordinate--top">31.9539° N / 35.9106° E</div>
         <div className="hero__coordinate hero__coordinate--side">LOCAL EVENT / JORDAN</div>
         <div className="hero__inner shell">
@@ -55,27 +46,6 @@ export default function HomePage() {
             <Link className="button button--ghost" href={home.actions[1].href}>{home.actions[1].label} <ArrowDown aria-hidden="true" size={18} /></Link>
           </div>
           <p className="hero__statement">{event.statement}</p>
-          {/*
-            The brief asks for the logos to be clearly visible on the hero. The
-            official Space Apps mark is in the header on every page; this adds
-            the organizer's, explicitly labelled. AGENTS.md forbids any wording
-            or placement implying MENA ORG is NASA, so the label is part of the
-            lockup rather than a caption that could be cropped away from it.
-          */}
-          <div className="hero__marks">
-            <PlaceholderImage id="logo-spaceapps-amman" className="hero__mark" />
-            <PlaceholderImage id="logo-spaceapps-aqaba" className="hero__mark" />
-          </div>
-          {/*
-            The organizer mark is kept in its own lockup with the words that
-            name it. AGENTS.md forbids any placement where MENA ORG could read
-            as NASA, so the label is part of the group, not a caption beside it.
-          */}
-          <div className="hero__organizer">
-            <span>Organized by</span>
-            <PlaceholderImage id="logo-mena" className="hero__organizer-mark" />
-            <strong>MENA ORG</strong>
-          </div>
           <div className="hero__signal" aria-hidden="true"><span /> OPEN DATA. CONNECTED MINDS.</div>
         </div>
       </HeroExperience>

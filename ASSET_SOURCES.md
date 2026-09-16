@@ -3,7 +3,7 @@
 | Production assets | Source and use |
 | --- | --- |
 | `public/images/brand/space-apps-color-{white,black}.svg` | Unmodified SVGs from the [official Space Apps brand package](https://www.spaceappschallenge.org/brand/). NASA Space Apps remains the primary event brand. |
-| `public/images/brand/space-apps-{amman,aqaba}.webp` | Official local event marks, organizer-supplied (6250×6250 transparent PNG, trimmed of empty margin and bounded to 900px). Unaltered — never recoloured or redrawn. Used on the matching `/locations` card, in the hero, and in the navbar beside the global mark. **Always subordinate to it:** NASA Space Apps remains the primary event brand, and each locale mark contains its own SPACE APPS wordmark, so equal weighting prints that wordmark three times in one lockup. |
+| `public/images/brand/space-apps-{amman,aqaba}.webp` | Official local event marks, organizer-supplied (6250×6250 transparent PNG, trimmed of empty margin and bounded to 900px). Unaltered — never recoloured or redrawn. Used on the matching location card within `/event/` and in the navbar beside the global mark. **Always subordinate to it:** NASA Space Apps remains the primary event brand, and each locale mark contains its own SPACE APPS wordmark, so equal weighting prints that wordmark three times in one lockup. |
 | `public/images/organizer/mena-logo-official.png` | Official MENA `Mena-logo-web.png`, copied unaltered from the organizer's existing website assets. Transparent 512×768 source, used in the organizer section and footer. |
 | `public/images/leads/wessam-sweiss.webp` | Organizer-supplied Wessam Sweiss portrait, optimized for the Amman Local Lead composition. |
 | `public/images/leads/kamal-dia.webp` | Organizer-supplied Kamal Dia portrait, optimized for the Aqaba Local Lead composition. |
@@ -38,7 +38,7 @@ Attribution is visible in the frames themselves: `IMG_1031` shows the venue scre
 
 **Two things a later reader needs to know.**
 
-Every photograph in the folder is from the **2025 Amman** edition. They now appear on 2026 pages (`/event`, `/faq`, `/contact`, `/locations`), which goes beyond DESIGN.md's "2025 imagery is restricted to `/2025`". That was a deliberate instruction, taken on visual fit. Gallery items still carry a visible year label; the bands do not.
+Every photograph in the folder is from the **2025 Amman** edition. Some remain as supporting bands on `/event/` and `/help/`, an existing visual exception to DESIGN.md's "2025 imagery is restricted to `/2025`" rule. The historical gallery and statistics live only on `/2025/`, and all ten gallery items carry a visible year label.
 
 **RESOLVED 30 August 2026 — the location cards no longer carry photographs.** The client replaced them with a typographic treatment, which removes the problem below rather than papering over it. The fact still matters: **no Aqaba photography exists in anything supplied**, so if imagery ever returns to those cards, the same trap is waiting.
 

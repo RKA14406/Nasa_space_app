@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 import { sitePath } from "./site-path";
 
 /**
- * Phase 3's definition of done: every route reachable, axe-clean at serious and
- * critical, and no horizontal overflow at 390, 768 and 1440.
+ * Canonical routes must be reachable, axe-clean at serious and critical, and
+ * free of horizontal overflow at 390, 768 and 1440.
  *
  * Horizontal overflow is checked by measuring the document against the viewport
  * rather than by asserting a CSS property. A page can have `overflow-x: hidden`
@@ -12,8 +12,7 @@ import { sitePath } from "./site-path";
  * which looks fine in a screenshot and is unusable on a phone.
  */
 const routes = [
-  "/", "/about/", "/event/", "/locations/", "/challenges/",
-  "/2025/", "/gallery/", "/faq/", "/contact/", "/register/", "/privacy/", "/terms/"
+  "/", "/event/", "/about/", "/2025/", "/help/", "/register/", "/privacy/", "/terms/"
 ];
 
 for (const route of routes) {
@@ -24,7 +23,7 @@ for (const route of routes) {
   });
 }
 
-for (const route of ["/about/", "/event/", "/locations/", "/challenges/", "/gallery/", "/faq/", "/contact/", "/terms/"]) {
+for (const route of ["/event/", "/about/", "/2025/", "/help/", "/terms/"]) {
   test(`${route} has no serious accessibility violations`, async ({ page }) => {
     // Scan the settled page. The Reveal animation fades content in from 0.25
     // opacity, and axe measures whatever is composited at that instant -- on
@@ -58,17 +57,42 @@ for (const width of [390, 768, 1440]) {
   });
 }
 
-test("navigation carries the nine client links and REGISTER NOW as a separate button", async ({ page }) => {
+test("navigation carries five destinations and REGISTER NOW as a separate button", async ({ page }) => {
   // The desktop nav is the landmark under test; the mobile menu is covered in site.spec.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(sitePath());
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
   await expect(nav.getByRole("link")).toHaveText([
-    "HOME", "ABOUT", "THE EVENT", "LOCATIONS", "CHALLENGES", "2025", "GALLERY", "FAQ", "CONTACT"
+    "HOME", "THE EVENT", "ABOUT", "2025", "HELP"
   ]);
   // The button is deliberately outside the nav landmark, per the brief.
   await expect(nav.getByRole("link", { name: /REGISTER NOW/ })).toHaveCount(0);
   await expect(page.locator(".header-register")).toContainText("REGISTER NOW");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  const mobile = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(mobile.locator("a:not(.button)")).toHaveCount(5);
+  await expect(mobile.locator("a.button")).toContainText("REGISTER NOW");
+});
+
+test("old section URLs permanently redirect to their canonical anchors", async ({ page, request }) => {
+  const destinations = [
+    ["/locations/", "/event/#locations", "locations"],
+    ["/challenges/", "/event/#challenges", "challenges"],
+    ["/gallery/", "/2025/#gallery", "gallery"],
+    ["/faq/", "/help/#faq", "faq"],
+    ["/contact/", "/help/#contact", "contact"]
+  ] as const;
+
+  for (const [oldPath, destination, anchor] of destinations) {
+    const response = await request.get(sitePath(oldPath), { maxRedirects: 0 });
+    expect(response.status(), oldPath).toBe(308);
+    expect(response.headers().location, oldPath).toContain(destination);
+    await page.goto(sitePath(oldPath));
+    await expect.poll(() => page.url()).toContain(destination);
+    await expect(page.locator(`#${anchor}`)).toBeVisible();
+  }
 });
 
 test("the current route is marked for assistive technology", async ({ page }) => {
@@ -78,8 +102,8 @@ test("the current route is marked for assistive technology", async ({ page }) =>
 });
 
 test("challenges reads as coming soon and carries nothing from 2025", async ({ page }) => {
-  await page.goto(sitePath("/challenges/"));
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2026 CHALLENGES");
+  await page.goto(sitePath("/event/#challenges"));
+  await expect(page.locator("#challenges h2")).toContainText("2026 CHALLENGES");
   // The page explains the wait in its own prose now that the placeholder is
   // gone, so it still reads as "coming soon" rather than as broken or empty.
   await expect(page.locator("main")).toContainText("released by NASA");
@@ -89,19 +113,21 @@ test("challenges reads as coming soon and carries nothing from 2025", async ({ p
 test("no placeholder boxes survive anywhere on the site", async ({ page }) => {
   // They were removed rather than filled. This asserts none crept back, and
   // that the FAQ still publishes all ten questions without inventing answers.
-  for (const route of ["/", "/about/", "/event/", "/locations/", "/challenges/", "/faq/", "/register/", "/terms/", "/privacy/"]) {
+  for (const route of ["/", "/about/", "/event/", "/help/", "/register/", "/terms/", "/privacy/"]) {
     await page.goto(sitePath(route));
     await expect(page.locator("[data-placeholder]"), route).toHaveCount(0);
     await expect(page.locator("main"), route).not.toContainText("To be confirmed");
   }
-  await page.goto(sitePath("/faq/"));
+  await page.goto(sitePath("/help/#faq"));
   await expect(page.locator(".faq-list--questions li")).toHaveCount(10);
 });
 
 test("gallery photographs hold their aspect ratio and actually load", async ({ page }) => {
-  await page.goto(sitePath("/gallery/"));
-  const first = page.locator(".gallery-item img").first();
+  await page.goto(sitePath("/2025/#gallery"));
+  const first = page.locator("#gallery .gallery-item img").first();
+  await first.scrollIntoViewIfNeeded();
   await expect(first).toBeVisible();
+  await expect.poll(() => first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   // No fixed ratio is asserted: photographs are used UNCROPPED, so the grid
   // deliberately mixes landscape and portrait. What must hold is that each one
   // keeps ITS OWN ratio — a forced common ratio would be cropping or squashing.
@@ -113,7 +139,7 @@ test("gallery photographs hold their aspect ratio and actually load", async ({ p
   expect(rendered.loaded).toBeGreaterThan(0);
   expect(rendered.shown).toBeCloseTo(rendered.natural, 1);
   // Every photograph on this page is from a past edition and says so.
-  await expect(page.locator(".gallery-item__year").first()).toHaveText("2025");
+  await expect(page.locator("#gallery .gallery-item__year").first()).toHaveText("2025");
 });
 
 test("the footer keeps the client's list and no longer claims nothing is collected", async ({ page }) => {
@@ -250,20 +276,22 @@ test("both Local Lead portraits share one frame, in both sections", async ({ pag
   await identical(".lead-portrait__image");
 });
 
-test("the 2025 experience shows several photographs, each dated", async ({ page }) => {
+test("the 2025 gallery shows all ten photographs once, each dated", async ({ page }) => {
   await page.goto(sitePath("/2025/"));
-  const items = page.locator(".archive-experience__grid .gallery-item");
-  expect(await items.count()).toBeGreaterThan(1);
+  const items = page.locator("#gallery .gallery-item");
+  await expect(items).toHaveCount(10);
   // Every 2025 photograph says 2025. The 2026 event has not happened, so an
   // undated one would read as a picture of it.
-  const years = await page.locator(".archive-experience__grid .gallery-item__year").allTextContents();
+  const years = await page.locator("#gallery .gallery-item__year").allTextContents();
   expect(years.length).toBe(await items.count());
   expect(new Set(years)).toEqual(new Set(["2025"]));
+  const sources = await items.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  expect(new Set(sources).size).toBe(10);
 });
 
 test("challenges shows one statement, not empty card skeletons", async ({ page }) => {
-  await page.goto(sitePath("/challenges/"));
-  await expect(page.locator(".challenge-statement")).toContainText("once NASA releases them");
+  await page.goto(sitePath("/event/#challenges"));
+  await expect(page.locator("#challenges .challenge-statement")).toContainText("once NASA releases them");
   // The skeletons read as a broken page. The component and its styles stay for
   // when the statements land; what must not return is an empty instance.
   await expect(page.locator(".challenge-preview__card")).toHaveCount(0);
@@ -271,12 +299,12 @@ test("challenges shows one statement, not empty card skeletons", async ({ page }
 });
 
 test("location cards are typographic, matched, and carry no photograph", async ({ page }) => {
-  await page.goto(sitePath("/locations/"));
+  await page.goto(sitePath("/event/#locations"));
 
   // The client removed the photographs on 30 Aug 2026 and asked for the city
   // name to carry the card. This guards the size: a future CSS change must not
   // quietly shrink it back to a label where a photo used to be.
-  const headings = await page.locator(".location-card h2").evaluateAll((els) =>
+  const headings = await page.locator(".location-card h3").evaluateAll((els) =>
     els.map((el) => ({
       size: parseFloat(getComputedStyle(el).fontSize),
       lines: Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
@@ -305,7 +333,7 @@ test("every page ships a share card, and the image actually exists", async ({ pa
   // The site declared twitter:card "summary_large_image" while shipping no
   // image, so every WhatsApp, LinkedIn and Twitter share rendered blank. A
   // declared card with no image is worse than no card at all.
-  for (const route of ["/", "/register/", "/2025/", "/locations/"]) {
+  for (const route of ["/", "/register/", "/2025/", "/event/", "/help/"]) {
     await page.goto(sitePath(route));
     const og = await page.locator('meta[property="og:image"]').getAttribute("content");
     expect(og, `${route} must declare og:image`).toBeTruthy();
@@ -319,14 +347,17 @@ test("every page ships a share card, and the image actually exists", async ({ pa
   expect(Number(file.headers()["content-length"])).toBeGreaterThan(10_000);
 });
 
-test("the navbar carries both local event marks, and drops them before they go illegible", async ({ page }) => {
+test("the navbar carries the local event marks and the MENA logo at legible sizes", async ({ page }) => {
   const locales = page.locator(".brand-link__locales img");
   const primary = page.locator('.brand-link img[alt="NASA Space Apps Challenge"]');
+  const organizer = page.locator(".brand-link__organizer img");
 
   for (const width of [1440, 768]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(sitePath());
     await expect(locales, `${width}px`).toHaveCount(2);
+    await expect(organizer).toBeVisible();
+    await expect(page.locator(".brand-link__organizer")).toHaveText("");
 
     const sizes = await locales.evaluateAll((els) =>
       els.map((el) => ({ w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height }))
@@ -351,11 +382,11 @@ test("the navbar carries both local event marks, and drops them before they go i
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   }
 
-  // At 390 the global mark stands alone: three marks cannot be shown legibly
-  // beside the menu button, and shrinking all of them would sacrifice the
-  // primary mark to keep two secondary ones.
+  // At 390 the city marks drop out; the compact MENA mark remains beside the
+  // primary mark without shrinking either into an illegible group.
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(sitePath());
   await expect(locales.first()).toBeHidden();
   await expect(primary).toBeVisible();
+  await expect(organizer).toBeVisible();
 });

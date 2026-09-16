@@ -141,7 +141,7 @@ The client brief of 28 August supersedes the "GitHub Pages edition" note above o
 - **Location first:** `/register` opens with an explicit Amman/Aqaba **card selector**, not a dropdown, before the form begins. The choice is carried into the submitted data.
 - **Form surfaces:** white surfaces, Deep Blue text, visible labels, persistent help text, explicit error text, 4px radius — as already specified under Components. No parallax or imagery behind form text. A visible step/progress indicator; submit disabled while in flight.
 - **Every failure gets its own words.** A generic "something went wrong" is a defect. Errors are associated with their controls, summarized after submit, and announced through the `aria-live` region.
-- **Placeholders are a visual component**, not a comment: unapproved content renders in a treatment that cannot be mistaken for confirmed information. `/challenges` is a deliberate "coming soon" shell and must not read as broken.
+- **Placeholders are a visual component**, not a comment: unapproved content renders in a treatment that cannot be mistaken for confirmed information. The `/event/#challenges` section is a deliberate "coming soon" shell and must not read as broken.
 - **Images run across every section**, not only the Gallery, per the brief. Until the organizer's asset Drive is accessible, every slot uses a placeholder at its final dimensions so layout is real. No stock imagery and no generated images — the Photography rules above are unchanged.
 
 ## Hero hierarchy / August 30, 2026

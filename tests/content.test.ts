@@ -63,30 +63,27 @@ describe("copy is the client's, verbatim", () => {
   it("keeps the gallery subjects and the confirmation copy", () => {
     expect(gallery.subjects).toHaveLength(9);
     expect(confirmation.heading).toBe("REGISTRATION RECEIVED");
-    expect(confirmation.submitted).toContain("Further information will be shared with you by email.");
+    expect(confirmation.submitted).toContain("team registration has been submitted");
   });
 });
 
 describe("the official-registration message survives", () => {
-  it("exists, and says local registration is not sufficient", () => {
+  it("exists, and reminds every team member of the official registration", () => {
     const text = officialRegistrationNotice.body.join(" ");
-    expect(text).toMatch(/not your NASA Space Apps registration/i);
-    expect(text).toMatch(/must also register on the official/i);
+    expect(text).toMatch(/separate from registration on the official/i);
+    expect(text).toMatch(/every team member must have an official/i);
   });
 
   it("is not on /register, where it used to live — it belongs on the confirmation", () => {
     expect(JSON.stringify(registerPage)).not.toMatch(/official NASA Space Apps platform/i);
   });
 
-  it("records that the confirmation email carries the same words", () => {
-    expect(officialRegistrationNotice.emailParityNote).toMatch(/confirmation email/i);
-  });
 });
 
 describe("navigation", () => {
-  it("is the nine links the client listed, in order", () => {
+  it("uses the five approved primary destinations in order", () => {
     expect(nav.map((item) => item.label)).toEqual([
-      "HOME", "ABOUT", "THE EVENT", "LOCATIONS", "CHALLENGES", "2025", "GALLERY", "FAQ", "CONTACT"
+      "HOME", "THE EVENT", "ABOUT", "2025", "HELP"
     ]);
   });
 
@@ -100,6 +97,9 @@ describe("navigation", () => {
       "Home", "About", "The Event", "Locations", "Challenges",
       "Registration", "2025 Experience", "Gallery", "FAQ", "Contact"
     ]);
+    expect(footer.links.find((link) => link.label === "Locations")?.href).toBe("/event/#locations");
+    expect(footer.links.find((link) => link.label === "Gallery")?.href).toBe("/2025/#gallery");
+    expect(footer.links.find((link) => link.label === "Contact")?.href).toBe("/help/#contact");
   });
 });
 
@@ -149,8 +149,8 @@ describe("locations", () => {
 describe("the drafted terms", () => {
   it("keeps the mandatory-registration message, which is the site's top risk", () => {
     const text = terms.sections.flatMap((section) => section.body).join(" ");
-    expect(text).toMatch(/not your NASA Space Apps registration/i);
-    expect(text).toMatch(/must also register on the official/i);
+    expect(text).toMatch(/every team member must register on the official/i);
+    expect(text).toMatch(/registrations are separate/i);
   });
 
   it("never lets MENA ORG read as NASA", () => {
@@ -166,7 +166,8 @@ describe("the drafted terms", () => {
     // Naming data we do not collect would be a false statement in a legal
     // document; omitting what we do collect would be worse.
     expect(text).toContain("phone number");
-    expect(text).toContain("motivation");
+    expect(text).toContain("under-18");
+    expect(text).not.toContain("motivation question");
     expect(text).not.toMatch(/passport|national id|payment|credit card|salary/);
   });
 
@@ -179,7 +180,7 @@ describe("the drafted privacy policy", () => {
   const text = privacy.sections.flatMap((section) => section.body).join(" ").toLowerCase();
 
   it("states what is stored, matching the registrations table", () => {
-    for (const field of ["phone number", "motivation", "team", "occupation"]) {
+    for (const field of ["phone number", "health or accessibility", "team", "occupation"]) {
       expect(text, field).toContain(field);
     }
   });

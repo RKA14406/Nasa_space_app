@@ -3,14 +3,8 @@ import { officialLinks } from "@/content/event";
 import { officialRegistrationNotice } from "@/content/pages";
 
 /**
- * DO NOT REMOVE, DEMOTE, OR MOVE BELOW THE FOLD.
- *
- * The top risk in this project is a participant who registers locally, believes
- * they are finished, and never completes the global NASA registration. This
- * message used to be the whole of /register; it moved here when the local form
- * took that page over. It did not stop being mandatory.
- *
- * The backend's confirmation email carries the same wording. See CONTENT_SPEC §6.
+ * The local and official registrations remain separate. Team leads confirm the
+ * official step before submission; the reminder stays prominent afterwards.
  */
 export function OfficialRegistrationNotice() {
   return (

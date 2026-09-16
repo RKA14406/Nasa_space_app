@@ -16,7 +16,7 @@
  * which govern the global competition and take precedence over this page.
  */
 
-export const termsUpdated = "30 August 2026";
+export const termsUpdated = "16 September 2026";
 
 export const terms = {
   intro:
@@ -33,23 +33,23 @@ export const terms = {
     {
       heading: "Official NASA registration is separate, and required",
       body: [
-        "Registering on this website reserves your place at the Amman or Aqaba local event. It is not your NASA Space Apps registration.",
-        "To take part, submit a project, or be considered in global judging, you must also register on the official NASA Space Apps platform. We cannot register you there, cannot complete that registration on your behalf, and cannot recover a place in the global competition for anyone who registers only here."
+        "Every team member must register on the official NASA Space Apps platform before the team lead submits this local form. The two registrations are separate.",
+        "We cannot register anyone on the official platform or complete that step on a team's behalf."
       ]
     },
     {
       heading: "Registration and places",
       body: [
-        "You must choose Amman or Aqaba when you register, and your place is for that city. Places are limited. Where a city reaches its limit, registration for it closes and later submissions are declined.",
-        "One registration per person per city. If you need to change your city, cancel, or correct your details, email contact@menaorg.com.",
+        "The team lead must choose Amman or Aqaba and submit a team of four to six members. Amman participation is in person. Aqaba teams may participate remotely or attend in person at the Amman event. Overnight accommodation is not provided; teams arrange their own travel and stay.",
+        "One team submission per contact email per local event. To change a location or correct team details, email contact@menaorg.com.",
         "Registration closes on the date announced on this website. Eligibility requirements for the local event are announced on this website; where a requirement applies, meeting it is your responsibility."
       ]
     },
     {
       heading: "The information you give us",
       body: [
-        "The registration form collects your name, email address, phone number, country and city, your university, school or organization, your current position, the skills you select, your team details if you have them, any experience and links you choose to share, and your answer to the motivation question.",
-        "We use it to run the event: to confirm your place, to organize teams and logistics, and to contact you about the event you registered for. Consent to event-related communication is asked separately and may be declined without affecting your registration.",
+        "The team lead submits the team name and each member's name, email, phone number and under-18 status, along with organization and education details, the lead's background, participation history, and the declarations shown in the form.",
+        "The team lead must have each member's permission to submit their details. Under-18 members need signed guardian consent and a registered adult shepherd on the team for in-person attendance. Optional emergency, health or accessibility information is used only to support participation.",
         "How this information is handled is described in the Privacy Policy."
       ]
     },
@@ -127,7 +127,7 @@ export const terms = {
  * decision plus the /api/cron/cleanup endpoint.
  */
 
-export const privacyUpdated = "30 August 2026";
+export const privacyUpdated = "16 September 2026";
 
 export const privacy = {
   intro:
@@ -144,15 +144,15 @@ export const privacy = {
     {
       heading: "What the registration form collects",
       body: [
-        "Your name, email address and phone number. Your country, city, and the university, school or organization you belong to, and your current position or occupation. The city you want to attend. Whether you have taken part before and whether this is your first hackathon. The skills you select. Whether you have a team, its name if so, and whether you would like to be matched with one. Anything you choose to write about previous hackathons or relevant experience, and any LinkedIn or portfolio links you add. Your answer to the motivation question. Your three consent choices.",
-        "The optional fields are optional in the ordinary sense: leave them blank and your registration is unaffected."
+        "The team lead's contact email, the team name, local event and participation mode, and each member's name, email, phone number and under-18 status. We also collect organization and school information; the lead's nationality, city, education, occupation, optional profile link and project history; and the team's prior Space Apps participation.",
+        "The form records agreement to event rules, member permission, guardian-consent confirmation where needed, a photography choice and privacy acceptance. The lead may optionally provide an emergency contact, health or accessibility needs, and additional notes."
       ]
     },
     {
       heading: "Why we collect it",
       body: [
-        "To run the event: to confirm your place in the city you chose, to plan capacity and logistics, to help form teams, and to contact you about the event you registered for.",
-        "Consent to event-related communication is asked separately from the terms and the privacy policy, and you can decline it and still register.",
+        "To run the event: to assess team registration, plan capacity and attendance, contact the team lead, manage under-18 participation, respond to emergencies, and support any accessibility needs voluntarily shared.",
+        "The photography choice is recorded separately and may be declined without blocking a team submission.",
         "We do not sell your information, and we do not use it for advertising."
       ]
     },
@@ -162,7 +162,7 @@ export const privacy = {
         "We do not store your IP address. To stop the form being abused we keep a one-way cryptographic digest instead, which cannot be turned back into an address.",
         "Where we log that an email was sent, we store a digest of the recipient rather than the address itself, so those logs are not a contact list.",
         "The form contains a hidden field used to catch automated submissions. Whatever is placed in it is discarded and never stored.",
-        "We do not collect identity documents, payment details or any special category of personal data, and you should never send them to us."
+        "We do not collect identity documents or payment details. Health or accessibility details are optional; provide only information needed by the local organizers to support attendance."
       ]
     },
     {
@@ -183,7 +183,7 @@ export const privacy = {
     {
       heading: "What you can ask for",
       body: [
-        "You can ask what we hold about you, ask us to correct it, ask us to delete it, or withdraw your consent to event communications at any time. Withdrawing communication consent does not cancel your registration.",
+        "You can ask what we hold about you, ask us to correct it or delete it, or change your photography choice. A team member can contact us directly about information submitted on their behalf.",
         "Email contact@menaorg.com and tell us what you would like. We may ask you to confirm the email address you registered with, so that we do not disclose someone else's information."
       ]
     },

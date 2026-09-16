@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { sitePath } from "./site-path";
 
-test("hero entrance completes, constellation moves and pointer depth stays restrained", async ({ page, isMobile }) => {
+test("hero entrance completes and constellation moves without an orbit overlay", async ({ page, isMobile }) => {
   await page.goto(sitePath());
   await expect(page.locator(".hero")).toHaveAttribute("data-entered", "true");
-  await expect(page.locator(".hero__trajectory")).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(page.locator(".hero__orbital")).toHaveCount(0);
   const canvas = page.locator(".hero canvas");
   await expect(canvas).toHaveAttribute("data-state", "active");
   const nodes = Number(await canvas.getAttribute("data-nodes"));
@@ -18,21 +18,6 @@ test("hero entrance completes, constellation moves and pointer depth stays restr
   });
   const initialPixels = await pixels();
   await expect.poll(pixels).not.toBe(initialPixels);
-  const orbit = page.locator(".hero__orbital");
-  const initialTransform = await orbit.evaluate(el => getComputedStyle(el).transform);
-  const viewport = page.viewportSize()!;
-  await page.mouse.move(viewport.width * .85, viewport.height * .2);
-  if (isMobile) {
-    await expect(orbit).toHaveCSS("transform", initialTransform);
-  } else {
-    await expect(orbit).not.toHaveCSS("transform", initialTransform);
-    const movement = await orbit.evaluate(el => {
-      const matrix = new DOMMatrix(getComputedStyle(el).transform);
-      return { x: matrix.m41, y: matrix.m42 };
-    });
-    expect(Math.abs(movement.x)).toBeLessThanOrEqual(12);
-    expect(Math.abs(movement.y)).toBeLessThanOrEqual(8);
-  }
 });
 
 test("CTA and Local Lead feedback supports keyboard focus and reduced motion", async ({ page }) => {

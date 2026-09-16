@@ -117,20 +117,22 @@ export const locations = {
       city: "AMMAN",
       localEvent: "amman",
       lead: { name: "Eng. Wessam Sweiss", role: "Amman Local Lead" },
-      location: "Amman, Jordan"
+      location: "Amman, Jordan",
+      participation: "In person at the Amman event"
     },
     {
       city: "AQABA",
       localEvent: "aqaba",
       lead: { name: "Kamal Dia", role: "Aqaba Local Lead" },
-      location: "Aqaba, Jordan"
+      location: "Aqaba local event",
+      participation: "Online, or in person at the Amman event"
     }
   ],
   registerLabel: "Register"
 } as const;
 
 /**
- * NO 2025 CHALLENGES. The brief is explicit. This page is a shell awaiting the
+ * NO 2025 CHALLENGES. The brief is explicit. This section is a shell awaiting the
  * official 2026 statements and must read as "coming soon", never as broken.
  * `cards` stays empty until the statements are released; the shape below is the
  * structure the client specified for when they are.
@@ -188,10 +190,8 @@ export const gallery = {
    * Photographs confirmed as NASA Space Apps 2025, from the partnership deck's
    * page headed "NASA Space Apps Challenge 2025".
    *
-   * DESIGN.md restricts 2025 imagery to /2025. The brief's §13 lists "NASA
-   * Space Apps 2025" as a Gallery subject, and the brief is newer, so it wins —
-   * but the archival marking travels with each photo so nothing here can be
-   * mistaken for the 2026 event that has not happened yet.
+   * All gallery photographs live on /2025, with their year marked on each
+   * image so none can be mistaken for the 2026 event.
    */
   items: [
     { src: "/images/gallery/team-photo.webp", alt: "The organizing team gathered together on stage", year: "2025" },
@@ -252,31 +252,26 @@ export const registerPage = {
 
 export const confirmation = {
   heading: "REGISTRATION RECEIVED",
-  thanks: "Thank you for registering for NASA Space Apps Challenge Amman & Aqaba 2026.",
+  thanks: "Thank you for submitting your team registration for NASA Space Apps Challenge Amman & Aqaba 2026.",
   selectedLocationLabel: "Selected Location:",
   submitted:
-    "Your registration has been successfully submitted. Further information will be shared with you by email."
+    "Your team registration has been submitted. Watch the event website and your inbox for updates."
 } as const;
 
 /**
  * The single most important block of copy on the site. See CONTENT_SPEC §6.
  *
- * Local registration does NOT replace official NASA registration. The top risk
- * in this project is people who register here and never complete the global
- * registration, so this is displayed prominently on the confirmation page —
- * not below the fold, not as a footnote — and the backend's confirmation email
- * carries the same message. The two must not drift apart.
+ * Local registration does not replace official NASA registration. Team leads
+ * confirm the official step first; this remains a visible reminder afterwards.
  *
  * Never delete this. It moved here from /register; it does not get to move
  * again without an equally prominent home.
  */
 export const officialRegistrationNotice = {
-  heading: "One more required step",
+  heading: "Keep your official registration complete",
   body: [
-    "Registering here reserves your place at the Amman or Aqaba local event. It is not your NASA Space Apps registration.",
-    "You must also register on the official NASA Space Apps platform to take part, submit a project, and be eligible for global judging."
+    "This local team submission is separate from registration on the official NASA Space Apps platform.",
+    "Every team member must have an official NASA Space Apps registration to take part, submit a project, and be eligible for global judging."
   ],
-  actionLabel: "Register on the official NASA Space Apps platform",
-  emailParityNote:
-    "This same message is sent in the confirmation email. Change one and you must change the other."
+  actionLabel: "Review official NASA registration"
 } as const;

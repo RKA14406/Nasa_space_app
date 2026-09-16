@@ -6,22 +6,18 @@ function currentFlightPath(page: Page) {
   return page.locator(`[data-flight-map="${layout}"] .flight-path--progress`);
 }
 
-test("motion can be paused, resumed and disabled by a live OS preference", async ({ page }) => {
+test("motion responds to a live OS reduced-motion preference", async ({ page }) => {
   await page.goto(sitePath());
+  await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(0);
   const canvas = page.locator(".hero canvas");
   await expect(canvas).toHaveAttribute("data-state", "active");
-  await page.getByRole("button", { name: "Pause motion", exact: true }).click();
-  await expect(canvas).toHaveAttribute("data-state", "static");
-  await expect(page.locator(".hero__satellite")).toHaveCSS("animation-play-state", "paused");
-  await expect(currentFlightPath(page)).toHaveCSS("stroke-dashoffset", "0px");
-  await page.getByRole("button", { name: "Resume motion", exact: true }).click();
-  await expect(canvas).toHaveAttribute("data-state", "active");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.getByRole("button", { name: "Reduced motion enabled" })).toBeDisabled();
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
   await expect(canvas).toHaveAttribute("data-state", "static");
   await expect(page.locator(".reveal").first()).toHaveCSS("opacity", "1");
   await expect(currentFlightPath(page)).toHaveCSS("stroke-dashoffset", "0px");
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
   await expect(canvas).toHaveAttribute("data-state", "active");
   await page.locator("#jordan").scrollIntoViewIfNeeded();
   await expect(canvas).toHaveAttribute("data-state", "offscreen");

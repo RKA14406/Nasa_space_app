@@ -70,14 +70,9 @@ export const participantProfiles = [
 
 export const participationSteps = [
   { number: "01", title: "Explore Jordan", detail: "Meet the Amman and Aqaba Local Leads and follow the 2026 journey." },
-  // Step 02 links to this site's own form. It used to be the step that sent
-  // people to the official platform, so the link target moved with the meaning.
-  { number: "02", title: "Register locally", detail: "Complete the Amman or Aqaba registration form on this site.", href: "/register/", external: false },
-  // Official NASA registration is a SEPARATE MANDATORY step, not a formality.
-  // It moved out of 02 when local registration became the first action; it must
-  // never be dropped from this list. See docs/CONTENT_SPEC.md §6.
-  { number: "03", title: "Register officially", detail: "Create or confirm your account on the official NASA Space Apps platform. Local registration does not replace it.", href: officialLinks.register, external: true },
-  { number: "04", title: "Build your team", detail: "Create or join a team and explore the released challenge statements." },
+  { number: "02", title: "Register officially", detail: "Every team member registers on the official NASA Space Apps platform first.", href: officialLinks.register, external: true },
+  { number: "03", title: "Build your team", detail: "Form a team of four to six and explore the released challenge statements." },
+  { number: "04", title: "Register your team locally", detail: "One team lead submits the Amman or Aqaba local form on this site.", href: "/register/", external: false },
   { number: "05", title: "Create + submit", detail: "Participate on November 13–14 and submit through the official Space Apps system." }
 ] as const;
 

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MotionToggle } from "./MotionProvider";
 import { assetPath } from "@/lib/site";
 import { nav, registerAction } from "@/content/navigation";
 
@@ -87,7 +86,7 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className="site-header" data-open={open || undefined}>
       <div className="site-header__inner">
-        <Link className="brand-link" href="/" aria-label="NASA Space Apps Challenge Jordan 2026 home" onClick={() => setOpen(false)}>
+        <Link className="brand-link" href="/" aria-label="NASA Space Apps Challenge Jordan home, with MENA ORG as local organizer" onClick={() => setOpen(false)}>
           <Image src={assetPath("/images/brand/space-apps-color-white.svg")} width={178} height={72} alt="NASA Space Apps Challenge" priority />
           {/*
             The two official local event marks, organizer-supplied. They sit
@@ -104,7 +103,9 @@ export function SiteHeader() {
             <Image src={assetPath("/images/brand/space-apps-amman.webp")} width={900} height={959} alt="" />
             <Image src={assetPath("/images/brand/space-apps-aqaba.webp")} width={900} height={917} alt="" />
           </span>
-          <span className="brand-link__local">Jordan / 2026</span>
+          <span className="brand-link__organizer" aria-hidden="true">
+            <Image src={assetPath("/images/organizer/mena-logo-official.png")} width={512} height={768} alt="" />
+          </span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -113,7 +114,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="header-actions"><MotionToggle /><Link className="header-register" href={registerAction.href} aria-current={pathname === "/register" ? "page" : undefined}>
+        <div className="header-actions"><Link className="header-register" href={registerAction.href} aria-current={pathname === "/register" ? "page" : undefined}>
           {registerAction.label} <ArrowUpRight aria-hidden="true" size={17} />
         </Link></div>
 

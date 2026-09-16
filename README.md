@@ -46,26 +46,24 @@ The site was previously a static export on GitHub Pages. It is no longer: `outpu
 
 - `/` — Jordan 2026 homepage and event Journey.
 - `/about/` — NASA Space Apps, MENA ORG, the founder and local leadership.
-- `/event/` — the two-day experience, details, who can participate, what happens.
-- `/locations/` — Amman and Aqaba.
-- `/challenges/` — 2026 challenges; a shell until the official statements are released.
-- `/2025/` — historical Amman archive, separate from 2026.
-- `/gallery/` — event photography.
-- `/faq/` — frequently asked questions.
-- `/contact/` — MENA ORG contact details.
+- `/event/` — the two-day experience, Amman and Aqaba locations, and 2026 challenge updates.
+- `/2025/` — historical archive and the complete 2025 photo gallery.
+- `/help/` — frequently asked questions and MENA ORG contact details.
 - `/register/` — the eight-step registration form.
 - `/register/confirmation/` — post-submit confirmation, carrying the mandatory official-registration message.
 - `/privacy/`, `/terms/` — placeholder pending legal review.
 
-Routes beyond `/`, `/register/`, `/2025/` and `/privacy/` are being built out; see [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).
+The five primary navigation links are Home, The Event, About, 2025, and Help. Register Now remains separate. Previous `/locations/`, `/challenges/`, `/gallery/`, `/faq/`, and `/contact/` links permanently redirect to the matching section on a combined page. See [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md) for the original brief and approved consolidation.
 
 Routes are served from the domain root. There is no base path.
 
 ## Registration
 
-`/register/` posts to the `nasa-backend` API at `{NEXT_PUBLIC_API_BASE_URL}/api/register`. The request is cookie-less and must never set `credentials: "include"` — the endpoint sends no `Access-Control-Allow-Credentials`, so credentials fail CORS.
+`/register/` now collects a 2026 team submission from one lead and posts to `{NEXT_PUBLIC_API_BASE_URL}/api/v2/register`. Teams have four to six members, who must complete official NASA registration first. The old individual endpoint remains in the backend for compatibility. The request is cookie-less and must never set `credentials: "include"`.
 
 `src/contracts/registration.v1.ts` is a **byte-identical mirror** of the file in `nasa-backend`. Do not edit one without the other; a test pins its SHA-256 so a one-sided edit fails loudly instead of surfacing in production as a rejected payload.
+
+The new team form uses `src/contracts/registration.v2.ts`, mirrored in the backend. See [docs/TEAM_REGISTRATION_2026.md](docs/TEAM_REGISTRATION_2026.md) for the 2025-form mapping and 2026 decisions.
 
 Form answers are never written to `localStorage`: they are personal data on a shared-device risk profile, and the client has not consented to storing them.
 
@@ -83,7 +81,7 @@ E2E tests preview the production build on port 4173 using Microsoft Edge (`npx p
 
 ## Status
 
-The site is being rebuilt against the client brief of 28 August 2026: 4 routes to 13, and a real registration form. [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md) is the content source of truth and lists what is still blocked on client approval.
+The original client brief expanded the site from 4 to 13 routes and added a real registration form. The September 2026 navigation consolidation merges related content while preserving old URLs through redirects. [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md) records both decisions and remaining content approvals.
 
 The previous registration implementation — `src/server/registration-route.ts`, `src/lib/db/`, `src/lib/registration-schema.ts` and `src/components/RegistrationForm.tsx` — was deleted on 29 August 2026. It was built against a superseded 11-field contract and now lives in the `nasa-backend` repository. Event dates are **13–14 November 2026**, confirmed by the local organizer on 28 August, superseding the 14–15 November shown on the official 2026 page.
 

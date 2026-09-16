@@ -1,24 +1,11 @@
-/**
- * Navigation and footer — client brief §21 and §18. See CONTENT_SPEC §1.c/§1.d.
- *
- * Two things here are deliberate and easy to "tidy" wrongly:
- *  - REGISTER NOW is NOT in `nav`. The client asked for a clear, fixed button,
- *    visually distinct from the nav links, so it is a separate export and stays
- *    visible at every breakpoint including inside the mobile menu.
- *  - `footerLinks` is in the client's own order and is NOT the same list as the
- *    nav: it adds Registration and 2025 Experience. Do not deduplicate them.
- */
+/** Five primary destinations; detailed links remain in the footer. */
 
 export const nav = [
   { label: "HOME", href: "/" },
-  { label: "ABOUT", href: "/about/" },
   { label: "THE EVENT", href: "/event/" },
-  { label: "LOCATIONS", href: "/locations/" },
-  { label: "CHALLENGES", href: "/challenges/" },
+  { label: "ABOUT", href: "/about/" },
   { label: "2025", href: "/2025/" },
-  { label: "GALLERY", href: "/gallery/" },
-  { label: "FAQ", href: "/faq/" },
-  { label: "CONTACT", href: "/contact/" }
+  { label: "HELP", href: "/help/" }
 ] as const;
 
 export const registerAction = { label: "REGISTER NOW", href: "/register/" } as const;
@@ -30,13 +17,13 @@ export const footer = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about/" },
     { label: "The Event", href: "/event/" },
-    { label: "Locations", href: "/locations/" },
-    { label: "Challenges", href: "/challenges/" },
+    { label: "Locations", href: "/event/#locations" },
+    { label: "Challenges", href: "/event/#challenges" },
     { label: "Registration", href: "/register/" },
     { label: "2025 Experience", href: "/2025/" },
-    { label: "Gallery", href: "/gallery/" },
-    { label: "FAQ", href: "/faq/" },
-    { label: "Contact", href: "/contact/" }
+    { label: "Gallery", href: "/2025/#gallery" },
+    { label: "FAQ", href: "/help/#faq" },
+    { label: "Contact", href: "/help/#contact" }
   ],
   legalLinks: [
     { label: "Privacy", href: "/privacy/" },

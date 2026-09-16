@@ -8,7 +8,7 @@
   .registration-handoff .button { width: 100%; justify-content: space-between; gap: 12px; }
 }
 
-/* Eight-step form — phase 4. Form surfaces are white with Deep Blue text and
+/* Registration form surfaces are white with Deep Blue text and
    visible labels, per DESIGN.md. No imagery behind form text. */
 .register-page__deadline { margin-top: 26px; max-width: 52ch; }
 
@@ -26,6 +26,39 @@
   border: 1px solid rgba(7, 23, 63, 0.16);
   padding: clamp(22px, 4vw, 40px);
   max-width: 860px;
+}
+
+.team-form__stack { display: grid; gap: 24px; }
+.team-form__stack > p { margin: 0; line-height: 1.6; }
+.team-form__lead-note { grid-column: 1 / -1; margin: 0; line-height: 1.6; }
+.team-form__members { display: grid; gap: 18px; }
+.team-form__member {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid rgba(7, 23, 63, 0.2);
+}
+.team-form__member legend { padding-inline: 8px; font-family: var(--font-display); font-weight: 700; }
+.team-form .field, .team-form .form-grid > * { min-width: 0; }
+.team-form .choice-panel { display: flex; align-items: center; min-height: 76px; padding: 16px; border: 1px solid #aab6cb; }
+.team-form .choice-panel input { position: static; margin: 0 12px 0 0; }
+.team-form .choice-panel__body,
+.team-form .choice-panel input:checked + .choice-panel__body { display: block; height: auto; padding: 0; border: 0; background: none; }
+.team-form .field textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9eabc3;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.team-form .field textarea:focus-visible { outline: 3px solid var(--electric-blue); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .team-form__member { padding: 14px; }
+  .team-form .form-actions .button { width: 100%; justify-content: space-between; }
 }
 
 .form-progress { margin-bottom: 26px; }

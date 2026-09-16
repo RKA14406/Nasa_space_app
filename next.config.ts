@@ -22,6 +22,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
 
+  async redirects() {
+    return [
+      { source: "/locations/", destination: "/event/#locations", permanent: true },
+      { source: "/challenges/", destination: "/event/#challenges", permanent: true },
+      { source: "/gallery/", destination: "/2025/#gallery", permanent: true },
+      { source: "/faq/", destination: "/help/#faq", permanent: true },
+      { source: "/contact/", destination: "/help/#contact", permanent: true }
+    ];
+  },
+
   async headers() {
     return [
       {

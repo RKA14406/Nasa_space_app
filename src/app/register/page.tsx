@@ -6,7 +6,7 @@ import { siteHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Register",
-  description: "Register for NASA Space Apps Challenge Amman & Aqaba 2026. Choose your location, then complete the registration form.",
+  description: "Register your team for NASA Space Apps Challenge Amman & Aqaba 2026 after completing official NASA registration.",
   alternates: { canonical: siteHref("/register/") }
 };
 
@@ -17,8 +17,8 @@ export default function RegisterPage() {
         <p className="eyebrow">AMMAN & AQABA / 2026</p>
         <h1>{registerPage.heading}</h1>
         <p className="page-head__intro">
-          Registration takes a few minutes and is split into eight short steps. Your answers stay in this page until
-          you submit them.
+          One team lead can submit a team of four to six after the members complete official NASA registration.
+          The local form has six short steps, and your answers stay on this page until you submit them.
         </p>
       </header>
 

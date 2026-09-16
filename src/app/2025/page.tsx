@@ -58,20 +58,6 @@ export default function ArchivePage() {
               </div>
             ))}
           </dl>
-          {/*
-            Was a single band image. The client asked for several. Each carries
-            its year, which is how 2025 imagery stays distinct from a 2026 event
-            that has not happened. Drawn from the tail of gallery.items so it
-            does not repeat the six shown further down this page.
-          */}
-          <div className="archive-experience__grid">
-            {gallery.items.slice(6, 10).map((item) => (
-              <figure className="gallery-item" key={item.src}>
-                <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 50vw, 25vw" />
-                <figcaption className="gallery-item__year">{item.year}</figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -87,23 +73,19 @@ export default function ArchivePage() {
         </div>
       </section>
 
-      <section className="archive-gallery section section--light" aria-labelledby="gallery-title">
+      <section className="archive-gallery section section--light" id="gallery" aria-labelledby="gallery-title">
         <div className="shell archive-gallery__header"><div className="section-marker"><span>03</span> IN THE ROOM</div><h2 id="gallery-title">Build. Test. Share.</h2></div>
         <div className="archive-gallery__grid shell">
           <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-hacking.webp")} alt="Participants collaborating at laptops during the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 58vw" /></Reveal>
           <Reveal variant="soft"><Image src={assetPath("/images/2025/2025-vr.webp")} alt="Participant testing a virtual reality experience at the 2025 Amman event" fill sizes="(max-width: 768px) 100vw, 42vw" /></Reveal>
         </div>
-        {/*
-          Four further 2025 photographs, from the page of the partnership deck
-          headed "NASA Space Apps Challenge 2025". Provenance matters here: the
-          deck also contains MENA ORG photographs from other events, and those
-          are deliberately not used anywhere. See ASSET_SOURCES.md.
-        */}
+        {/* All ten confirmed gallery photographs live together on /2025. */}
         <div className="archive-gallery__grid archive-gallery__grid--wide shell">
-          {gallery.items.slice(0, 6).map((item) => (
-            <Reveal variant="soft" key={item.src}>
+          {gallery.items.map((item) => (
+            <figure className="gallery-item" key={item.src}>
               <Image src={assetPath(item.src)} alt={item.alt} width={1200} height={800} sizes="(max-width: 768px) 100vw, 33vw" />
-            </Reveal>
+              <figcaption className="gallery-item__year">{item.year}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
